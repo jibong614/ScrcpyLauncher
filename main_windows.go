@@ -22,7 +22,7 @@ import (
 )
 
 // version is shown in the window and must match the file name in build.cmd.
-const version = "1.0.0"
+const version = "1.0.1"
 
 //go:embed ui.html
 var ui string
@@ -374,6 +374,10 @@ func main() {
 		}
 		if op == "pick" {
 			return dialog(uintptr(w.Window())), nil
+		}
+		if op == "where" {
+			_, e := path(c)
+			return e == nil, nil
 		}
 		mu.Lock()
 		defer mu.Unlock()

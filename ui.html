@@ -18,6 +18,9 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
  #home h3{margin-bottom:8px}#home .sep{margin:7px 0}
  #home .card.row{padding-block:10px}header nav button{height:55px}
 }
+.sub{display:block;font-size:12px;font-weight:400;color:#62718a;line-height:1.45}.toggle>span{padding:3px 0}.off{opacity:.5}.off,.off *{cursor:default!important}
+.col{display:grid;gap:16px;align-content:start}.good{color:#1c7a5e}.bad{color:#b2444e}#found{font-size:12px;font-weight:600;white-space:nowrap}#pathCard.miss{border-color:#e6a3a8;background:#fff8f8}
+#float{position:fixed;left:0;right:0;bottom:66px;z-index:9;display:grid;gap:8px;justify-items:center;padding:0 20px;pointer-events:none}#float>div{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:720px;padding:10px 12px 10px 17px;border-radius:13px;background:#182541;color:white;box-shadow:0 8px 26px #172b5140;font-size:13px}#float #alert{background:#a93641}#float button{padding:6px 13px;font-size:13px;flex-shrink:0}#alertText{max-height:84px;overflow:auto;overflow-wrap:anywhere}#alertClose{background:transparent;color:white;border-color:#ffffff66}
 </style>
 <header><div><div class="brand"><svg width="30" height="32" viewBox="0 0 30 32"><rect width="30" height="32" rx="9" fill="#3165ed"/><path d="M8 24V9a2 2 0 0 1 2-2h12M8 15h11" stroke="white" stroke-width="4" fill="none"/><circle cx="21" cy="23" r="3" fill="#91eee4"/></svg>Scrcpy</div><nav><button class="sel" data-tab="home">연결</button><button data-tab="map">키매핑</button><button data-tab="more">고급 설정</button></nav><span id="saved">자동 저장</span></div></header>
 <main><section id="home" class="shown">
@@ -27,7 +30,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <div id="usbPane" class="pane"><select id="phones" style="width:100%" aria-label="대상 휴대폰"><option value="">기기 자동 선택</option></select><p class="help">USB 케이블을 꽂고 휴대폰에서 디버깅을 허용한 뒤 연결하세요. 한 대만 꽂았다면 자동으로 찾습니다.</p></div>
 <div id="wifiPane" class="pane" hidden><div class="row"><div class="grow"><input id="wifiAddr" list="wifiList" style="width:100%" aria-label="무선 주소" autocomplete="off" placeholder="휴대폰 IP:포트 (예: 192.168.0.10:5555)"><datalist id="wifiList"></datalist></div><button class="light" data-wifi="wifiusb">USB 폰에서 주소 가져오기</button><button data-wifi="wifioff">무선 해제</button></div><p class="help">처음 한 번은 USB를 꽂고 '주소 가져오기'를 누르세요. 이후에는 케이블 없이 연결됩니다. PC와 휴대폰은 같은 Wi-Fi에 있어야 합니다.</p>
 <details style="font-size:13px"><summary style="cursor:pointer;color:#2159c7;font-weight:600">USB 없이 처음 등록하기 (Android 11 이상)</summary><p class="help" style="margin:6px 0">휴대폰의 개발자 옵션 → 무선 디버깅 → '페어링 코드로 기기 페어링'에 표시된 주소와 코드를 입력하세요. 페어링 후에는 무선 디버깅 화면의 주소를 위 칸에 넣고 연결하세요. 두 화면의 포트는 서로 다릅니다.</p><div class="row"><div class="grow"><input id="pairAddr" style="width:100%" aria-label="페어링 주소" placeholder="페어링 IP:포트"></div><input id="pairCode" style="width:130px" aria-label="페어링 코드" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="코드 6자리"><button data-wifi="wifipair">페어링</button></div></details></div></div>
-<div class="card mt row"><b>scrcpy 경로</b><div class="grow"><input id="path" placeholder="scrcpy.exe가 있는 폴더"></div><button id="pick">찾아보기</button></div>
+<div class="card mt row" id="pathCard"><b>scrcpy 경로</b><div class="grow"><input id="path" aria-label="scrcpy 경로" placeholder="scrcpy.exe가 있는 폴더"></div><span id="found" role="status"></span><button id="pick">찾아보기</button></div>
 <div class="grid mt"><div class="card"><h3>영상 설정</h3><div class="row compact"><button data-preset="flip">기본값</button><button data-preset="sharp">원본 화질</button><button data-preset="eco">부하 줄이기</button></div><div id="video" class="mt"></div></div>
 <div class="card"><h3>입력과 소리</h3><div id="basic"></div><div class="sep"></div><button class="light" data-tab="map" style="width:100%">키 배치 편집하기 →</button></div></div>
 <div class="card mt"><div class="row"><div class="grow"><b>아스달 연대기 · 렌더링 80%</b><p class="help">게임 종료 후 요청하고 다시 실행하세요. 기기가 거부하면 전체 해상도는 그대로 유지됩니다.</p></div><button data-action="check">확인</button><button class="light" data-action="scale">80% 요청</button><button data-action="reset">초기화</button></div><pre id="result" hidden></pre></div>
@@ -38,35 +41,60 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <div class="card mt"><h3>휠 확대 · 축소</h3><div id="zoom"></div></div></div>
 <div class="card" id="side"><div id="mapSwitch"></div><p class="help" id="mapState"></p><div class="sep"></div><div id="move"></div><div id="tiles" class="tiles"></div><div class="sep"></div><div id="binding"></div></div></div>
 </section>
-<section id="more"><div class="grid"><div class="card"><h3>영상과 디코딩</h3><div id="quality"></div><div class="sep"></div><details style="font-size:13px;margin-bottom:18px"><summary style="cursor:pointer;color:#2159c7;font-weight:600">미러링 툴바 사용법</summary><p class="help mt">창을 옮기거나 크기를 바꾸는 동안 툴바를 숨긴 후 옆에 다시 표시합니다. 아이콘에 마우스를 올려 기능을 확인하세요. 화살표로 접고 펼칩니다.</p><p class="help mt">전원 버튼은 폰을 잠글 수 있어요. 화면만 끄려면 바로 아래 휴대폰 아이콘을 사용하세요. 우클릭은 화면 켜기입니다.</p><p class="help mt">파란 버튼은 현재 세션에서 켜진 기능입니다. F9로 키와 휠을 함께 멈출 수 있어요. 입력 기본값은 연결 탭에서 변경하세요.</p><p class="help mt">B는 배터리 온도, AP는 칩 온도, T는 Android 발열 단계입니다. 조회할 수 없으면 —로 표시합니다.</p></details></div><div class="card"><h3>입력 장치</h3><div id="input"></div><p class="help">키매핑과 휠은 SDK 마우스를 사용합니다. 휴대폰에 키가 중복 전달되면 키매핑을 켜고 재연결하세요. 보기 전용에서는 둘 다 중지돼요.</p><div class="sep"></div><h3>창과 기기</h3><div id="windowOptions"></div></div></div><div class="card mt row"><div class="grow"><b>진단</b><p class="muted">툴바는 미러링 창을 선택하면 나타납니다. 접힌 화살표를 누르면 다시 펼쳐집니다. 연결과 영상 설정은 다음 연결부터 적용됩니다.</p></div><button data-action="shots">캡처 폴더</button><button data-action="log">로그 보기</button><button data-action="license">오픈소스 고지</button></div></section>
+<section id="more"><div class="grid"><div class="col"><div class="card"><h3>영상과 소리</h3><div id="quality"></div></div><div class="card"><h3>미러링 창</h3><div id="windowOptions"></div></div></div><div class="col"><div class="card"><h3>조작 방식</h3><div id="input"></div><p class="help" id="inputWhy"></p></div><div class="card"><h3>휴대폰</h3><div id="phoneOptions"></div></div></div></div>
+<div class="card mt"><details style="font-size:13px"><summary style="cursor:pointer;color:#2159c7;font-weight:600">미러링 툴바 사용법</summary><p class="help mt">창을 옮기거나 크기를 바꾸는 동안 툴바를 숨긴 후 옆에 다시 표시합니다. 아이콘에 마우스를 올려 기능을 확인하세요. 화살표로 접고 펼칩니다.</p><p class="help mt">전원 버튼은 폰을 잠글 수 있어요. 화면만 끄려면 바로 아래 휴대폰 아이콘을 사용하세요. 우클릭은 화면 켜기입니다.</p><p class="help mt">파란 버튼은 현재 세션에서 켜진 기능입니다. F9로 키와 휠을 함께 멈출 수 있어요. 입력 기본값은 연결 탭에서 변경하세요.</p><p class="help mt">B는 배터리 온도, AP는 칩 온도, T는 Android 발열 단계입니다. 조회할 수 없으면 —로 표시합니다.</p></details></div><div class="card mt row"><div class="grow"><b>도구</b><p class="muted">연결이 안 되거나 화면이 끊기면 로그에서 원인을 확인할 수 있어요.</p></div><button data-action="shots">캡처 폴더</button><button data-action="log">로그 보기</button><button data-action="license">오픈소스 고지</button></div></section>
 </main>
-<footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note">휴대폰을 USB에 연결하고 디버깅을 허용해 주세요.</span><span id="metrics"></span><span id="warn"></span><kbd>F9</kbd> 입력 전환</div></footer>
+<div id="float"><div id="alert" role="alert" hidden><span id="alertText" class="grow"></span><button id="alertClose">닫기</button></div><div id="redo" hidden><span class="grow">바꾼 설정은 다시 연결해야 적용돼요.</span><button class="blue" id="redoGo">다시 연결</button></div></div>
+<footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note"></span><span id="metrics"></span><span id="warn"></span><kbd>F9</kbd> 키 · 휠 일시정지</div></footer>
 <script>
 const $=id=>document.getElementById(id),call=(op,c={},x={})=>window.bridge('TOKEN_HERE',op,c,x);
 let c,keys,live=false,rev=-1,slot=0,historyMap=[],grab=null,aspect=2636/1080,loaded=false,writing=Promise.resolve(),seq=0,editing=-1;
-const map=()=>c.Map,pt=i=>map().Points[i],say=s=>$('note').textContent=s;
+const map=()=>c.Map,pt=i=>map().Points[i],say=s=>{s=String(s).replace(/^(Error: )+/,'');$('note').textContent=s;let bad=/실패/.test(s);$('alert').hidden=!bad;if(bad)$('alertText').textContent=s},fail=e=>say('작업 실패 • '+String(e).replace(/^(Error: )+/,''));
+$('alertClose').onclick=()=>$('alert').hidden=true
+// The settings that reach the scrcpy command line, after the same overrides as in config.go.
+function signature(){let v=c.View;return JSON.stringify([c.FPS,c.Rate,c.Codec,c.Decoder,c.Size,c.Buffer,c.Audio&&c.AudioBuffer,c.Rotation,c.Audio,c.Full,c.Top,c.Borderless,c.Stats,v,c.NoClip,c.NoWake,v||[map().On?'disabled':c.Keyboard,map().On||c.Wheel?'sdk':c.Mouse,c.Pad,c.Off,c.Awake,c.PowerOff,c.Touches]])}
+let used='',redoing=false
+function deps(){
+ let on={Monitor:c.Toolbar,AudioBuffer:c.Audio,Keyboard:!c.View&&!map().On,Mouse:!c.View&&!map().On&&!c.Wheel,Clear:c.Overlay||lastState.Overlay,Reverse:c.Wheel||lastState.WActive,Step:c.Wheel||lastState.WActive}
+ for(let k of ['Pad','Off','Awake','PowerOff','Touches'])on[k]=!c.View
+ for(let k in on)document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>{e.disabled=!on[k];e.closest('label').classList.toggle('off',!on[k])})
+ $('inputWhy').textContent=c.View?'보기 전용이라 휴대폰을 조작하지 않아요.':map().On?'키보드 조작이 켜져 있어 키보드와 마우스 방식은 자동으로 정해집니다.':c.Wheel?'휠 확대 · 축소가 켜져 있어 마우스 방식은 자동으로 정해집니다.':'게임패드나 특수 키가 필요하면 UHID를 써 보세요.'
+ $('redo').hidden=!redoing&&!(live&&used&&used!==signature())
+}
+let whereSeq=0
+async function where(){let n=++whereSeq,ok=await call('where',c);if(n!==whereSeq)return;$('found').textContent=ok?'✓ 찾았어요':'scrcpy.exe가 없어요';$('found').className=ok?'good':'bad';$('pathCard').classList.toggle('miss',!ok);$('found').dataset.ok=ok?1:'';lastPhones=''}
+$('redoGo').onclick=async()=>{
+ let wait=async f=>{for(let i=0;i<60&&!f();i++)await new Promise(r=>setTimeout(r,150));if(!f())throw Error('연결을 끝내지 못했습니다. 잠시 후 다시 연결하세요.')}
+ redoing=true;$('redoGo').disabled=true;$('redoGo').textContent='다시 연결 중…'
+ try{await writing;await call('stop');await wait(()=>!live&&!lastState.Busy);used=signature();await call('start');lastState={...lastState,Busy:true};await wait(()=>!lastState.Busy)}catch(e){fail(e)}
+ redoing=false;$('redoGo').disabled=false;$('redoGo').textContent='다시 연결';deps()}
 function summary(){
  $('spec').textContent=(c.Size?c.Size+' px':'원본')+'   ·   '+c.FPS+' FPS   ·   '+c.Rate+' Mbps   ·   '+(c.Decoder=='d3d11va'?'GPU':c.Decoder=='disabled'?'CPU':'자동')
  document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('chosen',presets[b.dataset.preset].every((v,i)=>v===[c.Size,c.FPS,c.Rate,c.Buffer,c.Decoder,c.Codec][i])))
 }
-function save(){let n=++seq,v=structuredClone(c);summary();$('saved').textContent='저장 중…';writing=writing.then(()=>call('save',v)).then(()=>{if(seq===n)$('saved').textContent='✓ 자동 저장됨'}).catch(e=>{$('saved').textContent='저장 실패';say(String(e))})}
+function save(){let n=++seq,v=structuredClone(c);summary();deps();$('saved').textContent='저장 중…';writing=writing.then(()=>call('save',v)).then(()=>{if(seq===n)$('saved').textContent='✓ 자동 저장됨'}).catch(e=>{$('saved').textContent='저장 실패';fail(e)})}
 function get(k){return k==='Map'?map().On:c[k]}
-function change(k,v){if(k==='Map'){map().On=v;mapStatus()}else c[k]=v;document.querySelectorAll('[data-k="'+k+'"]').forEach(el=>el.type==='checkbox'?el.checked=v:el.value=v);save();if(live&&!['Reverse','Step','Toolbar','Monitor','Map','Wheel','Overlay'].includes(k))say('연결 및 입력 모드를 변경했다면 다시 연결해 주세요. 키 위치는 즉시 반영돼요.')}
-function toggle(box,k,title){let l=document.createElement('label');l.className='toggle';l.innerHTML='<span>'+title+'</span><input type="checkbox" data-k="'+k+'">';let e=l.lastChild;e.checked=get(k);e.onchange=()=>change(k,e.checked);$(box).append(l)}
-function clearSlider(){let l=document.createElement('label');l.className='line slide';l.innerHTML='<span>키 표시 투명도</span><input type="range" min="0" max="80" step="5" aria-label="키 표시 투명도"><output></output>';let [,e,o]=l.children;e.value=c.Clear;o.textContent=c.Clear+'%';e.oninput=()=>{c.Clear=+e.value;o.textContent=c.Clear+'%';save()};$('mapSwitch').append(l)}
-function select(box,k,title,items){let l=document.createElement('label');l.className='line';l.innerHTML='<span>'+title+'</span><select data-k="'+k+'"></select>';let e=l.lastChild;items.forEach(v=>e.add(new Option(Array.isArray(v)?v[1]:v,Array.isArray(v)?v[0]:v)));e.value=c[k];e.onchange=()=>change(k,typeof c[k]==='number'?+e.value:e.value);$(box).append(l)}
+function change(k,v){if(k==='Map'){map().On=v;mapStatus()}else c[k]=v;document.querySelectorAll('[data-k="'+k+'"]').forEach(el=>el.type==='checkbox'?el.checked=!!v!==!!el.dataset.inv:el.value=v);save()}
+// inv shows a negative option as a positive one.
+function toggle(box,k,title,sub='',inv=false){let l=document.createElement('label');l.className='toggle';l.innerHTML='<span>'+title+(sub?'<span class="sub">'+sub+'</span>':'')+'</span><input type="checkbox" data-k="'+k+'">';let e=l.lastChild;if(inv)e.dataset.inv=1;e.checked=!!get(k)!==inv;e.onchange=()=>change(k,e.checked!==inv);$(box).append(l)}
+function clearSlider(){let l=document.createElement('label');l.className='line slide';l.innerHTML='<span>키 표시 투명도</span><input type="range" min="0" max="80" step="5" data-k="Clear" aria-label="키 표시 투명도"><output></output>';let [,e,o]=l.children;e.value=c.Clear;o.textContent=c.Clear+'%';e.oninput=()=>{c.Clear=+e.value;o.textContent=c.Clear+'%';save()};$('mapSwitch').append(l)}
+function select(box,k,title,items){let l=document.createElement('label');l.className='line';l.innerHTML='<span>'+title+'</span><select data-k="'+k+'"></select>';let e=l.lastChild;items.forEach(v=>e.add(new Option(Array.isArray(v)?v[1]:v,Array.isArray(v)?v[0]:v)));if(![...e.options].some(o=>o.value===String(c[k])))e.add(new Option(c[k],c[k]));e.value=c[k];e.onchange=()=>change(k,typeof c[k]==='number'?+e.value:e.value);$(box).append(l)}
 const presets={flip:[1920,60,16,30,'d3d11va','h264'],sharp:[0,60,16,0,'d3d11va','h264'],eco:[1280,30,8,0,'d3d11va','h264']}
+const unit=(a,s)=>a.map(v=>[v,v+s])
 function fill(){
- initRoute();$('path').value=c.Path;$('path').oninput=e=>change('Path',e.target.value)
- $('pick').onclick=async()=>{let v=await call('pick');if(v){$('path').value=v;change('Path',v)}}
- select('video','Size','전송 해상도',[[0,'휴대폰 원본'],1024,1280,1600,1920]);select('video','FPS','최대 FPS',[30,45,60,90,120]);select('video','Rate','화질 · Mbps',[4,8,12,16,24,32]);toggle('video','Stats','미러링 FPS 표시');toggle("video","Toolbar","미러링 창 옆 툴바")
+ initRoute();$('path').value=c.Path;$('path').oninput=e=>{change('Path',e.target.value);where()}
+ $('pick').onclick=async()=>{let v=await call('pick');if(v){$('path').value=v;change('Path',v);where()}};window.onfocus=where;where()
+ select('video','Size','전송 해상도',[[0,'휴대폰 원본'],...unit([1024,1280,1600,1920],' px')]);select('video','FPS','최대 프레임',unit([30,45,60,90,120],' FPS'));select('video','Rate','화질 (전송량)',unit([4,8,12,16,24,32],' Mbps'));toggle('video','Stats','미러링 FPS 표시');toggle('video','Toolbar','미러링 창 옆 툴바')
  for(let [k,t] of [['Audio','PC 소리 출력'],['Off','휴대폰 화면 끄기'],['Map','키보드 조작'],['Wheel','마우스 휠 확대 · 축소']])toggle('basic',k,t)
- toggle("quality","Monitor","툴바에 배터리 · 온도 표시");select('quality','Codec','영상 코덱',['h264','h265','av1']);select('quality','Decoder','PC 디코딩',[['auto','자동'],['d3d11va','GPU · D3D11VA'],['disabled','CPU']]);select('quality','Buffer','영상 버퍼 · ms',[0,10,20,30,40,50,100,200]);select('quality','AudioBuffer','소리 버퍼 · ms',[[0,'기본'],30,50,100,200]);select('quality','Rotation','화면 회전',[['','자동'],'90','180','270'])
- for(let [k,t] of [['Keyboard','키보드'],['Mouse','마우스']])select('input',k,t,[['sdk','기본 SDK'],['uhid','UHID'],['disabled','사용 안 함']])
- for(let [k,t] of [['Pad','물리 게임패드'],['Touches','터치 위치 표시'],['View','보기 전용'],['NoClip','클립보드 동기화 끄기']])toggle('input',k,t)
- for(let [k,t] of [['Awake','휴대폰 절전 방지 (화면 꺼짐 막기)'],['Full','전체 화면'],['Top','항상 위에 표시'],['Borderless','창 테두리 제거'],['PowerOff','종료 시 폰 화면 끄기'],['NoWake','시작 시 폰 깨우지 않기']])toggle('windowOptions',k,t)
+ select('quality','Codec','영상 코덱',['h264','h265','av1']);select('quality','Decoder','PC 디코딩',[['auto','자동'],['d3d11va','그래픽카드 (GPU)'],['disabled','프로세서 (CPU)']]);select('quality','Buffer','영상 버퍼',[[0,'없음 · 가장 빠름'],...unit([10,20,30,40,50,100,200],' ms')]);select('quality','AudioBuffer','소리 버퍼',[[0,'기본'],...unit([30,50,100,200],' ms')]);select('quality','Rotation','미러링 화면 방향',[['','자동'],['90','90°'],['180','180°'],['270','270°']])
+ for(let [k,t] of [['Keyboard','키보드 방식'],['Mouse','마우스 방식']])select('input',k,t,[['sdk','기본 SDK'],['uhid','UHID'],['disabled','사용 안 함']])
+ $('input').append($('inputWhy'))
+ for(let [k,t,s] of [['Pad','게임패드 사용','PC에 연결한 게임패드로 휴대폰을 조작합니다.'],['View','보기 전용','휴대폰을 조작하지 않고 화면만 봅니다.']])toggle('input',k,t,s);toggle('input','NoClip','클립보드 동기화','PC와 휴대폰에서 복사한 내용을 함께 씁니다.',true)
+ for(let [k,t,s] of [['Full','전체 화면으로 시작',''],['Top','항상 위에 표시','다른 창을 눌러도 미러링 창이 가려지지 않습니다.'],['Borderless','창 테두리 제거',''],['Monitor','툴바에 배터리 · 온도 표시','12초마다 휴대폰 상태를 조회합니다.']])toggle('windowOptions',k,t,s)
+ for(let [k,t,s] of [['Awake','절전 방지','미러링 중 휴대폰이 잠들지 않습니다. 배터리를 더 씁니다.'],['Touches','터치 위치 표시','손가락으로 누른 위치를 휴대폰 화면에 표시합니다.'],['PowerOff','연결 종료 시 화면 끄기','']])toggle('phoneOptions',k,t,s)
+ toggle('phoneOptions','NoWake','연결할 때 화면 켜기','',true)
  toggle('mapSwitch','Map','키보드 조작 (키매핑)');toggle('mapSwitch','Overlay','미러링 창에 키 표시');clearSlider();toggle('zoom','Wheel','사용 (위로 확대 · 아래로 축소)');toggle('zoom','Reverse','휠 방향 반대로');select('zoom','Step','휠 한 칸 이동 거리',[[5,'작게'],[10,'보통'],[16,'크게'],[22,'아주 크게']])
- document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{['Size','FPS','Rate','Buffer','Decoder','Codec'].forEach((k,i)=>{c[k]=presets[b.dataset.preset][i];document.querySelector('[data-k="'+k+'"]').value=c[k]});save();if(live)say('재연결하면 프리셋이 적용됩니다.')})
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{['Size','FPS','Rate','Buffer','Decoder','Codec'].forEach((k,i)=>{c[k]=presets[b.dataset.preset][i];document.querySelector('[data-k="'+k+'"]').value=c[k]});save()})
  summary()
 }
 const SLOTS=[0,5,6,7,8,9,10,11,12],DIRS=['','위','왼쪽','아래','오른쪽'],RADII=[4,6,8,10,12,16]
@@ -100,8 +128,8 @@ function draw(){
  mapStatus();paint()
 }
 let lastState={}
-function mapStatus(v=lastState){lastState=v;let n=SLOTS.filter(i=>pt(i).Aspect).length
- $('mapState').textContent=!map().On?'꺼져 있어 키를 눌러도 반응하지 않아요.':v.Running?v.Paused?'일시정지 중 · F9로 다시 켜기':v.KActive?'동작 중 · 미러링 창을 선택하고 키를 누르세요.':'이번 연결에서는 꺼져 있어요. 툴바에서 켜세요.':n?n+'개 배치됨 · 휴대폰을 연결하면 동작해요.':'아직 배치한 키가 없어요.'}
+function mapStatus(v=lastState){lastState=v;deps();let n=SLOTS.filter(i=>pt(i).Aspect).length
+ $('mapState').textContent=c.View?'보기 전용이 켜져 있어 동작하지 않아요. 고급 설정에서 끄세요.':!map().On?'꺼져 있어 키를 눌러도 반응하지 않아요.':v.Running?v.Paused?'일시정지 중 · F9로 다시 켜기':v.KActive?'동작 중 · 미러링 창을 선택하고 키를 누르세요.':'이번 연결에서는 꺼져 있어요. 툴바에서 켜세요.':n?n+'개 배치됨 · 휴대폰을 연결하면 동작해요.':'아직 배치한 키가 없어요.'}
 function paint(){
  let board=$('board');board.querySelectorAll('.pin').forEach(e=>e.remove())
  for(let i of SLOTS){let p=pt(i);if(!fits(p))continue
@@ -132,10 +160,10 @@ $('screen').onload=()=>{let im=$('screen');aspect=im.naturalWidth/im.naturalHeig
 window.onresize=fit;window.ondragover=window.ondrop=e=>e.preventDefault()
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{editing=-1;let id=b.dataset.tab;document.querySelectorAll('section').forEach(s=>s.classList.toggle('shown',s.id===id));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('sel',n.dataset.tab===id));window.scrollTo(0,0);fit();draw()})
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{let op=b.dataset.action;if(['scale','reset'].includes(op)&&!confirm(op==='scale'?'아스달을 종료한 상태에서 80% 설정과 성능 모드를 요청할까요? 기기에 따라 거부될 수 있습니다.':'아스달의 성능 모드 재정의 설정을 초기화할까요?'))return
- try{await writing;await call(op)}catch(e){say(String(e))}})
+ try{await writing;if(op==='start'){used=signature();starting=true}await call(op)}catch(e){starting=false;fail(e)}})
 document.querySelectorAll('[data-wifi]').forEach(b=>b.onclick=async()=>{let x={Addr:c.Wifi,USB:usbSerial,Pair:$('pairAddr').value,Code:$('pairCode').value};if(b.dataset.wifi==='wifipair')$('pairCode').value=''
- try{await writing;await call(b.dataset.wifi,{},x)}catch(e){say(String(e))}})
-let lastPhones='',usbSerial=''
+ try{await writing;await call(b.dataset.wifi,{},x)}catch(e){fail(e)}})
+let lastPhones='',usbSerial='',starting=false
 const isWifi=id=>id.includes(':')||id.includes('_adb-tls-')
 // Route decides the pane; Serial always follows it: the USB choice or the wireless address.
 function initRoute(){
@@ -144,8 +172,9 @@ function initRoute(){
  if(c.Route==='wifi')c.Serial=c.Wifi
  $('wifiAddr').value=c.Wifi;showRoute();if(before!==[c.Route,c.Serial,c.Wifi].join())save()
 }
+const guide=()=>c.Route==='wifi'?'휴대폰의 무선 주소를 입력하고 연결하세요.':'휴대폰을 USB에 연결하고 디버깅을 허용해 주세요.'
 function showRoute(){let wifi=c.Route==='wifi';$('usbPane').hidden=wifi;$('wifiPane').hidden=!wifi;document.querySelectorAll('[name=route]').forEach(e=>e.checked=e.value===c.Route);lastPhones=''}
-document.querySelectorAll('[name=route]').forEach(e=>e.onchange=()=>{c.Route=e.value;c.Serial=c.Route==='wifi'?c.Wifi:usbSerial;showRoute();save()})
+document.querySelectorAll('[name=route]').forEach(e=>e.onchange=()=>{c.Route=e.value;c.Serial=c.Route==='wifi'?c.Wifi:usbSerial;showRoute();save();if(!live)say(guide())})
 $('phones').onchange=e=>{usbSerial=c.Serial=e.target.value;lastPhones='';save()}
 $('wifiAddr').oninput=e=>{c.Wifi=c.Serial=e.target.value.replace(/\s|^-+/g,'');lastPhones='';save()}
 function wirelessPicked(id){c.Wifi=id;c.Route='wifi';c.Serial=id;$('wifiAddr').value=id;showRoute();save()}
@@ -166,17 +195,18 @@ function phoneList(v){
  else if(match.length===1)name=match[0].Status==='device'?match[0].Model:match[0].Status==='offline'?'오프라인':'디버깅 승인 필요'
  else if(match.length>1)name='휴대폰을 선택하세요'
  else if(selected&&!wifi)name='선택한 기기 연결 대기'
+ if(!v.Running&&$('found').dataset.ok==='')name='scrcpy 위치를 지정하세요'
  $('model').textContent=name
 }
-async function poll(){try{let v=await call('poll');live=v.Running;if(v.Wireless)wirelessPicked(v.Wireless);mapStatus(v);phoneList(v)
+async function poll(){try{let v=await call('poll');if(v.Running&&!live&&!used)used=signature();live=v.Running;if(live||rev!==v.Rev&&!v.Busy)starting=false;if(!live&&!v.Busy&&!starting&&!redoing)used='';if(v.Wireless)wirelessPicked(v.Wireless);mapStatus(v);phoneList(v)
  $('dot').className=live?'on':'';$('status').textContent=v.Busy?'처리 중':live?v.Paused?'입력 일시정지':'미러링 중':'대기 중'
  $('metrics').textContent=live&&c.Toolbar&&c.Monitor?v.Info||'':'';$('fps').textContent=v.Fps;$('warn').textContent=v.Warn
- let b=$('connect');b.textContent=live?'연결 종료':'휴대폰 연결';b.dataset.action=live?'stop':'start'
+ let b=$('connect');b.textContent=live?'연결 종료':starting?'연결 중…':'휴대폰 연결';b.dataset.action=live?'stop':'start'
  document.querySelectorAll('[data-action]').forEach(el=>el.disabled=v.Busy)
  document.querySelectorAll('[data-wifi]').forEach(el=>el.disabled=v.Busy||live)
  if(v.Image)$('screen').src='data:image/png;base64,'+v.Image
  if(rev!==v.Rev){rev=v.Rev;if(v.Note)say(v.Note);$('result').hidden=!v.Result;$('result').textContent=v.Result}
  }catch(e){say(String(e))}finally{setTimeout(poll,450)}}
-async function start(){for(let i=0;i<50&&!window.bridge;i++)await new Promise(r=>setTimeout(r,40));let v=await call('init');c=v.c;keys=v.keys;fill();draw();poll()}
+async function start(){for(let i=0;i<50&&!window.bridge;i++)await new Promise(r=>setTimeout(r,40));let v=await call('init');c=v.c;keys=v.keys;fill();draw();say(guide());poll()}
 start().catch(e=>say(String(e)))
 </script></html>

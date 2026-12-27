@@ -6,7 +6,7 @@
 
 **안드로이드 화면을 PC에서 보고, 키보드와 마우스로 조작하는 scrcpy 실행기**
 
-[![version](https://img.shields.io/badge/version-1.0.0-3566ef)](../../releases/latest)
+[![version](https://img.shields.io/badge/version-1.0.1-3566ef)](../../releases/latest)
 ![platform](https://img.shields.io/badge/Windows-x64-0b1730)
 ![scrcpy](https://img.shields.io/badge/scrcpy-5.2-1fae86)
 ![go](https://img.shields.io/badge/Go-1.24+-00ADD8?logo=go&logoColor=white)
@@ -34,7 +34,7 @@
 
 **준비물:** Windows x64, [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2), Microsoft Edge WebView2 Runtime
 
-1. [Releases](../../releases/latest)에서 `ScrcpyLauncher_v1.0.0.exe`를 받아 scrcpy 폴더(`scrcpy.exe`가 있는 곳)에 넣습니다.
+1. [Releases](../../releases/latest)에서 `ScrcpyLauncher_v1.0.1.exe`를 받아 scrcpy 폴더(`scrcpy.exe`가 있는 곳)에 넣습니다.
 2. 휴대폰의 개발자 옵션에서 **USB 디버깅**을 켜고 케이블을 연결합니다.
 3. 실행기를 열고 **휴대폰 연결**을 누릅니다. 폰에 디버깅 허용 창이 뜨면 허용하세요.
 
