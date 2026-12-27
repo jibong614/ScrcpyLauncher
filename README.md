@@ -11,7 +11,7 @@
 ![scrcpy](https://img.shields.io/badge/scrcpy-5.2-1fae86)
 ![go](https://img.shields.io/badge/Go-1.24+-00ADD8?logo=go&logoColor=white)
 
-[다운로드](../../releases/latest) · [시작하기](#시작하기) · [키매핑](#키매핑) · [툴바](#툴바) · [자세한 설명서](README.txt)
+[다운로드](../../releases/latest) · [설치 순서](#설치-순서) · [휴대폰 연결](#휴대폰-연결) · [키매핑](#키매핑) · [툴바](#툴바) · [자세한 설명서](README.txt)
 
 <img src="docs/mirroring.png" alt="미러링 창 위에 키 표시가 나오고 옆에 툴바가 붙은 모습">
 
@@ -30,16 +30,37 @@
 | **툴바** | 뒤로, 홈, 볼륨, 회전, 스크린샷 등을 미러링 창 옆에서 바로 누릅니다. |
 | **상태 표시** | FPS, 배터리 잔량, 온도, 발열 단계를 툴바에 표시합니다. |
 
-## 시작하기
+## 설치 순서
 
-**준비물:** Windows x64, [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2), Microsoft Edge WebView2 Runtime
+**1. scrcpy 다운로드**
+[scrcpy 5.2 공식 다운로드 페이지](https://github.com/Genymobile/scrcpy/releases/tag/v5.2)의 Assets에서 Windows 64비트용 **`scrcpy-win64-v5.2.zip`** 을 받습니다.
 
-1. [Releases](../../releases/latest)에서 `ScrcpyLauncher_v1.0.1.exe`를 받아 scrcpy 폴더(`scrcpy.exe`가 있는 곳)에 넣습니다.
-2. 휴대폰의 개발자 옵션에서 **USB 디버깅**을 켜고 케이블을 연결합니다.
-3. 실행기를 열고 **휴대폰 연결**을 누릅니다. 폰에 디버깅 허용 창이 뜨면 허용하세요.
+**2. 압축 해제**
+원하는 설치 경로에 압축을 풉니다. 예: `C:\scrcpy-win64-v5.2`
+
+**3. 실행기 넣기**
+[Releases](../../releases/latest)에서 **`ScrcpyLauncher_v1.0.1.exe`** 를 받아 압축을 푼 폴더에 넣습니다. `scrcpy.exe`와 같은 위치여야 합니다.
+
+```text
+C:\scrcpy-win64-v5.2
+├─ adb.exe
+├─ scrcpy.exe
+├─ ScrcpyLauncher_v1.0.1.exe   ← 여기에 넣기
+└─ (나머지 scrcpy 파일은 그대로)
+```
+
+**4. 실행**
+`ScrcpyLauncher_v1.0.1.exe`를 더블클릭합니다.
 
 > [!NOTE]
-> scrcpy를 찾지 못하면 연결 탭의 **찾아보기**로 `scrcpy.exe`를 지정하세요.
+> - 이 실행기는 Windows 64비트 전용입니다. macOS와 Linux에서는 실행되지 않습니다.
+> - 창이 열리지 않으면 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)을 설치하세요.
+> - scrcpy를 찾지 못하면 연결 탭의 **찾아보기**로 `scrcpy.exe`를 지정하세요.
+
+## 휴대폰 연결
+
+1. 휴대폰의 개발자 옵션에서 **USB 디버깅**을 켜고 케이블을 연결합니다.
+2. 실행기에서 **휴대폰 연결**을 누릅니다. 폰에 디버깅 허용 창이 뜨면 허용하세요.
 
 <img src="docs/connect-usb.png" alt="유선 USB 연결 화면">
 
