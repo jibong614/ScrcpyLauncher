@@ -26,9 +26,6 @@ func TestConfig(t *testing.T) {
 			t.Fatal(i)
 		}
 	}
-	if scaleResult("No intervention found") || scaleResult("not supported scaling: 0.8") || !scaleResult("Scaling: 0.8") {
-		t.Fatal("scale status")
-	}
 	d := t.TempDir()
 	c.Serial = "test"
 	c.Layouts = []Layout{{"기본", c.Map}, {"게임 2", defaults()}}

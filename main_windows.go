@@ -22,8 +22,8 @@ import (
 	"unsafe"
 )
 
-// version is shown in the window and must match the file name in build.cmd.
-const version = "1.2.0"
+// version is shown only inside the program; the file name does not carry it.
+const version = "1.3.0"
 
 //go:embed ui.html
 var ui string
@@ -43,6 +43,7 @@ var state struct {
 	Overlay                                 bool
 	Note, Result, Image, Fps, Info, Warn    string
 	Wireless                                string
+	Games                                   *gameChoice
 	Rev                                     int
 }
 var finished = make(chan struct{})
@@ -132,13 +133,13 @@ func adbText(c Config, args ...string) (string, error) {
 
 // gameList: Android 14 renamed "list" to "list-configs".
 func gameList(c Config) (string, error) {
-	b, e := adbText(c, "shell", "cmd", "game", "list-configs", pkg)
+	b, e := adbText(c, "shell", "cmd", "game", "list-configs", c.App)
 	text := b
 	if e != nil {
 		text = e.Error()
 	}
 	if strings.Contains(strings.ToLower(text), "unknown command") {
-		return adbText(c, "shell", "cmd", "game", "list", pkg)
+		return adbText(c, "shell", "cmd", "game", "list", c.App)
 	}
 	return b, e
 }
@@ -303,12 +304,27 @@ func task(c Config, op string, x wireless) (string, error) {
 		state.Image = base64.StdEncoding.EncodeToString([]byte(b))
 		mu.Unlock()
 		return "휴대폰 화면을 불러왔어요. 키를 선택하고 화면을 클릭하세요.", nil
+	case "games":
+		v, e := findGames(c)
+		if e != nil {
+			return "", e
+		}
+		mu.Lock()
+		state.Games = &v
+		mu.Unlock()
+		if v.All {
+			return "이 휴대폰은 게임을 구분해 주지 않아 설치한 앱을 모두 보여 줍니다.", nil
+		}
+		return fmt.Sprintf("게임 %d개를 찾았어요.", len(v.List)), nil
 	case "scale", "check", "reset":
+		if c.App == "" {
+			return "", errors.New("게임 찾기로 게임을 먼저 고르세요.")
+		}
 		if op == "scale" || op == "reset" {
 			// 2 = performance. Android 14+ accepts only the number here.
-			args := []string{"shell", "cmd", "game", "set", "--mode", "2", "--downscale", "0.8", pkg}
+			args := []string{"shell", "cmd", "game", "set", "--mode", "2", "--downscale", scaleArg(c.Scale), c.App}
 			if op == "reset" {
-				args = []string{"shell", "cmd", "game", "reset", "--mode", "performance", pkg}
+				args = []string{"shell", "cmd", "game", "reset", "--mode", "performance", c.App}
 			}
 			b, e := adbText(c, args...)
 			if e != nil {
@@ -318,7 +334,7 @@ func task(c Config, op string, x wireless) (string, error) {
 				return "", errors.New("기기가 요청을 거부했습니다. " + b)
 			}
 			if op == "scale" {
-				b, e = adbText(c, "shell", "cmd", "game", "mode", "performance", pkg)
+				b, e = adbText(c, "shell", "cmd", "game", "mode", "performance", c.App)
 				if e != nil {
 					return "", fmt.Errorf("성능 모드 전환 실패 • %w", e)
 				}
@@ -331,12 +347,12 @@ func task(c Config, op string, x wireless) (string, error) {
 		if e != nil {
 			return "", e
 		}
-		title := "80% 등록 확인 안 됨"
-		if scaleResult(b) {
-			title = "80% 설정 등록됨 • 실제 적용은 게임 재시작 후 확인"
+		title := fmt.Sprintf("%s • %d%% 등록 확인 안 됨", c.AppName, c.Scale)
+		if scaleResult(b, c.Scale) {
+			title = fmt.Sprintf("%s • %d%% 설정 등록됨 • 게임을 다시 실행해 확인하세요.", c.AppName, c.Scale)
 		}
 		if op == "reset" {
-			title = "성능 모드 설정 초기화 요청 완료 • 게임을 재시작하세요."
+			title = c.AppName + " • 원래 해상도로 되돌리기 요청 완료 • 게임을 다시 실행하세요."
 		}
 		return title + "\n" + b, nil
 	}
@@ -450,6 +466,7 @@ func main() {
 			v := state
 			state.Image = ""
 			state.Wireless = ""
+			state.Games = nil
 			return v, nil
 		case "save":
 			if !c.valid() {

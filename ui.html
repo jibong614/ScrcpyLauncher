@@ -23,6 +23,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 #float{position:fixed;left:0;right:0;bottom:66px;z-index:9;display:grid;gap:8px;justify-items:center;padding:0 20px;pointer-events:none}#float>div{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:720px;padding:10px 12px 10px 17px;border-radius:13px;background:#182541;color:white;box-shadow:0 8px 26px #172b5140;font-size:13px}#float #alert{background:#a93641}#float button{padding:6px 13px;font-size:13px;flex-shrink:0}#alertText{max-height:84px;overflow:auto;overflow-wrap:anywhere}#alertClose{background:transparent;color:white;border-color:#ffffff66}
 .q{display:inline-grid;place-items:center;width:20px;height:20px;margin:-3px 0 -3px 3px;vertical-align:middle;position:relative;top:-1px;border-radius:50%;color:#a3b1c8;cursor:help!important;transition:.13s;flex-shrink:0}.q svg{display:block;width:15px;height:15px}.q:hover,.q:focus-visible,.q.open{color:#3264ec;background:#e8efff;outline:0}.off .q{opacity:1}.off{opacity:1}.off>:not(.q),.off>span{color:#9aa5b8}.off input,.off select{opacity:.5}.off .sub{color:#a4aebf}
 #help{position:fixed;z-index:20;width:332px;max-width:calc(100vw - 20px);padding:15px 16px;border-radius:15px;background:white;border:1px solid #d5deed;box-shadow:0 12px 34px #172b5130;font-size:13px;line-height:1.6}#help b{display:block;font-size:14px;margin-bottom:3px}#help .figs{display:flex;gap:8px;margin-top:11px}#help figure{flex:1;min-width:0;margin:0}#help figure svg{display:block;width:100%;border-radius:8px;background:#17274a}#help figcaption{margin-top:5px;text-align:center;font-size:11.5px;line-height:1.4;color:#53637d}#help dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}#help dt{font-weight:700;color:#2754b5;white-space:nowrap}#help dd{margin:0;color:#44536d}
+#gameCard .help b{color:#3a4a66}#gameFind{display:flex;align-items:center;gap:12px;flex:1 1 230px;text-align:left}#gameName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick{font-size:12px;color:#2754b5}#scaleTip{margin-top:9px}#gamePanel{margin-top:11px;padding:11px;border-radius:12px;background:#f4f7fc}#gameList{display:grid;gap:5px;margin-top:9px;max-height:216px;overflow:auto}#gameList button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;text-align:left}#gameList small{font-weight:400;overflow-wrap:anywhere;text-align:right}
 #layoutBar{padding:11px 15px;flex-wrap:wrap}#layoutBar select,#layoutBar input{width:210px;padding:7px 10px}#layoutBar button{padding:7px 12px;font-size:13px}
 </style>
 <header><div><div class="brand"><svg width="30" height="32" viewBox="0 0 30 32"><rect width="30" height="32" rx="9" fill="#3165ed"/><path d="M8 24V9a2 2 0 0 1 2-2h12M8 15h11" stroke="white" stroke-width="4" fill="none"/><circle cx="21" cy="23" r="3" fill="#91eee4"/></svg>Scrcpy</div><nav><button class="sel" data-tab="home">연결</button><button data-tab="map">키매핑</button><button data-tab="more">고급 설정</button></nav><span id="saved">자동 저장</span></div></header>
@@ -36,7 +37,10 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <div class="card mt row" id="pathCard"><b data-help="path">scrcpy 경로</b><div class="grow"><input id="path" aria-label="scrcpy 경로" placeholder="scrcpy.exe가 있는 폴더"></div><span id="found" role="status"></span><button id="pick">찾아보기</button></div>
 <div class="grid mt"><div class="card"><h3>영상 설정</h3><div class="row compact"><button data-preset="flip">기본값</button><button data-preset="sharp">원본 화질</button><button data-preset="eco">부하 줄이기</button></div><div id="video" class="mt"></div></div>
 <div class="card"><h3>입력과 소리</h3><div id="basic"></div><div class="sep"></div><button class="light" data-tab="map" style="width:100%">키 배치 편집하기 →</button></div></div>
-<div class="card mt"><div class="row"><div class="grow"><b data-help="scale">아스달 연대기 · 렌더링 80%</b><p class="help">게임 종료 후 요청하고 다시 실행하세요. 기기가 거부하면 전체 해상도는 그대로 유지됩니다.</p></div><button data-action="check">확인</button><button class="light" data-action="scale">80% 요청</button><button data-action="reset">초기화</button></div><pre id="result" hidden></pre></div>
+<div class="card mt" id="gameCard"><b data-help="scale">발열 줄이기 · 프레임 향상</b><p class="help">게임할 때 휴대폰이 <b>뜨거워지거나 화면이 끊기면</b> 써 보세요. 게임이 화면을 작게 그리게 해서 휴대폰의 부담을 덜어 줍니다. 대신 화면이 조금 흐려집니다. 문제없이 잘 돌아가면 쓰지 않아도 됩니다.</p>
+<div class="row mt"><button id="gameFind" data-action="games" ><span id="gameName"></span><span class="pick">게임 찾기</span></button><select id="scalePick" aria-label="화면 크기 비율"></select><button class="blue" id="scaleGo" data-action="scale" data-game>적용</button><button data-action="reset" data-game>원래대로</button><button data-action="check" data-game>상태 확인</button></div>
+<div id="gamePanel" hidden><div class="row"><input id="gameSearch" class="grow" aria-label="게임 검색" placeholder="게임 이름으로 찾기" autocomplete="off"><button id="gameClose">닫기</button></div><div id="gameList"></div></div>
+<p class="help" id="scaleTip"></p><pre id="result" hidden></pre></div>
 </section>
 <section id="map"><div class="row"><div class="grow"><h2>키 배치 편집</h2><p id="hint"></p></div><button id="undo">되돌리기</button><button id="clearAll" class="danger">모두 지우기</button><button class="blue" id="capture" data-action="capture">화면 불러오기</button></div>
 <div class="card mt row" id="layoutBar"><b data-help="layout">저장된 배치</b><span class="row" id="layoutPick"><select id="layouts" aria-label="저장된 배치"></select><button id="layoutNew">새 배치</button><button id="layoutCopy">복제</button><button id="layoutName">이름 바꾸기</button><button id="layoutOut">내보내기</button><button id="layoutIn">가져오기</button><button id="layoutDel" class="danger">삭제</button></span><span class="row" id="layoutEdit" hidden><input id="layoutText" maxlength="40" aria-label="배치 이름" autocomplete="off"><button class="blue" id="layoutOk">확인</button><button id="layoutNo">취소</button></span></div>
@@ -102,7 +106,7 @@ function fill(){
  toggle('mapSwitch','Map','키보드 조작 (키매핑)');toggle('mapSwitch','Overlay','미러링 창에 키 표시');clearSlider();toggle('zoom','Wheel','사용 (위로 확대 · 아래로 축소)');toggle('zoom','Reverse','휠 방향 반대로');select('zoom','Step','휠 한 칸 이동 거리',[[5,'작게'],[10,'보통'],[16,'크게'],[22,'아주 크게']])
  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{['Size','FPS','Rate','Buffer','Decoder','Codec'].forEach((k,i)=>{c[k]=presets[b.dataset.preset][i];document.querySelector('[data-k="'+k+'"]').value=c[k]});save()})
  document.querySelectorAll('[data-help]').forEach(e=>e.insertAdjacentHTML('beforeend',helpIcon(e.dataset.help,e.textContent)))
- initLayouts();summary()
+ initLayouts();initGame();summary()
 }
 // Key layouts: Config.Map is always the layout in use, and save() copies it back to its entry.
 function initLayouts(){if(!c.Layouts?.length){c.Layouts=[{Name:'기본',Map:structuredClone(map())}];c.Layout=0}showLayouts()}
@@ -143,7 +147,7 @@ const wheel=up=>R(50,12,22,40,'#e8eefb',11)+R(59,19,4,10,'#3264ec',2)+L(up?'M92 
 const HELP={
 route:['PC와 휴대폰을 잇는 방법입니다.',[['유선 USB',svg(phone(14,12,28,50)+L('M42 37H76')+R(76,20,34,26,'#e8eefb',3)+R(86,48,14,4,'#c6d6f5',1))],['무선 Wi-Fi',svg(phone(14,12,28,50)+L('M50 30q6 7 0 14M57 25q11 12 0 24M64 20q16 17 0 34')+R(80,20,34,26,'#e8eefb',3)+R(90,48,14,4,'#c6d6f5',1))]],[['유선','지연이 적고 안정적입니다. 게임에 알맞습니다.'],['무선','케이블이 없어 편하지만 Wi-Fi 상태에 따라 끊길 수 있습니다.']]],
 path:['화면을 가져오는 프로그램인 scrcpy가 있는 폴더입니다. scrcpy 5.2의 압축을 풀고 그 안의 scrcpy.exe를 찾아보기로 고르세요.'],
-scale:['게임이 그림을 그리는 크기를 80%로 줄여 달라고 휴대폰에 요청합니다. 받아들여지면 발열이 줄 수 있지만 화면이 조금 흐려집니다. 휴대폰이 거부할 수도 있습니다.',[['100%',svg(SCENE)],['80%',svg(blocks(2.5))]]],
+scale:['게임이 화면을 작게 그린 뒤 늘려서 보여 주게 합니다. 그리는 양이 줄어 발열과 끊김이 나아질 수 있지만 화면이 흐려집니다. 게임이나 휴대폰이 받아들이지 않으면 아무 변화가 없습니다.',[['원래대로 · 선명함',svg(SCENE)],['70%',svg(blocks(3))],['50% · 가벼움',svg(blocks(5))]],[['쓰면 좋을 때','휴대폰이 뜨겁거나, 게임이 끊기거나, 배터리가 빨리 닳을 때'],['필요 없을 때','게임이 잘 돌아가거나, PC 화면만 끊길 때. PC만 끊기면 전송 해상도를 낮추세요.'],['되돌리기','원래대로를 누르고 게임을 다시 실행하세요.']]],
 layout:['게임마다 키 배치를 따로 저장하고 골라 씁니다. 배치를 고치면 선택한 배치에 바로 저장됩니다. 미러링 중에는 F8로 다음 배치로 넘어갑니다. 내보내기로 만든 파일은 다른 PC에서 가져올 수 있습니다.',[['게임 A',svg(SCENE+pinKey(24,54,'W',1)+pinKey(78,56,'Q',1)+pinKey(102,46,'E',1))],['게임 B',svg(R(0,0,120,74,'#7a5bd0')+C(60,36,16,'#a98cf0')+pinKey(18,24,'1',1)+pinKey(18,52,'2',1)+pinKey(100,38,'F',1))]]],
 Size:['PC로 보내는 화면의 긴 쪽 크기입니다. 크게 하면 글씨까지 선명하고, 작게 하면 휴대폰과 PC의 부담이 줄어듭니다.',[['작게 (1024 px)',svg(blocks(6))],['크게 (1920 px · 원본)',svg(SCENE)]]],
 FPS:['1초에 보내는 화면 수의 한도입니다. 높이면 움직임이 부드럽고, 낮추면 발열과 배터리 사용이 줄어듭니다. 게임이나 휴대폰이 내는 것보다 높아지지는 않습니다.',[['30 FPS',svg(trail(4))],['60 FPS',svg(trail(9))]]],
@@ -195,6 +199,18 @@ document.addEventListener('pointerover',e=>{if(pinned)return;let q=e.target.clos
 document.addEventListener('click',e=>{let q=e.target.closest?.('.q');if(q){e.preventDefault();pinHelp(q)}else if(helpAt&&!e.target.closest?.('#help'))hideHelp()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&helpAt){hideHelp();e.stopPropagation()}else if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('q')){e.preventDefault();e.stopPropagation();pinHelp(e.target)}},true)
 document.addEventListener('scroll',hideHelp,true);window.addEventListener('blur',hideHelp);window.addEventListener('resize',hideHelp)
+// Which game the phone should draw smaller, and by how much.
+const SCALES={90:'차이가 거의 안 보입니다. 효과도 작습니다.',80:'조금 흐려집니다. 처음에는 이 비율을 권합니다.',70:'흐려진 것이 보입니다. 80%로 부족할 때 쓰세요.',60:'글씨가 눈에 띄게 흐려집니다.',50:'많이 흐려집니다. 발열이 심할 때만 쓰세요.'}
+let games=[]
+function showGame(){$('gameName').textContent=c.AppName||c.App||'선택한 게임이 없어요';$('gameName').title=c.App;$('gameName').classList.toggle('muted',!c.App);$('scalePick').value=c.Scale;document.querySelectorAll('[data-game]').forEach(e=>e.disabled=!c.App);$('scaleTip').textContent=(c.App?'':'게임 찾기를 눌러 휴대폰에 설치된 게임을 먼저 고르세요. ')+c.Scale+'%: 그리는 양이 원래의 약 '+Math.round(c.Scale*c.Scale/100)+'%로 줄어듭니다. '+SCALES[c.Scale]+' 게임을 끈 상태에서 적용한 뒤 다시 실행하세요.'}
+function initGame(){for(let n of Object.keys(SCALES).reverse())$('scalePick').add(new Option(n+'%'+(n==='80'?' (권장)':''),n));$('scalePick').onchange=e=>{c.Scale=+e.target.value;showGame();save()};showGame()}
+function closeGames(){$('gamePanel').hidden=true;$('gameSearch').value=''}
+function listGames(){
+ let q=$('gameSearch').value.trim().toLowerCase(),box=$('gameList'),hits=games.filter(g=>(g.Name+' '+g.ID).toLowerCase().includes(q));box.replaceChildren()
+ for(let g of hits){let b=button(box,'',()=>{c.App=g.ID;c.AppName=g.Name;closeGames();showGame();save()},g.ID===c.App?'chosen':''),n=document.createElement('span'),s=document.createElement('small');n.textContent=g.Name;s.textContent=g.ID;b.append(n,s)}
+ if(!hits.length){let p=document.createElement('p');p.className='help';p.textContent=games.length?'찾는 이름의 게임이 없어요.':'게임으로 등록된 앱이 없어요. 게임으로 등록되지 않은 앱에는 적용할 수 없습니다.';box.append(p)}}
+function gotGames(v){games=(v.List||[]).sort((a,b)=>a.Name.localeCompare(b.Name,'ko'));$('gamePanel').hidden=false;$('gameSearch').value='';listGames();$('gameSearch').focus({preventScroll:true})}
+$('gameSearch').oninput=listGames;$('gameClose').onclick=closeGames;$('gameSearch').onkeydown=e=>{if(e.key==='Escape')closeGames()}
 const SLOTS=[0,...Array.from({length:16},(_,i)=>i+5)],DIRS=['','위','왼쪽','아래','오른쪽'],RADII=[4,6,8,10,12,16]
 const fits=p=>!!p.Aspect&&Math.abs(p.Aspect/aspect-1)<=.04,dot=i=>!pt(i).Aspect?'':fits(pt(i))?'done':'other'
 const slotName=i=>i?'터치 '+(i-4):'이동 스틱',nextEmpty=()=>[...SLOTS.filter(i=>i>slot),...SLOTS].find(i=>!fits(pt(i))&&(!i||map().Keys[i]))
@@ -261,7 +277,7 @@ window.onkeydown=e=>{if(editing<0)return nudge(e);e.preventDefault();if(e.key===
 $('screen').onload=()=>{let im=$('screen');aspect=im.naturalWidth/im.naturalHeight;loaded=true;im.hidden=false;$('blank').hidden=true;fit();draw()}
 window.onresize=fit;window.ondragover=window.ondrop=e=>e.preventDefault()
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{editing=-1;let id=b.dataset.tab;document.querySelectorAll('section').forEach(s=>s.classList.toggle('shown',s.id===id));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('sel',n.dataset.tab===id));window.scrollTo(0,0);fit();draw()})
-document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{let op=b.dataset.action;if(['scale','reset'].includes(op)&&!confirm(op==='scale'?'아스달을 종료한 상태에서 80% 설정과 성능 모드를 요청할까요? 기기에 따라 거부될 수 있습니다.':'아스달의 성능 모드 재정의 설정을 초기화할까요?'))return
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{let op=b.dataset.action;if(['scale','reset'].includes(op)&&!confirm(op==='scale'?"'"+c.AppName+"' 게임의 화면을 "+c.Scale+'%로 줄일까요? 게임을 먼저 종료하세요. 휴대폰이나 게임에 따라 적용되지 않을 수 있습니다.':"'"+c.AppName+"' 게임을 원래 해상도로 되돌릴까요?"))return
  try{await writing;if(op==='start'){used=signature();starting=true}await call(op)}catch(e){starting=false;fail(e)}})
 document.querySelectorAll('[data-wifi]').forEach(b=>b.onclick=async()=>{let x={Addr:c.Wifi,USB:usbSerial,Pair:$('pairAddr').value,Code:$('pairCode').value};if(b.dataset.wifi==='wifipair')$('pairCode').value=''
  try{await writing;await call(b.dataset.wifi,{},x)}catch(e){fail(e)}})
@@ -304,8 +320,9 @@ async function poll(){try{let v=await call('poll');if(v.Running&&!live&&!used)us
  $('dot').className=live?'on':'';$('dot').classList.toggle('rec',!!v.Recording);$('status').textContent=v.Retry?'재연결 중':v.Busy?'처리 중':live?v.Paused?'입력 일시정지':v.Recording?'녹화 중':'미러링 중':'대기 중'
  $('metrics').textContent=live&&c.Toolbar&&c.Monitor?v.Info||'':'';$('fps').textContent=v.Fps;$('warn').textContent=v.Warn
  let b=$('connect');b.textContent=live?'연결 종료':v.Retry?'재연결 중지':starting?'연결 중…':'휴대폰 연결';b.dataset.action=live||v.Retry?'stop':'start'
- document.querySelectorAll('[data-action]').forEach(el=>el.disabled=v.Busy);if(v.Retry)b.disabled=false
+ document.querySelectorAll('[data-action]').forEach(el=>el.disabled=v.Busy||'game' in el.dataset&&!c.App);if(v.Retry)b.disabled=false
  document.querySelectorAll('[data-wifi]').forEach(el=>el.disabled=v.Busy||live||v.Retry)
+ if(v.Games)gotGames(v.Games)
  if(v.Image)$('screen').src='data:image/png;base64,'+v.Image
  if(rev!==v.Rev){rev=v.Rev;if(v.Note)say(v.Note);$('result').hidden=!v.Result;$('result').textContent=v.Result}
  }catch(e){say(String(e))}finally{setTimeout(poll,450)}}

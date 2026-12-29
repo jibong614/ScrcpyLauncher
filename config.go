@@ -9,8 +9,6 @@ import (
 	"strings"
 )
 
-const pkg = "com.netmarble.arthdal"
-
 // Layout is a saved key layout. The page keeps the one in use equal to Config.Map.
 type Layout struct {
 	Name string
@@ -28,10 +26,12 @@ type Config struct {
 	Map                                                                                           Mapping
 	Layouts                                                                                       []Layout
 	Layout                                                                                        int
+	App, AppName                                                                                  string // the game to scale; empty until the user picks one
+	Scale                                                                                         int
 }
 
 func baseConfig() Config {
-	return Config{Toolbar: true, Monitor: true, Overlay: true, FPS: 60, Size: 1920, Rate: 16, Buffer: 30, Codec: "h264", Decoder: "d3d11va", Route: "usb", Keyboard: "sdk", Mouse: "sdk", Audio: true, Awake: true, Stats: true, Wheel: true, Step: 10, Clear: 35, Map: defaults()}
+	return Config{Toolbar: true, Monitor: true, Overlay: true, FPS: 60, Size: 1920, Rate: 16, Buffer: 30, Codec: "h264", Decoder: "d3d11va", Route: "usb", Keyboard: "sdk", Mouse: "sdk", Audio: true, Awake: true, Stats: true, Wheel: true, Step: 10, Clear: 35, Scale: 80, Map: defaults()}
 }
 func load(dir string) Config {
 	c := baseConfig()
@@ -74,7 +74,7 @@ func (m Mapping) valid() bool {
 	return true
 }
 func (c Config) valid() bool {
-	if !c.Map.valid() || len(c.Layouts) > 50 || c.Layout < 0 || c.Layout > 0 && c.Layout >= len(c.Layouts) || c.Step < 3 || c.Step > 24 || c.Clear < 0 || c.Clear > 80 || c.FPS < 1 || c.FPS > 240 || c.Rate < 1 || c.Rate > 100 || c.Size < 0 || c.Size > 8192 || strings.ContainsAny(c.Serial, " \t\r\n\x00") || strings.HasPrefix(c.Serial, "-") {
+	if !c.Map.valid() || c.App != "" && !packageRE.MatchString(c.App) || len([]rune(c.AppName)) > 200 || c.Scale < 50 || c.Scale > 90 || c.Scale%10 != 0 || len(c.Layouts) > 50 || c.Layout < 0 || c.Layout > 0 && c.Layout >= len(c.Layouts) || c.Step < 3 || c.Step > 24 || c.Clear < 0 || c.Clear > 80 || c.FPS < 1 || c.FPS > 240 || c.Rate < 1 || c.Rate > 100 || c.Size < 0 || c.Size > 8192 || strings.ContainsAny(c.Serial, " \t\r\n\x00") || strings.HasPrefix(c.Serial, "-") {
 		return false
 	}
 	for _, l := range c.Layouts {
@@ -134,10 +134,6 @@ func (c Config) args() ([]string, error) {
 		}
 	}
 	return a, nil
-}
-func scaleResult(s string) bool {
-	s = strings.ToLower(strings.ReplaceAll(s, " ", ""))
-	return !strings.Contains(s, "notsupported") && !strings.Contains(s, "nointervention") && (strings.Contains(s, "scaling:0.8") || strings.Contains(s, "scaling=0.8") || strings.Contains(s, "downscalefactor=0.8") || strings.Contains(s, "scalingfactor=0.8"))
 }
 func pinch(step, dir, i int) float64 {
 	if dir < 0 {
