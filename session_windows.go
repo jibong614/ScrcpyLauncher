@@ -9,6 +9,22 @@ import (
 	"time"
 )
 
+// evalPage runs a script in the settings page, also while its window is hidden.
+var evalPage = func(string) {}
+
+// switchLayout moves on to the next layout. The page owns the settings, so it makes the change.
+func switchLayout() {
+	mu.Lock()
+	i, text := nextLayout(cfg), "저장된 배치가 하나뿐입니다."
+	if i >= 0 {
+		text = "키 배치 • " + cfg.Layouts[i].Name
+	}
+	mu.Unlock()
+	if i >= 0 {
+		evalPage(fmt.Sprintf("cycleLayout(%d)", i))
+	}
+	note(text)
+}
 func recordFolder() string {
 	if home, e := os.UserHomeDir(); e == nil {
 		return filepath.Join(home, "Videos", "Flip")

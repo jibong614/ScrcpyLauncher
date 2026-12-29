@@ -11,7 +11,7 @@ type mark struct {
 type marks struct {
 	W, H, Size int32
 	N          int
-	Items      [13]mark
+	Items      [slots]mark
 }
 
 func (v *marks) add(m mark) {

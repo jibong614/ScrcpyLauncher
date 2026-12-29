@@ -21,7 +21,7 @@ func TestMap(t *testing.T) {
 	if _, _, ok = (Spot{.5, .5, 16. / 9}).coord(1318, 720); ok {
 		t.Fatal("uncorrected aspect")
 	}
-	var keys [13]bool
+	var keys [slots]bool
 	keys[1] = true
 	keys[4] = true
 	if x, y, ok = vector(keys, 100); !ok || x != 71 || y != -71 {

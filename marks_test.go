@@ -43,7 +43,7 @@ func TestKeyMarks(t *testing.T) {
 		m.Points[i] = Spot{.5, .5, a}
 		m.Keys[i] = 1
 	}
-	if v = keyMarks(m, 1280, 720); v.N != 13 {
+	if v = keyMarks(m, 1280, 720); v.N != slots {
 		t.Fatal("full", v.N)
 	}
 }

@@ -18,11 +18,12 @@ import (
 	"sync"
 	"syscall"
 	"time"
+	"unicode/utf16"
 	"unsafe"
 )
 
 // version is shown in the window and must match the file name in build.cmd.
-const version = "1.1.0"
+const version = "1.2.0"
 
 //go:embed ui.html
 var ui string
@@ -68,32 +69,43 @@ func call(d *syscall.LazyDLL, n string, a ...uintptr) uintptr {
 	r, _, _ := p.(*syscall.LazyProc).Call(a...)
 	return r
 }
-func dialog(win uintptr) string {
+
+// dialog asks for a file to open, or to save when name is given. ext has no dot.
+func dialog(win uintptr, filter, ext, name string) string {
 	type ofn struct {
-		Size                                         uint32
-		Owner, Instance                              uintptr
-		Filter                                       *uint16
-		Custom                                       uintptr
-		MaxCustom, FilterIndex                       uint32
-		File                                         *uint16
-		MaxFile                                      uint32
-		FileTitle                                    uintptr
-		MaxFileTitle                                 uint32
-		InitialDir, Title                            uintptr
-		Flags                                        uint32
-		FileOffset, FileExtension                    uint16
-		DefExt, CustomData, Hook, Template, Reserved uintptr
-		Reserved2, FlagsEx                           uint32
+		Size                                 uint32
+		Owner, Instance                      uintptr
+		Filter                               *uint16
+		Custom                               uintptr
+		MaxCustom, FilterIndex               uint32
+		File                                 *uint16
+		MaxFile                              uint32
+		FileTitle                            uintptr
+		MaxFileTitle                         uint32
+		InitialDir, Title                    uintptr
+		Flags                                uint32
+		FileOffset, FileExtension            uint16
+		DefExt                               *uint16
+		CustomData, Hook, Template, Reserved uintptr
+		Reserved2, FlagsEx                   uint32
 	}
 	b := make([]uint16, 32768)
-	f := []uint16{'s', 'c', 'r', 'c', 'p', 'y', '.', 'e', 'x', 'e', 0, 's', 'c', 'r', 'c', 'p', 'y', '.', 'e', 'x', 'e', 0, 0}
-	o := ofn{Size: uint32(unsafe.Sizeof(ofn{})), Owner: win, Filter: &f[0], File: &b[0], MaxFile: uint32(len(b)), Flags: 0x81808}
-	r := call(syscall.NewLazyDLL("comdlg32.dll"), "GetOpenFileNameW", uintptr(unsafe.Pointer(&o)))
+	copy(b[:len(b)-1], utf16.Encode([]rune(name)))
+	f := utf16.Encode([]rune(filter + "\x00\x00"))
+	proc, flags := "GetOpenFileNameW", uint32(0x81808)
+	if name != "" {
+		proc, flags = "GetSaveFileNameW", 0x8080A // asks before overwriting
+	}
+	o := ofn{Size: uint32(unsafe.Sizeof(ofn{})), Owner: win, Filter: &f[0], File: &b[0], MaxFile: uint32(len(b)), Flags: flags, DefExt: syscall.StringToUTF16Ptr(ext)}
+	r := call(syscall.NewLazyDLL("comdlg32.dll"), proc, uintptr(unsafe.Pointer(&o)))
 	if r != 0 {
 		return syscall.UTF16ToString(b)
 	}
 	return ""
 }
+
+const layoutFilter = "키 배치 (*.json)\x00*.json"
+
 func path(c Config) (string, error) {
 	p := strings.Trim(strings.TrimSpace(c.Path), "\"")
 	if !filepath.IsAbs(p) {
@@ -278,7 +290,7 @@ func task(c Config, op string, x wireless) (string, error) {
 		state.Warn = ""
 		mu.Unlock()
 		go watch(cmd, f, video)
-		return "미러링을 시작합니다. F9로 키매핑과 휠을 일시정지할 수 있어요.", nil
+		return "미러링을 시작합니다. F9로 키매핑과 휠을 일시정지하고, F8로 배치를 바꿀 수 있어요.", nil
 	case "capture":
 		b, e := adb(c, "exec-out", "screencap", "-p")
 		if e != nil {
@@ -405,7 +417,25 @@ func main() {
 			return nil, errors.New("권한 오류")
 		}
 		if op == "pick" {
-			return dialog(uintptr(w.Window())), nil
+			return dialog(uintptr(w.Window()), "scrcpy.exe\x00scrcpy.exe", "exe", ""), nil
+		}
+		if op == "export" {
+			if !c.valid() || c.Layout >= len(c.Layouts) {
+				return nil, errors.New("설정값을 확인하세요.")
+			}
+			l := c.Layouts[c.Layout]
+			p := dialog(uintptr(w.Window()), layoutFilter, "json", fileName(l.Name))
+			if p == "" {
+				return false, nil
+			}
+			return true, writeLayouts(p, []Layout{l})
+		}
+		if op == "import" {
+			p := dialog(uintptr(w.Window()), layoutFilter, "json", "")
+			if p == "" {
+				return nil, nil
+			}
+			return readLayouts(p)
 		}
 		if op == "where" {
 			_, e := path(c)
@@ -490,6 +520,7 @@ func main() {
 		return true, nil
 	})
 	launcher = uintptr(w.Window())
+	evalPage = func(s string) { w.Dispatch(func() { w.Eval(s) }) }
 	go scanPhones()
 	go barLoop()
 	go statsLoop()

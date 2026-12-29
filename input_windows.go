@@ -11,8 +11,9 @@ type point struct{ X, Y int32 }
 var released = make(chan struct{})
 var hwnd uintptr
 var active, queue, step, dirn int
-var ctrl, lastF9 bool
-var before [13]bool
+var ctrl, lastF9, lastF8 bool
+var lastLayout int
+var before [slots]bool
 var origin point
 
 // Aspect of the spot that raised warnRotate; 0 when there is nothing to clear.
@@ -99,7 +100,7 @@ func inputLoop() {
 			end()
 			hwnd = h
 			queue = 0
-			before = [13]bool{}
+			before = [slots]bool{}
 		}
 		if h != 0 {
 			f := key(120)
@@ -110,6 +111,19 @@ func inputLoop() {
 				mu.Unlock()
 			}
 			lastF9 = f
+			f = key(119)
+			if f && !lastF8 && allowKeys {
+				switchLayout()
+			}
+			lastF8 = f
+		}
+		// Release the finger of the old layout, and do not press keys that are still held in the new one.
+		if c.Layout != lastLayout {
+			end()
+			lastLayout = c.Layout
+			for i, n := range c.Map.Keys {
+				before[i] = key(codes[n])
+			}
 		}
 		// A manual drag or resize must never compete with generated input.
 		dragging := h != 0 && active == 0 && key(1)
@@ -197,7 +211,7 @@ func tick(c Config, h uintptr, allow bool) {
 		clearWarn(warnRotate)
 		warnAspect = 0
 	}
-	var d [13]bool
+	var d [slots]bool
 	for i, n := range m.Keys {
 		d[i] = key(codes[n])
 	}
@@ -213,7 +227,7 @@ func tick(c Config, h uintptr, allow bool) {
 	dx, dy, stick := vector(d, float64(min(w, b))*float64(radii[m.Radius])/100)
 	if !stick || m.Points[0].Aspect == 0 {
 		end()
-		for i := 5; i <= 12; i++ {
+		for i := 5; i < slots; i++ {
 			if d[i] && !prev[i] && m.Points[i].Aspect > 0 {
 				idx = i
 				break

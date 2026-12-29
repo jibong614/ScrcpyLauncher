@@ -4,7 +4,7 @@
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:14px;align-items:start}#stage{min-height:300px}
 #hint{color:#2754b5;font-size:13px;font-weight:600}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:#62718a}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d6dfea;margin-right:5px}
 i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
-#side .toggle{min-height:30px;font-weight:700}#side .tiles{grid-template-columns:1fr 1fr}#side .tile{padding:7px 10px;width:100%}#mapState{margin-top:2px}#move{margin-bottom:7px}
+#side .toggle{min-height:30px;font-weight:700}#side .tiles{grid-template-columns:1fr 1fr}#side .tile{padding:7px 10px;width:100%}#side .add{justify-content:center;border-style:dashed;color:#2754b5}#mapState{margin-top:2px}#move{margin-bottom:7px}
 .cap{display:inline-grid;place-items:center;min-width:38px;height:34px;padding:0 9px;border-bottom-width:3px;font:bold 14px 'Segoe UI',sans-serif;color:#23499f}.cap.rec{background:#3264ec;border-color:#214fc4;color:white;animation:rec 1s infinite}@keyframes rec{50%{opacity:.6}}
 .wasd{display:grid;grid-template-columns:repeat(3,44px);gap:4px}.wasd .cap{min-width:0;padding:0}.wasd .cap:first-child{grid-column:2}.wasd .cap:nth-child(2){grid-column:1}
 .slide{min-height:28px;font-size:13px}.slide input{flex:1;padding:0;border:0;accent-color:#3566ef}.slide output{width:36px;text-align:right;color:#62718a}.stack{display:grid;gap:5px;margin-left:8px}html{scrollbar-gutter:stable}#binding{min-height:112px}#binding .row{margin-top:9px;gap:7px}#binding button{font-size:13px;padding:7px 10px}#binding .cap{padding:0 9px;font-size:14px}#binding .wasd .cap{padding:0}#binding select{padding:6px 8px}
@@ -39,7 +39,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <div class="card mt"><div class="row"><div class="grow"><b data-help="scale">아스달 연대기 · 렌더링 80%</b><p class="help">게임 종료 후 요청하고 다시 실행하세요. 기기가 거부하면 전체 해상도는 그대로 유지됩니다.</p></div><button data-action="check">확인</button><button class="light" data-action="scale">80% 요청</button><button data-action="reset">초기화</button></div><pre id="result" hidden></pre></div>
 </section>
 <section id="map"><div class="row"><div class="grow"><h2>키 배치 편집</h2><p id="hint"></p></div><button id="undo">되돌리기</button><button id="clearAll" class="danger">모두 지우기</button><button class="blue" id="capture" data-action="capture">화면 불러오기</button></div>
-<div class="card mt row" id="layoutBar"><b data-help="layout">저장된 배치</b><span class="row" id="layoutPick"><select id="layouts" aria-label="저장된 배치"></select><button id="layoutNew">새 배치</button><button id="layoutCopy">복제</button><button id="layoutName">이름 바꾸기</button><button id="layoutDel" class="danger">삭제</button></span><span class="row" id="layoutEdit" hidden><input id="layoutText" maxlength="40" aria-label="배치 이름" autocomplete="off"><button class="blue" id="layoutOk">확인</button><button id="layoutNo">취소</button></span></div>
+<div class="card mt row" id="layoutBar"><b data-help="layout">저장된 배치</b><span class="row" id="layoutPick"><select id="layouts" aria-label="저장된 배치"></select><button id="layoutNew">새 배치</button><button id="layoutCopy">복제</button><button id="layoutName">이름 바꾸기</button><button id="layoutOut">내보내기</button><button id="layoutIn">가져오기</button><button id="layoutDel" class="danger">삭제</button></span><span class="row" id="layoutEdit" hidden><input id="layoutText" maxlength="40" aria-label="배치 이름" autocomplete="off"><button class="blue" id="layoutOk">확인</button><button id="layoutNo">취소</button></span></div>
 <div class="mapgrid mt"><div><div id="stage"><div id="board"><img id="screen" draggable="false" hidden><div id="blank"><b>게임 화면을 불러오세요</b><span>1. 휴대폰에서 게임을 켜고 조작 버튼이 보이게 두세요</span><span>2. 여기를 누르거나 '화면 불러오기'를 누르세요</span></div></div></div>
 <div class="legend"><span><i class="done"></i>배치됨</span><span><i></i>미배치</span><span><i class="other"></i>다른 화면 비율에 배치됨</span><span>끌어서 이동 · 방향키로 미세 조정 · Delete로 지우기</span></div>
 <div class="card mt"><h3>휠 확대 · 축소</h3><div id="zoom"></div></div></div>
@@ -50,7 +50,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 </main>
 <div id="float"><div id="alert" role="alert" hidden><span id="alertText" class="grow"></span><button id="alertClose">닫기</button></div><div id="redo" hidden><span class="grow">바꾼 설정은 다시 연결해야 적용돼요.</span><button class="blue" id="redoGo">다시 연결</button></div></div>
 <div id="help" role="tooltip" hidden></div>
-<footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note"></span><span id="metrics"></span><span id="warn"></span><kbd>F9</kbd> 키 · 휠 일시정지</div></footer>
+<footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note"></span><span id="metrics"></span><span id="warn"></span><kbd>F8</kbd> 다음 배치 <kbd>F9</kbd> 일시정지</div></footer>
 <script>
 const $=id=>document.getElementById(id),call=(op,c={},x={})=>window.bridge('TOKEN_HERE',op,c,x);
 let c,keys,live=false,rev=-1,slot=0,historyMap=[],grab=null,aspect=2636/1080,loaded=false,writing=Promise.resolve(),seq=0,editing=-1;
@@ -106,12 +106,18 @@ function fill(){
 }
 // Key layouts: Config.Map is always the layout in use, and save() copies it back to its entry.
 function initLayouts(){if(!c.Layouts?.length){c.Layouts=[{Name:'기본',Map:structuredClone(map())}];c.Layout=0}showLayouts()}
-function showLayouts(){$('layouts').replaceChildren(...c.Layouts.map((l,i)=>new Option(l.Name,i)));$('layouts').value=c.Layout;$('layoutDel').disabled=c.Layouts.length<2;$('layoutNew').disabled=$('layoutCopy').disabled=c.Layouts.length>=50}
-function useLayout(i){let on=map().On;c.Layout=i;c.Map=structuredClone(c.Layouts[i].Map);map().On=on;historyMap=[];slot=0;editing=-1;showLayouts();commit()}
+function showLayouts(){$('layouts').replaceChildren(...c.Layouts.map((l,i)=>new Option(l.Name,i)));$('layouts').value=c.Layout;$('layoutDel').disabled=c.Layouts.length<2;$('layoutNew').disabled=$('layoutCopy').disabled=$('layoutIn').disabled=c.Layouts.length>=50}
+function useLayout(i){let on=map().On;c.Layout=i;c.Map=structuredClone(c.Layouts[i].Map);map().On=on;historyMap=[];slot=0;editing=-1;extra=0;showLayouts();commit()}
 let naming=null
+// Called from Go when F8 is pressed in the mirroring window.
+function cycleLayout(i){if(!c?.Layouts?.[i]||i===c.Layout||grab!==null)return;endName(false);useLayout(i)}
+$('layoutOut').onclick=async()=>{try{if(await call('export',c))say("'"+c.Layouts[c.Layout].Name+"' 배치를 파일로 저장했어요.")}catch(e){fail(e)}}
+$('layoutIn').onclick=async()=>{try{let list=await call('import');if(!list)return
+ if(c.Layouts.length+list.length>50)throw Error('배치는 50개까지 저장할 수 있습니다.')
+ for(let l of list)c.Layouts.push({Name:freshName(l.Name),Map:l.Map});useLayout(c.Layouts.length-1);say(list.length>1?list.length+'개의 배치를 가져왔어요.':"'"+c.Layouts[c.Layout].Name+"' 배치를 가져왔어요.")}catch(e){fail(e)}}
 function askName(text,done){naming=done;$('layoutPick').hidden=true;$('layoutEdit').hidden=false;$('layoutText').value=text;$('layoutText').select();$('layoutText').focus()}
 function endName(ok){let done=naming,name=$('layoutText').value.trim();if(!done)return;if(ok&&!name){$('layoutText').focus();return}naming=null;$('layoutEdit').hidden=true;$('layoutPick').hidden=false;if(ok)done(name)}
-function freshName(base){let n=base,i=2;while(c.Layouts.some(l=>l.Name===n))n=base+' '+i++;return n.slice(0,40)}
+function freshName(base){let n=base.slice(0,40),i=2;while(c.Layouts.some(l=>l.Name===n))n=base.slice(0,36)+' '+i++;return n}
 function addLayout(name,m){c.Layouts.push({Name:name,Map:m});useLayout(c.Layouts.length-1);say("'"+name+"' 배치를 만들었어요.")}
 $('layouts').onchange=e=>{useLayout(+e.target.value);say("'"+c.Layouts[c.Layout].Name+"' 배치로 바꿨어요.")}
 $('layoutNew').onclick=()=>askName(freshName('새 배치'),n=>{let m=structuredClone(map());m.Points=m.Points.map(()=>({X:0,Y:0,Aspect:0}));addLayout(n,m)})
@@ -138,7 +144,7 @@ const HELP={
 route:['PC와 휴대폰을 잇는 방법입니다.',[['유선 USB',svg(phone(14,12,28,50)+L('M42 37H76')+R(76,20,34,26,'#e8eefb',3)+R(86,48,14,4,'#c6d6f5',1))],['무선 Wi-Fi',svg(phone(14,12,28,50)+L('M50 30q6 7 0 14M57 25q11 12 0 24M64 20q16 17 0 34')+R(80,20,34,26,'#e8eefb',3)+R(90,48,14,4,'#c6d6f5',1))]],[['유선','지연이 적고 안정적입니다. 게임에 알맞습니다.'],['무선','케이블이 없어 편하지만 Wi-Fi 상태에 따라 끊길 수 있습니다.']]],
 path:['화면을 가져오는 프로그램인 scrcpy가 있는 폴더입니다. scrcpy 5.2의 압축을 풀고 그 안의 scrcpy.exe를 찾아보기로 고르세요.'],
 scale:['게임이 그림을 그리는 크기를 80%로 줄여 달라고 휴대폰에 요청합니다. 받아들여지면 발열이 줄 수 있지만 화면이 조금 흐려집니다. 휴대폰이 거부할 수도 있습니다.',[['100%',svg(SCENE)],['80%',svg(blocks(2.5))]]],
-layout:['게임마다 키 배치를 따로 저장하고 골라 씁니다. 배치를 고치면 선택한 배치에 바로 저장됩니다. 미러링 중에 바꿔도 즉시 적용됩니다.',[['게임 A',svg(SCENE+pinKey(24,54,'W',1)+pinKey(78,56,'Q',1)+pinKey(102,46,'E',1))],['게임 B',svg(R(0,0,120,74,'#7a5bd0')+C(60,36,16,'#a98cf0')+pinKey(18,24,'1',1)+pinKey(18,52,'2',1)+pinKey(100,38,'F',1))]]],
+layout:['게임마다 키 배치를 따로 저장하고 골라 씁니다. 배치를 고치면 선택한 배치에 바로 저장됩니다. 미러링 중에는 F8로 다음 배치로 넘어갑니다. 내보내기로 만든 파일은 다른 PC에서 가져올 수 있습니다.',[['게임 A',svg(SCENE+pinKey(24,54,'W',1)+pinKey(78,56,'Q',1)+pinKey(102,46,'E',1))],['게임 B',svg(R(0,0,120,74,'#7a5bd0')+C(60,36,16,'#a98cf0')+pinKey(18,24,'1',1)+pinKey(18,52,'2',1)+pinKey(100,38,'F',1))]]],
 Size:['PC로 보내는 화면의 긴 쪽 크기입니다. 크게 하면 글씨까지 선명하고, 작게 하면 휴대폰과 PC의 부담이 줄어듭니다.',[['작게 (1024 px)',svg(blocks(6))],['크게 (1920 px · 원본)',svg(SCENE)]]],
 FPS:['1초에 보내는 화면 수의 한도입니다. 높이면 움직임이 부드럽고, 낮추면 발열과 배터리 사용이 줄어듭니다. 게임이나 휴대폰이 내는 것보다 높아지지는 않습니다.',[['30 FPS',svg(trail(4))],['60 FPS',svg(trail(9))]]],
 Rate:['1초에 보내는 영상의 양입니다. 낮으면 빠르게 움직일 때 화면이 뭉개집니다. 무선에서 자주 끊기면 낮춰 보세요.',[['낮게 (4 Mbps)',svg(smear())],['높게 (16 Mbps)',svg(SCENE)]]],
@@ -189,9 +195,12 @@ document.addEventListener('pointerover',e=>{if(pinned)return;let q=e.target.clos
 document.addEventListener('click',e=>{let q=e.target.closest?.('.q');if(q){e.preventDefault();pinHelp(q)}else if(helpAt&&!e.target.closest?.('#help'))hideHelp()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&helpAt){hideHelp();e.stopPropagation()}else if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('q')){e.preventDefault();e.stopPropagation();pinHelp(e.target)}},true)
 document.addEventListener('scroll',hideHelp,true);window.addEventListener('blur',hideHelp);window.addEventListener('resize',hideHelp)
-const SLOTS=[0,5,6,7,8,9,10,11,12],DIRS=['','위','왼쪽','아래','오른쪽'],RADII=[4,6,8,10,12,16]
+const SLOTS=[0,...Array.from({length:16},(_,i)=>i+5)],DIRS=['','위','왼쪽','아래','오른쪽'],RADII=[4,6,8,10,12,16]
 const fits=p=>!!p.Aspect&&Math.abs(p.Aspect/aspect-1)<=.04,dot=i=>!pt(i).Aspect?'':fits(pt(i))?'done':'other'
 const slotName=i=>i?'터치 '+(i-4):'이동 스틱',nextEmpty=()=>[...SLOTS.filter(i=>i>slot),...SLOTS].find(i=>!fits(pt(i))&&(!i||map().Keys[i]))
+// The first 8 touches are always listed, the others when used or added.
+let extra=0
+function lastTouch(){let n=Math.max(12,extra);for(let i=13;i<=20;i++)if(map().Keys[i]||pt(i).Aspect)n=Math.max(n,i);return n}
 function snapshot(){historyMap.push(structuredClone(map()));if(historyMap.length>35)historyMap.shift()}
 function commit(){save();draw()}
 function choose(i){slot=i;editing=-1;draw()}
@@ -209,7 +218,8 @@ function draw(){
  $('tiles').replaceChildren();$('move').replaceChildren();let box=$('binding');box.replaceChildren()
  let tile=(parent,i,name,cap)=>{let b=button(parent,'',()=>choose(i),'tile'+(i===slot?' chosen':''));b.setAttribute('aria-pressed',i===slot);b.innerHTML='<span><i class="'+dot(i)+'" style="display:inline-block;margin-right:7px"></i>'+name+'</span><span>'+cap+'</span>'}
  tile($('move'),0,'이동 스틱',[1,2,3,4].map(i=>'<kbd>'+keyName(i)+'</kbd>').join(' '))
- for(let i=5;i<=12;i++)tile($('tiles'),i,'터치 '+(i-4),'<kbd>'+keyName(i)+'</kbd>')
+ let last=lastTouch();for(let i=5;i<=last;i++)tile($('tiles'),i,'터치 '+(i-4),'<kbd>'+keyName(i)+'</kbd>')
+ if(last<20)button($('tiles'),'＋ 터치 추가',()=>{slot=editing=extra=last+1;draw()},'tile add')
  let title=document.createElement('b');title.textContent=slotName(slot);let tip=document.createElement('span');tip.className='help';tip.textContent=slot?'키를 눌러서 바꾸기':'방향 키와 스틱 크기';row(box,title,tip).style.marginTop=0
  let tools=row(box),side=tools
  if(slot){cap(tools,slot,slotName(slot))}else{

@@ -7,10 +7,14 @@ import (
 )
 
 type Spot struct{ X, Y, Aspect float64 }
+
+// slots: 0 is the movement stick, 1-4 its keys, the rest are touches.
+const slots = 21
+
 type Mapping struct {
 	On     bool
-	Points [13]Spot
-	Keys   [13]int
+	Points [slots]Spot
+	Keys   [slots]int
 	Radius int
 }
 
@@ -65,7 +69,7 @@ func (p Spot) coord(w, h int32) (int32, int32, bool) {
 	}
 	return int32(math.Round(p.X * float64(w-1))), int32(math.Round(p.Y * float64(h-1))), true
 }
-func vector(d [13]bool, r float64) (int32, int32, bool) {
+func vector(d [slots]bool, r float64) (int32, int32, bool) {
 	x, y := 0., 0.
 	if d[1] {
 		y--
