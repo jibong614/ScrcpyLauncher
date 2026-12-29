@@ -22,7 +22,7 @@ import (
 )
 
 // version is shown in the window and must match the file name in build.cmd.
-const version = "1.0.1"
+const version = "1.1.0"
 
 //go:embed ui.html
 var ui string
@@ -38,6 +38,7 @@ var state struct {
 	Phones                                  []device
 	ConnectedID, Model                      string
 	KActive, WActive, Busy, Running, Paused bool
+	Recording, Retry                        bool
 	Overlay                                 bool
 	Note, Result, Image, Fps, Info, Warn    string
 	Wireless                                string
@@ -157,12 +158,15 @@ func task(c Config, op string, x wireless) (string, error) {
 		mu.Lock()
 		defer mu.Unlock()
 		if run != nil {
-			proc := run.Process
+			proc, wait := run.Process, 3*time.Second
+			if state.Recording {
+				wait = 15 * time.Second // scrcpy still has to finish the video file
+			}
 			if !closeWindow(proc.Pid) {
 				proc.Kill()
 			} else {
 				go func() {
-					time.Sleep(3 * time.Second)
+					time.Sleep(wait)
 					mu.Lock()
 					defer mu.Unlock()
 					if run != nil && run.Process == proc {
@@ -178,6 +182,12 @@ func task(c Config, op string, x wireless) (string, error) {
 			return "", e
 		}
 		return "스크린샷 폴더 열기", exec.Command(filepath.Join(os.Getenv("SystemRoot"), "explorer.exe"), folder).Start()
+	case "records":
+		folder := recordFolder()
+		if e := os.MkdirAll(folder, 0700); e != nil {
+			return "", e
+		}
+		return "녹화 폴더 열기", exec.Command(filepath.Join(os.Getenv("SystemRoot"), "explorer.exe"), folder).Start()
 	case "license":
 		p := filepath.Join(dir, "NOTICE.txt")
 		if e := os.WriteFile(p, notice, 0600); e != nil {
@@ -228,6 +238,13 @@ func task(c Config, op string, x wireless) (string, error) {
 		if e != nil {
 			return "", e
 		}
+		video := ""
+		if c.Record {
+			if video, e = recordFile(); e != nil {
+				return "", e
+			}
+			args = append(args, "--record="+video)
+		}
 		f, e := os.OpenFile(filepath.Join(dir, "flip.log"), os.O_RDWR|os.O_TRUNC|os.O_CREATE, 0600)
 		if e != nil {
 			return "", e
@@ -252,13 +269,15 @@ func task(c Config, op string, x wireless) (string, error) {
 		lastFPS = time.Time{}
 		run = cmd
 		state.Running = true
+		state.Recording = video != ""
+		state.Retry = false
 		state.ConnectedID = c.Serial
 		state.Model = model
 		state.Fps = ""
 		state.Paused = false
 		state.Warn = ""
 		mu.Unlock()
-		go watch(cmd, f)
+		go watch(cmd, f, video)
 		return "미러링을 시작합니다. F9로 키매핑과 휠을 일시정지할 수 있어요.", nil
 	case "capture":
 		b, e := adb(c, "exec-out", "screencap", "-p")
@@ -311,7 +330,7 @@ func task(c Config, op string, x wireless) (string, error) {
 	}
 	return "", errors.New("지원하지 않는 작업")
 }
-func watch(c *exec.Cmd, f *os.File) {
+func watch(c *exec.Cmd, f *os.File, video string) {
 	done := make(chan struct{})
 	go func() {
 		var pos int64
@@ -337,11 +356,12 @@ func watch(c *exec.Cmd, f *os.File) {
 	e := c.Wait()
 	close(done)
 	f.Close()
-	go restoreAutoRotate()
+	saved := finishRecord(video)
 	mu.Lock()
 	defer mu.Unlock()
 	run = nil
 	state.Running = false
+	state.Recording = false
 	state.ConnectedID = ""
 	state.Model = ""
 	state.Fps = ""
@@ -350,6 +370,18 @@ func watch(c *exec.Cmd, f *os.File) {
 	state.Note = "미러링 종료"
 	if e != nil {
 		state.Note = "연결이 종료됐습니다. 고급에서 로그를 확인하세요."
+	}
+	if saved != "" {
+		state.Note += " • 녹화 저장: " + saved
+	}
+	if dropped(e) && cfg.Retry {
+		// Auto-rotate is restored after the last session, when the phone can be reached.
+		state.Note = "연결이 끊겨 다시 연결합니다."
+		state.Retry = true
+		retryID++
+		go reconnect(retryID, current)
+	} else {
+		go restoreAutoRotate()
 	}
 	state.Rev++
 }
@@ -419,6 +451,10 @@ func main() {
 				}
 			}
 			cfg = c
+			return true, nil
+		}
+		if op == "stop" && state.Retry {
+			endRetry("재연결을 중지했습니다.")
 			return true, nil
 		}
 		if state.Busy {

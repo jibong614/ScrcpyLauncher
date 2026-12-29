@@ -11,6 +11,11 @@ import (
 
 const pkg = "com.netmarble.arthdal"
 
+// Layout is a saved key layout. The page keeps the one in use equal to Config.Map.
+type Layout struct {
+	Name string
+	Map  Mapping
+}
 type Config struct {
 	Toolbar, Monitor, Overlay                                                                     bool
 	Path, Serial, Wifi                                                                            string
@@ -19,7 +24,10 @@ type Config struct {
 	Audio, Off, Awake, Full, Top, Pad, PowerOff, Borderless, Touches, Stats, View, NoClip, NoWake bool
 	Wheel, Reverse                                                                                bool
 	Step, Clear                                                                                   int
+	Record, Retry                                                                                 bool
 	Map                                                                                           Mapping
+	Layouts                                                                                       []Layout
+	Layout                                                                                        int
 }
 
 func baseConfig() Config {
@@ -54,12 +62,23 @@ func load(dir string) Config {
 	}
 	return c
 }
-func (c Config) valid() bool {
-	if c.Map.Radius < 0 || c.Map.Radius > 5 || c.Step < 3 || c.Step > 24 || c.Clear < 0 || c.Clear > 80 || c.FPS < 1 || c.FPS > 240 || c.Rate < 1 || c.Rate > 100 || c.Size < 0 || c.Size > 8192 || strings.ContainsAny(c.Serial, " \t\r\n\x00") || strings.HasPrefix(c.Serial, "-") {
+func (m Mapping) valid() bool {
+	if m.Radius < 0 || m.Radius > 5 {
 		return false
 	}
-	for _, v := range c.Map.Keys {
+	for _, v := range m.Keys {
 		if v < 0 || v >= len(names) {
+			return false
+		}
+	}
+	return true
+}
+func (c Config) valid() bool {
+	if !c.Map.valid() || len(c.Layouts) > 50 || c.Layout < 0 || c.Layout > 0 && c.Layout >= len(c.Layouts) || c.Step < 3 || c.Step > 24 || c.Clear < 0 || c.Clear > 80 || c.FPS < 1 || c.FPS > 240 || c.Rate < 1 || c.Rate > 100 || c.Size < 0 || c.Size > 8192 || strings.ContainsAny(c.Serial, " \t\r\n\x00") || strings.HasPrefix(c.Serial, "-") {
+		return false
+	}
+	for _, l := range c.Layouts {
+		if !l.Map.valid() || len([]rune(l.Name)) > 40 {
 			return false
 		}
 	}

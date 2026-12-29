@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -30,9 +31,11 @@ func TestConfig(t *testing.T) {
 	}
 	d := t.TempDir()
 	c.Serial = "test"
+	c.Layouts = []Layout{{"기본", c.Map}, {"게임 2", defaults()}}
+	c.Layout = 1
 	b, _ := json.Marshal(c)
 	os.WriteFile(filepath.Join(d, "flip5.json"), b, 0600)
-	if load(d) != c {
+	if !reflect.DeepEqual(load(d), c) {
 		t.Fatal("save")
 	}
 	c.Serial = ""
@@ -40,5 +43,27 @@ func TestConfig(t *testing.T) {
 	a, _ = c.args()
 	if strings.Contains(strings.Join(a, " "), "--mouse") {
 		t.Fatal("view")
+	}
+}
+func TestLayouts(t *testing.T) {
+	c := baseConfig()
+	if !c.valid() {
+		t.Fatal("no layouts")
+	}
+	c.Layout = 1
+	if c.valid() {
+		t.Fatal("index without layouts")
+	}
+	c.Layouts = []Layout{{"a", defaults()}, {"b", defaults()}}
+	if !c.valid() {
+		t.Fatal("two layouts")
+	}
+	c.Layouts[0].Map.Keys[5] = len(names)
+	if c.valid() {
+		t.Fatal("key out of range")
+	}
+	c.Layouts[0] = Layout{strings.Repeat("가", 41), defaults()}
+	if c.valid() {
+		t.Fatal("long name")
 	}
 }
