@@ -1,50 +1,80 @@
 <div align="center">
 
-<img src="docs/icon.png" width="72" alt="">
+<a href="https://jibong614.github.io/ScrcpyLauncher/"><img src="docs/banner.png" alt="ScrcpyLauncher. 휴대폰 게임을 PC 키보드와 마우스로"></a>
 
-# ScrcpyLauncher
+<br>
 
 **안드로이드 화면을 PC에서 보고, 키보드와 마우스로 조작하는 scrcpy 실행기**
 
-[![version](https://img.shields.io/badge/version-1.3.0-3566ef)](../../releases/latest)
-![platform](https://img.shields.io/badge/Windows-x64-0b1730)
-![scrcpy](https://img.shields.io/badge/scrcpy-5.2-1fae86)
-![go](https://img.shields.io/badge/Go-1.24+-00ADD8?logo=go&logoColor=white)
+[![최신 버전](https://img.shields.io/github/v/release/jibong614/ScrcpyLauncher?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=3566ef&style=for-the-badge)](../../releases/latest)
+[![Windows](https://img.shields.io/badge/Windows%2010%20%2F%2011-64%EB%B9%84%ED%8A%B8-0b1730?style=for-the-badge)](#설치-순서)
+[![scrcpy](https://img.shields.io/badge/scrcpy-5.2-1fae86?style=for-the-badge)](https://github.com/Genymobile/scrcpy/releases/tag/v5.2)
 
-[다운로드](../../releases/latest) · [설치 순서](#설치-순서) · [휴대폰 연결](#휴대폰-연결) · [키매핑](#키매핑) · [툴바](#툴바) · [자세한 설명서](README.txt)
+### [📖 그림으로 보는 설치 안내](https://jibong614.github.io/ScrcpyLauncher/) &nbsp;·&nbsp; [⬇️ ScrcpyLauncher.exe 받기](https://github.com/jibong614/ScrcpyLauncher/releases/latest/download/ScrcpyLauncher.exe)
 
-<img src="docs/mirroring.png" alt="미러링 창 위에 키 표시가 나오고 옆에 툴바가 붙은 모습">
-
-<sub>게임 화면은 설명을 위해 그린 예시입니다.</sub>
+[설치 순서](#설치-순서) · [휴대폰 연결](#휴대폰-연결) · [키매핑](#키매핑) · [툴바](#툴바) · [발열 줄이기](#발열-줄이기--프레임-향상) · [자세한 설명서](README.txt)
 
 </div>
 
 ## 주요 기능
 
-| | |
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/img/keymap.webp" alt="키 배치 편집 화면">
+<h3>⌨️ 키매핑</h3>
+폰 화면을 불러와 버튼 위치를 클릭하면 키가 배치됩니다. 이동 스틱과 터치 버튼 16개까지 쓰고, 게임마다 배치를 저장해 <kbd>F8</kbd>로 바꿉니다.
+</td>
+<td width="50%" valign="top">
+<img src="docs/img/wifi.webp" alt="무선 Wi-Fi 연결 화면">
+<h3>📶 유선 · 무선 연결</h3>
+스위치 하나로 USB와 Wi-Fi를 바꿉니다. 무선 주소는 USB로 연결된 폰에서 가져올 수 있습니다.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/img/mirroring.webp" alt="미러링 창 위에 키가 표시된 모습">
+<h3>👁️ 키 표시</h3>
+배치한 키를 미러링 창 위에 반투명하게 보여 줍니다. 투명도를 조절할 수 있습니다. <sub>게임 화면은 설명을 위해 그린 예시입니다.</sub>
+</td>
+<td valign="top">
+<img src="docs/img/game.webp" alt="게임과 비율을 고르는 화면">
+<h3>🌡️ 발열 줄이기 · 프레임 향상</h3>
+게임을 골라 그리는 해상도를 90~50%로 줄입니다. 휴대폰이 뜨겁거나 게임이 끊길 때 씁니다.
+</td>
+</tr>
+</table>
+
+| 이런 것도 됩니다 | |
 |---|---|
-| **유선 · 무선 연결** | 스위치 하나로 USB와 Wi-Fi를 전환합니다. 무선 주소는 USB로 연결된 폰에서 가져올 수 있습니다. |
-| **키매핑** | 폰 화면을 불러와 버튼 위치를 클릭하면 키가 배치됩니다. 이동 스틱과 터치 버튼 16개까지 쓸 수 있습니다. |
-| **배치 여러 개 저장** | 게임마다 키 배치를 따로 저장하고 `F8`로 바꿉니다. 파일로 내보내고 가져올 수도 있습니다. |
-| **키 표시** | 배치한 키를 미러링 창 위에 반투명하게 보여 줍니다. 투명도를 조절할 수 있습니다. |
-| **휠 확대 · 축소** | 마우스 휠을 두 손가락 확대/축소 동작으로 바꿉니다. |
-| **툴바** | 뒤로, 홈, 볼륨, 회전, 스크린샷 등을 미러링 창 옆에서 바로 누릅니다. |
-| **화면 녹화** | 미러링하는 동안 화면과 소리를 MKV로 저장합니다. |
-| **자동 재연결** | 케이블이나 Wi-Fi가 잠깐 끊기면 2분 동안 다시 연결합니다. |
-| **항목별 도움말** | 설정 이름 옆 물음표 아이콘에 마우스를 올리면 바꿨을 때의 차이를 글과 그림으로 보여 줍니다. |
-| **발열 줄이기 · 프레임 향상** | 게임을 골라 그리는 해상도를 90~50%로 줄입니다. 발열과 끊김을 줄이는 데 씁니다. |
-| **상태 표시** | FPS, 배터리 잔량, 온도, 발열 단계를 툴바에 표시합니다. |
+| 🧰 **툴바** | 뒤로, 홈, 볼륨, 회전, 스크린샷 등을 미러링 창 옆에서 바로 누릅니다. |
+| 📊 **상태 표시** | FPS, 배터리 잔량, 온도, 발열 단계를 툴바에 표시합니다. |
+| 🔍 **휠 확대 · 축소** | 마우스 휠을 두 손가락 확대/축소 동작으로 바꿉니다. |
+| 🎬 **화면 녹화** | 미러링하는 동안 화면과 소리를 MKV로 저장합니다. |
+| 🔄 **자동 재연결** | 케이블이나 Wi-Fi가 잠깐 끊기면 2분 동안 다시 연결합니다. |
+| 📁 **배치 내보내기 · 가져오기** | 키 배치를 파일로 저장해 다른 PC에서 불러옵니다. |
+| 💡 **항목별 도움말** | 물음표 아이콘에 마우스를 올리면 바꿨을 때의 차이를 글과 그림으로 보여 줍니다. |
 
 ## 설치 순서
 
-**1. scrcpy 다운로드**
-[scrcpy 5.2 공식 다운로드 페이지](https://github.com/Genymobile/scrcpy/releases/tag/v5.2)의 Assets에서 Windows 64비트용 **`scrcpy-win64-v5.2.zip`** 을 받습니다.
+> [!TIP]
+> 처음이라면 [그림으로 보는 설치 안내](https://jibong614.github.io/ScrcpyLauncher/#install)를 따라 하세요. 휴대폰 설정까지 6단계로 나와 있습니다.
 
-**2. 압축 해제**
-원하는 설치 경로에 압축을 풉니다. 예: `C:\scrcpy-win64-v5.2`
+### 1. scrcpy 내려받기
 
-**3. 실행기 넣기**
-[Releases](../../releases/latest)에서 **`ScrcpyLauncher.exe`** 를 받아 압축을 푼 폴더에 넣습니다. `scrcpy.exe`와 같은 위치여야 합니다.
+**[scrcpy-win64-v5.2.zip 받기](https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-win64-v5.2.zip)** (공식 파일, 11 MB)
+
+직접 고르려면 [공식 다운로드 페이지](https://github.com/Genymobile/scrcpy/releases/tag/v5.2)의 Assets에서 이름에 `win64`가 들어간 파일을 받으세요.
+
+### 2. 압축 풀기
+
+받은 파일을 마우스 오른쪽 버튼으로 누르고 **압축 풀기**를 고른 뒤, 풀 위치에 `C:\`를 적습니다. `C:\scrcpy-win64-v5.2` 폴더가 생깁니다.
+
+위치를 바꾸지 않고 풀었다면 같은 이름의 폴더가 두 겹으로 생깁니다. **`scrcpy.exe`가 보이는 안쪽 폴더**를 쓰세요.
+
+### 3. 같은 폴더에 실행기 넣기
+
+**[ScrcpyLauncher.exe 받기](https://github.com/jibong614/ScrcpyLauncher/releases/latest/download/ScrcpyLauncher.exe)** 후 압축을 푼 폴더에 넣습니다. 이 파일은 압축을 풀 필요가 없습니다.
 
 ```text
 C:\scrcpy-win64-v5.2
@@ -54,22 +84,28 @@ C:\scrcpy-win64-v5.2
 └─ (나머지 scrcpy 파일은 그대로)
 ```
 
-**4. 실행**
-`ScrcpyLauncher.exe`를 더블클릭합니다. 버전은 창 제목에서 볼 수 있습니다.
+### 4. 실행하기
 
-새 버전으로 바꿀 때는 실행기를 닫고 같은 이름의 파일을 덮어쓰세요. 설정은 그대로 이어집니다. 파일명에 버전이 붙은 예전 파일은 지워도 됩니다.
+`ScrcpyLauncher.exe`를 더블클릭합니다. **scrcpy 경로** 옆에 `✓ 찾았어요`가 보이면 준비가 끝났습니다. 이제 [휴대폰을 연결](#휴대폰-연결)하세요.
 
-> [!NOTE]
-> - 이 실행기는 Windows 64비트 전용입니다. macOS와 Linux에서는 실행되지 않습니다.
-> - 창이 열리지 않으면 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)을 설치하세요.
-> - scrcpy를 찾지 못하면 연결 탭의 **찾아보기**로 `scrcpy.exe`를 지정하세요.
+<details>
+<summary><b>실행이 안 되거나 새 버전으로 바꿀 때</b></summary>
+
+- **"Windows의 PC 보호" 창이 뜨면:** 서명이 없는 새 프로그램이라 나오는 안내입니다. 이 저장소에서 받은 파일이 맞는지 확인한 뒤 **추가 정보 → 실행**을 누르세요.
+- **창이 열리지 않으면:** [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)을 설치하세요.
+- **scrcpy를 찾지 못하면:** 연결 탭의 **찾아보기**로 `scrcpy.exe`를 지정하세요.
+- **새 버전으로 바꿀 때:** 실행기를 닫고 같은 이름의 파일을 덮어쓰세요. 설정은 그대로 이어집니다. 버전은 창 제목에서 볼 수 있습니다.
+- Windows 64비트 전용입니다. macOS와 Linux에서는 실행되지 않습니다.
+
+</details>
 
 ## 휴대폰 연결
 
-1. 휴대폰의 개발자 옵션에서 **USB 디버깅**을 켜고 케이블을 연결합니다.
-2. 실행기에서 **휴대폰 연결**을 누릅니다. 폰에 디버깅 허용 창이 뜨면 허용하세요.
+1. **설정 → 휴대전화 정보 → 소프트웨어 정보**에서 **빌드번호**를 7번 눌러 개발자 옵션을 켭니다. (갤럭시 기준)
+2. **설정 → 개발자 옵션**에서 **USB 디버깅**을 켜고 케이블을 연결합니다.
+3. 실행기에서 **휴대폰 연결**을 누릅니다. 폰에 디버깅 허용 창이 뜨면 허용하세요.
 
-<img src="docs/connect-usb.png" alt="유선 USB 연결 화면">
+<img src="docs/img/usb.webp" alt="유선 USB 연결 화면">
 
 ### 무선으로 연결하기
 
@@ -81,11 +117,7 @@ PC와 휴대폰이 같은 Wi-Fi에 있어야 합니다.
 > [!WARNING]
 > 주소 가져오기는 휴대폰의 5555 포트를 재부팅할 때까지 열어 둡니다. 공용 Wi-Fi에서는 사용하지 마세요.
 
-<img src="docs/connect-wifi.png" alt="무선 Wi-Fi 연결 화면">
-
 ## 키매핑
-
-<img src="docs/keymap.png" alt="키 배치 편집 화면">
 
 1. 휴대폰에서 게임을 켜고 조작 버튼이 보이게 둡니다.
 2. **키매핑** 탭에서 **화면 불러오기**를 누릅니다.
