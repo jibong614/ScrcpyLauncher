@@ -75,6 +75,11 @@ func (m Mapping) valid() bool {
 		if v < 0 || v >= len(names) || m.Kinds[i] < 0 || m.Kinds[i] >= kinds || m.Args[i] < 0 || m.Args[i] > 400 || len(m.Steps[i]) > maxSteps {
 			return false
 		}
+		if t := m.Tapes[i]; t != nil {
+			if _, ok := t.events(); !ok {
+				return false
+			}
+		}
 		for _, s := range m.Steps[i] {
 			if s.X < 0 || s.X > 1 || s.Y < 0 || s.Y > 1 || s.Wait < 0 || s.Wait > maxWait {
 				return false

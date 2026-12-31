@@ -34,7 +34,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 .k1{--kind:#ffb347}.k2{--kind:#5fe0b0}.k3{--kind:#c9a2ff}.k4{--kind:#ff8fb8}:root[data-theme=light] #pal .k1{--kind:#c26e00}:root[data-theme=light] #pal .k2{--kind:#0c8f63}:root[data-theme=light] #pal .k3{--kind:#7a4bd0}:root[data-theme=light] #pal .k4{--kind:#c23a72}.pin.k1,.pin.k2,.pin.k3,.pin.k4{border-color:var(--kind)}.pin:after{content:attr(data-kind);position:absolute;top:100%;margin-top:2px;padding:0 5px;border-radius:6px;background:#0c1426d9;color:var(--kind);font:600 10px/15px 'Malgun Gothic',sans-serif;white-space:nowrap;pointer-events:none}.pin:not([data-kind]):after{display:none}
 .del{position:absolute;right:-11px;top:-11px;width:20px;height:20px;border-radius:50%;background:#c23b46;border:2px solid white;color:white;font:bold 12px/16px 'Segoe UI',sans-serif;text-align:center;cursor:pointer}.reach{position:absolute;transform:translate(-50%,-50%);border:2px dashed #5fe0b0aa;border-radius:50%;pointer-events:none}#board.armed{box-shadow:0 0 0 3px var(--accent)}.tile em{font:600 11px 'Malgun Gothic',sans-serif;margin-left:5px;color:var(--mute)}
 #layoutGame{flex-basis:100%;padding-top:9px;border-top:1px solid var(--line);font-size:13px}#layoutGame b{font-weight:600}#appName{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pin.step{width:24px;height:24px;font-size:12px;border-width:1.5px;background:#5c1f3dd9}#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lines path{fill:none;stroke:#ff8fb8;stroke-width:2;stroke-dasharray:5 4}#steps{display:grid;gap:5px;margin-top:8px}#steps>div{display:flex;align-items:center;gap:7px;font-size:13px;min-height:32px}#steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5c1f3d;color:#fff;font:bold 12px 'Segoe UI',sans-serif;flex-shrink:0}#steps input{width:68px;padding:4px 7px;text-align:right}#steps button{margin-left:auto;padding:3px 9px}#binding .stepAdd{width:100%;margin-top:8px}#shotNote button{border:0;background:none;padding:0;color:var(--link);font-size:12px;text-decoration:underline}
+.pin.step{width:24px;height:24px;font-size:12px;border-width:1.5px;background:#5c1f3dd9}#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lines path{fill:none;stroke:#ff8fb8;stroke-width:2;stroke-dasharray:5 4}#lines.tape path{stroke-width:7;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}#steps{display:grid;gap:5px;margin-top:8px}#steps>div{display:flex;align-items:center;gap:7px;font-size:13px;min-height:32px}#steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5c1f3d;color:#fff;font:bold 12px 'Segoe UI',sans-serif;flex-shrink:0}#steps input{width:68px;padding:4px 7px;text-align:right}#steps button{margin-left:auto;padding:3px 9px}#binding .stepAdd{width:100%;margin-top:8px}#shotNote button{border:0;background:none;padding:0;color:var(--link);font-size:12px;text-decoration:underline}
 #binding .line{min-height:34px;font-size:13px}#binding .line select{width:58%}
 .chips{display:flex;flex-wrap:wrap;gap:7px;min-height:38px}.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 6px 6px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--field);font-size:13px;font-weight:600;cursor:grab;touch-action:none;user-select:none}.chip:focus-visible{outline:2px solid #7698ff}.chip.moving{opacity:.55;border-style:dashed}.chip.fixed{cursor:default;color:var(--mute);background:transparent;padding-right:12px}.chip button{border:0;background:transparent;padding:0 6px;color:var(--mute);font-size:15px;line-height:20px}.chip button:hover{color:var(--bad)}#barOff button{font-size:13px;padding:6px 12px;color:var(--mute)}.cap2{font-size:12px;color:var(--mute);margin:12px 0 6px}
 </style>
@@ -63,12 +63,12 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 </section>
 <section id="more"><div class="grid"><div class="col"><div class="card"><h3>영상과 소리</h3><div id="quality"></div></div><div class="card"><h3>미러링 창</h3><div id="windowOptions"></div></div><div class="card"><h3>이 프로그램</h3><div id="program"></div></div></div><div class="col"><div class="card"><h3>조작 방식</h3><div id="input"></div><p class="help" id="inputWhy"></p></div><div class="card"><h3>휴대폰</h3><div id="phoneOptions"></div></div></div></div>
 <div class="card mt"><div class="row"><b class="grow" data-help="Bar">툴바 버튼</b><button id="barReset">기본값으로</button></div><p class="cap2">보이는 버튼 · 끌거나 방향키로 순서를 바꾸고 ×로 숨기세요. 뒤로 · 홈 · 최근 앱은 항상 툴바 맨 아래에 있어요.</p><div id="barOn" class="chips"></div><p class="cap2">숨긴 버튼 · 누르면 다시 보여요.</p><div id="barOff" class="chips"></div></div>
-<div class="card mt"><details style="font-size:13px"><summary style="cursor:pointer;color:var(--link);font-weight:600">미러링 툴바 사용법</summary><p class="help mt">창을 옮기거나 크기를 바꾸는 동안 툴바를 숨긴 후 옆에 다시 표시합니다. 아이콘에 마우스를 올려 기능을 확인하세요. 화살표로 접고 펼칩니다. 빨간 동그라미는 녹화 버튼입니다. 한 번 누르면 시작하고 다시 누르면 저장합니다.</p><p class="help mt">전원 버튼은 폰을 잠글 수 있어요. 화면만 끄려면 바로 아래 휴대폰 아이콘을 사용하세요. 우클릭은 화면 켜기입니다.</p><p class="help mt">파란 버튼은 현재 세션에서 켜진 기능입니다. F9로 키와 휠을 함께 멈출 수 있어요. 입력 기본값은 연결 탭에서 변경하세요.</p><p class="help mt">B는 배터리 온도, AP는 칩 온도, T는 Android 발열 단계입니다. 조회할 수 없으면 —로 표시합니다.</p></details></div><div class="card mt row"><div class="grow"><b>도구</b><p class="muted">연결이 안 되거나 화면이 끊기면 로그에서 원인을 확인할 수 있어요.</p></div><button data-action="shots">캡처 폴더</button><button data-action="records">녹화 폴더</button><button data-action="log">로그 보기</button><button data-action="license">오픈소스 고지</button></div></section>
+<div class="card mt"><details style="font-size:13px"><summary style="cursor:pointer;color:var(--link);font-weight:600">미러링 툴바 사용법</summary><p class="help mt">창을 옮기거나 크기를 바꾸는 동안 툴바를 숨긴 후 옆에 다시 표시합니다. 아이콘에 마우스를 올려 기능을 확인하세요. 화살표로 접고 펼칩니다. 빨간 동그라미는 녹화 버튼입니다. 한 번 누르면 시작하고 다시 누르면 저장합니다.</p><p class="help mt">점 세 개가 이어진 버튼(F7)은 조작 녹화입니다. 누른 뒤 게임을 조작하고, 다시 눌러 끝낸 다음 재생할 키를 누르세요. 그 키를 누르면 녹화한 조작이 그대로 재생됩니다. 화면은 저장하지 않습니다.</p><p class="help mt">전원 버튼은 폰을 잠글 수 있어요. 화면만 끄려면 바로 아래 휴대폰 아이콘을 사용하세요. 우클릭은 화면 켜기입니다.</p><p class="help mt">파란 버튼은 현재 세션에서 켜진 기능입니다. F9로 키와 휠을 함께 멈출 수 있어요. 입력 기본값은 연결 탭에서 변경하세요.</p><p class="help mt">B는 배터리 온도, AP는 칩 온도, T는 Android 발열 단계입니다. 조회할 수 없으면 —로 표시합니다.</p></details></div><div class="card mt row"><div class="grow"><b>도구</b><p class="muted">연결이 안 되거나 화면이 끊기면 로그에서 원인을 확인할 수 있어요.</p></div><button data-action="shots">캡처 폴더</button><button data-action="records">녹화 폴더</button><button data-action="log">로그 보기</button><button data-action="license">오픈소스 고지</button></div></section>
 </main>
 <dialog id="update" aria-labelledby="updateTitle"><h3 id="updateTitle"></h3><p id="updateText"></p><progress id="updateBar" max="100" hidden></progress><div class="row"><button id="updateNews">바뀐 내용 보기</button><span class="grow"></span><button id="updateLater">나중에</button><button class="blue" id="updateGo">업데이트</button></div></dialog>
 <div id="float"><div id="alert" role="alert" hidden><span id="alertText" class="grow"></span><button id="alertClose">닫기</button></div><div id="redo" hidden><span class="grow">바꾼 설정은 다시 연결해야 적용돼요.</span><button class="blue" id="redoGo">다시 연결</button></div></div>
 <div id="help" role="tooltip" hidden></div>
-<footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note"></span><span id="metrics"></span><span id="warn"></span><kbd>F8</kbd> 다음 배치 <kbd>F9</kbd> 일시정지</div></footer>
+<footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note"></span><span id="metrics"></span><span id="warn"></span><kbd>F7</kbd> 조작 녹화 <kbd>F8</kbd> 다음 배치 <kbd>F9</kbd> 일시정지</div></footer>
 <script>
 const $=id=>document.getElementById(id),call=(op,c={},x={})=>window.bridge('TOKEN_HERE',op,c,x);
 let c,keys,live=false,rev=-1,slot=0,historyMap=[],grab=null,aspect=2636/1080,loaded=false,writing=Promise.resolve(),seq=0,editing=-1;
@@ -154,7 +154,7 @@ function endName(ok){let done=naming,name=$('layoutText').value.trim();if(!done)
 function freshName(base){let n=base.slice(0,40),i=2;while(c.Layouts.some(l=>l.Name===n))n=base.slice(0,36)+' '+i++;return n}
 function addLayout(name,m){c.Layouts.push({Name:name,Map:m,Shot:c.Layouts[c.Layout].Shot});useLayout(c.Layouts.length-1);say("'"+name+"' 배치를 만들었어요.")}
 $('layouts').onchange=e=>{useLayout(+e.target.value);say("'"+c.Layouts[c.Layout].Name+"' 배치로 바꿨어요.")}
-$('layoutNew').onclick=()=>askName(freshName('새 배치'),n=>{let m=structuredClone(map());m.Points=m.Points.map(()=>({X:0,Y:0,Aspect:0}));m.Kinds.fill(0);m.Args.fill(0);m.Steps.fill(null);addLayout(n,m)})
+$('layoutNew').onclick=()=>askName(freshName('새 배치'),n=>{let m=structuredClone(map());m.Points=m.Points.map(()=>({X:0,Y:0,Aspect:0}));m.Kinds.fill(0);m.Args.fill(0);m.Steps.fill(null);m.Tapes?.fill(null);addLayout(n,m)})
 $('layoutCopy').onclick=()=>askName(freshName(c.Layouts[c.Layout].Name.slice(0,32)+' 복사본'),n=>addLayout(n,structuredClone(map())))
 $('layoutName').onclick=()=>askName(c.Layouts[c.Layout].Name,n=>{c.Layouts[c.Layout].Name=n;showLayouts();save()})
 $('layoutDel').onclick=()=>{let l=c.Layouts[c.Layout];if(c.Layouts.length<2||!confirm("'"+l.Name+"' 배치를 삭제할까요? 되돌릴 수 없습니다."))return;c.Layouts.splice(c.Layout,1);useLayout(Math.max(0,c.Layout-1));say("'"+l.Name+"' 배치를 삭제했어요.")}
@@ -189,7 +189,7 @@ Audio:['휴대폰 소리를 PC 스피커로 듣습니다. 켜면 소리는 휴�
 Off:['미러링하는 동안 휴대폰 화면만 끕니다. PC에는 계속 보이고 게임도 계속 실행됩니다. 휴대폰의 발열과 배터리 사용이 줄어듭니다.',[['끔',svg(phone(12,10,28,54)+R(56,14,54,38,'#5b8def',3,'stroke="#e8eefb" stroke-width="3"')+R(74,56,18,4,'#c6d6f5',1))],['켬',svg(phone(12,10,28,54,'','#05080f')+R(56,14,54,38,'#5b8def',3,'stroke="#e8eefb" stroke-width="3"')+R(74,56,18,4,'#c6d6f5',1))]]],
 Map:['PC의 키를 누르면 휴대폰 화면의 정해 둔 자리를 터치합니다.',[['키보드를 누르면',svg([['W',60,24],['A',36,48],['S',60,48],['D',84,48]].map(([t,x,y])=>R(x-10,y-11,20,20,t==='W'?'#3264ec':'#e8eefb',4)+T(x,y+3,t,11,t==='W'?'#fff':'#23499f')).join(''))],['스틱이 움직여요',svg(phone(8,8,104,58)+C(38,42,16,'#ffffff33','stroke="#fff" stroke-dasharray="3 3"')+C(38,31,7,'#fff'))]],[['켬','배치한 키만 동작하고, 글자 입력은 휴대폰에 전달되지 않습니다.'],['끔','PC 키보드로 휴대폰에 글자를 입력할 수 있습니다.']]],
 Multi:['누른 키마다 손가락을 하나씩 따로 씁니다. 끄면 예전처럼 한 번에 한 곳만 누릅니다. 연결할 때 휴대폰에 입력 전용 연결을 하나 더 만듭니다.',[['켬 · 이동하면서 스킬',svg(phone(8,8,104,58)+C(34,44,13,'#ffffff33','stroke="#fff" stroke-dasharray="3 3"')+C(34,35,6,'#fff')+C(90,46,8,'#ffd977')+C(74,52,6,'#ffd977'))],['끔 · 한 번에 하나',svg(phone(8,8,104,58)+C(34,44,13,'#ffffff33','stroke="#fff" stroke-dasharray="3 3"')+C(90,46,8,'#ffd977'))]],[['동작하지 않으면','키 입력이 전혀 되지 않는 휴대폰이라면 꺼 보세요.'],['미러링 화면 방향','자동일 때만 동작합니다.']]],
-Kind:['아이콘을 게임 화면으로 끌어다 놓고, 누를 키를 정합니다. 놓은 뒤에도 누르는 방식을 바꿀 수 있습니다.','',[['이동','W A S D로 움직이는 스틱입니다. 스틱 한가운데에 놓으세요.'],['터치','키를 누르고 있는 동안 그 자리를 계속 누릅니다.'],['연타','키를 누르고 있으면 빠르게 반복해서 누릅니다.'],['조준','키를 누른 채 마우스로 방향을 정하고, 떼면 스킬이 나갑니다. 화면 가운데에서 마우스가 있는 쪽을 향합니다.'],['시점','키를 한 번 누르면 마우스로 시점을 돌립니다. 다시 누르면 꺼집니다. 켜져 있는 동안 마우스 커서는 보이지 않습니다.'],['매크로','키를 한 번 누르면 정한 자리를 차례로 누릅니다. F9를 누르거나 미러링 창을 벗어나면 멈춥니다. 매크로를 금지하는 게임도 있으니 게임 운영 정책을 먼저 확인하세요.']]],
+Kind:['아이콘을 게임 화면으로 끌어다 놓고, 누를 키를 정합니다. 놓은 뒤에도 누르는 방식을 바꿀 수 있습니다.','',[['이동','W A S D로 움직이는 스틱입니다. 스틱 한가운데에 놓으세요.'],['터치','키를 누르고 있는 동안 그 자리를 계속 누릅니다.'],['연타','키를 누르고 있으면 빠르게 반복해서 누릅니다.'],['조준','키를 누른 채 마우스로 방향을 정하고, 떼면 스킬이 나갑니다. 화면 가운데에서 마우스가 있는 쪽을 향합니다.'],['시점','키를 한 번 누르면 마우스로 시점을 돌립니다. 다시 누르면 꺼집니다. 켜져 있는 동안 마우스 커서는 보이지 않습니다.'],['매크로','키를 한 번 누르면 정한 자리를 차례로 누릅니다. F9를 누르거나 미러링 창을 벗어나면 멈춥니다. 미러링 창에서 F7로 직접 조작한 것을 녹화해 넣을 수도 있습니다. 매크로를 금지하는 게임도 있으니 게임 운영 정책을 먼저 확인하세요.']]],
 Theme:['이 프로그램의 색을 고릅니다. 미러링 화면에는 영향이 없습니다.'],
 Bar:['미러링 창 옆 툴바에 보일 버튼과 순서를 고릅니다. 바꾸면 바로 적용됩니다. 맨 위의 접기 버튼과 맨 아래의 뒤로, 홈, 최근 앱은 항상 보입니다.'],
 Wheel:['마우스 휠을 굴리면 두 손가락으로 벌리거나 오므리는 동작을 합니다. 게임이 두 손가락 확대를 지원해야 합니다. 끄면 휠은 일반 스크롤로 동작합니다.',[['휠을 위로',svg(wheel(true))],['화면 확대',svg(fingers(20))]]],
@@ -259,14 +259,20 @@ const ink=['','k1','k2','k3','k4'],draw26=i=>'<svg viewBox="0 0 26 26" fill="non
 // armed: the palette entry that the next click on the picture places; 0 is the stick, then the kinds.
 let armed=-1
 // adding: clicks on the picture append places to the macro of the chosen slot.
-const MACRO=4,MOST=9,steps=i=>kind(i)===MACRO?map().Steps[i]||[]:[]
+const MACRO=4,MOST=9,steps=i=>kind(i)===MACRO&&!tape(i)?map().Steps[i]||[]:[]
+// tape: a demonstration recorded in the mirroring window. The macro plays it instead of its places.
+const tape=i=>kind(i)===MACRO?map().Tapes?.[i]||null:null,setTape=(i,t)=>{(map().Tapes??=Array(21).fill(null))[i]=t}
+// Called from Go after a recording, with the key n that plays it.
+function addTape(at,i,n,p,t){if(!c||at!==c.Layout)return;endName(false);snapshot();let m=map();m.Keys[i]=n;m.Points[i]=p;m.Kinds[i]=MACRO;m.Args[i]=0;m.Steps[i]=null;setTape(i,t);slot=i;editing=armed=-1;adding=false;commit()}
+// tracks reads the format of demo.go: every finger as a list of points in percent.
+function tracks(t){let b=Uint8Array.from(atob(t.Data),x=>x.charCodeAt(0)),live={},all=[];for(let k=0;k<b.length;){while(b[k]&128)k++;k++;let a=b[k]>>4,f=b[k++]&15;if(a===1){delete live[f];continue}let p=[(b[k]<<8|b[k+1])/655.35,(b[k+2]<<8|b[k+3])/655.35];k+=4;if(a===0)all.push(live[f]=[p]);else live[f]?.push(p)}return all}
 let adding=false,stepAt=-1
 function addMore(on){adding=on;armed=editing=-1;draw()}
 function arm(i){adding=false;armed=i;editing=-1;draw()}
 function drop(i,x,y){
  if(!loaded){armed=-1;draw();say('먼저 게임 화면을 불러오세요.');return}
  let free=SLOTS.filter(n=>n&&!pt(n).Aspect),to=i?(free.includes(slot)?slot:free.find(n=>map().Keys[n])??free[0]):0;if(to===undefined){armed=-1;draw();say('터치는 16개까지 놓을 수 있어요.');return}
- let lim=v=>Math.max(0,Math.min(1,v));snapshot();map().Points[to]={X:lim(x),Y:lim(y),Aspect:aspect};if(i){map().Kinds[to]=i-1;map().Args[to]=0;map().Steps[to]=null}
+ let lim=v=>Math.max(0,Math.min(1,v));snapshot();map().Points[to]={X:lim(x),Y:lim(y),Aspect:aspect};if(i){map().Kinds[to]=i-1;map().Args[to]=0;map().Steps[to]=null;setTape(to,null)}
  armed=-1;adding=false;slot=to;extra=Math.max(extra,to);editing=to||-1;commit()}
 function initPalette(){
  ICONS.forEach(([name],i)=>{
@@ -282,16 +288,16 @@ function lastTouch(){let n=Math.max(12,extra);for(let i=13;i<=20;i++)if(map().Ke
 function snapshot(){historyMap.push(structuredClone(map()));if(historyMap.length>35)historyMap.shift()}
 function commit(){save();draw()}
 function choose(i){adding=false;slot=i;editing=armed=-1;draw()}
-function bind(i,n){snapshot();if(n){let other=map().Keys.indexOf(n);if(other!==-1&&other!==i){map().Keys[other]=map().Keys[i];say((other>4?slotName(other):'이동 '+DIRS[other])+'에 있던 키와 서로 바꿨어요.')}}map().Keys[i]=n;editing=-1;if(n&&fits(pt(i))&&kind(i)===MACRO&&!steps(i).length)adding=true;commit()}
+function bind(i,n){snapshot();if(n){let other=map().Keys.indexOf(n);if(other!==-1&&other!==i){map().Keys[other]=map().Keys[i];say((other>4?slotName(other):'이동 '+DIRS[other])+'에 있던 키와 서로 바꿨어요.')}}map().Keys[i]=n;editing=-1;if(n&&fits(pt(i))&&kind(i)===MACRO&&!tape(i)&&!steps(i).length)adding=true;commit()}
 function keyName(i){return map().Keys[i]?keys[map().Keys[i]]:'–'}
 function button(parent,text,fn,cls=''){let b=document.createElement('button');b.textContent=text;b.onclick=fn;b.className=cls;parent.append(b);return b}
 function cap(parent,i,title){let on=editing===i,b=button(parent,on?'…':keyName(i),()=>{editing=on?-1:i;draw()},'cap'+(on?' rec':''));b.title=title+' 키 바꾸기';b.setAttribute('aria-label',b.title+', 현재 '+keyName(i));return b}
-function wipe(i){map().Points[i]={X:0,Y:0,Aspect:0};map().Kinds[i]=map().Args[i]=0;map().Steps[i]=null}
+function wipe(i){map().Points[i]={X:0,Y:0,Aspect:0};map().Kinds[i]=map().Args[i]=0;map().Steps[i]=null;setTape(i,null)}
 function clearSpot(i){if(!pt(i).Aspect)return;snapshot();wipe(i);commit()}
 function row(parent,...items){let d=document.createElement('div');d.className='row';d.append(...items);parent.append(d);return d}
 function draw(){
  if(!c)return
- if(adding&&(kind(slot)!==MACRO||!fits(pt(slot))||!loaded||steps(slot).length>=MOST))adding=false
+ if(adding&&(kind(slot)!==MACRO||tape(slot)||!fits(pt(slot))||!loaded||steps(slot).length>=MOST))adding=false
  $('shotNote').hidden=!loaded||!saved
  let empty=nextEmpty(),label=slotName(slot)+(slot?' ('+keyName(slot)+')':'')
  $('undo').disabled=!historyMap.length;$('clearAll').disabled=!SLOTS.some(i=>pt(i).Aspect);$('capture').textContent=loaded?'화면 다시 불러오기':'화면 불러오기'
@@ -310,7 +316,7 @@ function draw(){
  if(slot)button(tools,editing===slot?'취소':'키 바꾸기',()=>{editing=editing===slot?-1:slot;draw()},'light')
  if(slot){
  let line=(name,e)=>{let l=document.createElement('label');l.className='line';let t=document.createElement('span');t.textContent=name;l.append(t,e);box.append(l);return l}
- let way=document.createElement('select');way.setAttribute('aria-label','누르는 방식');KINDS.forEach((k,i)=>way.add(new Option(k[0],i)));way.value=kind(slot);way.onchange=()=>{snapshot();map().Kinds[slot]=+way.value;map().Args[slot]=0;map().Steps[slot]=null;adding=+way.value===MACRO;commit()};line('누르는 방식',way)
+ let way=document.createElement('select');way.setAttribute('aria-label','누르는 방식');KINDS.forEach((k,i)=>way.add(new Option(k[0],i)));way.value=kind(slot);way.onchange=()=>{snapshot();map().Kinds[slot]=+way.value;map().Args[slot]=0;map().Steps[slot]=null;setTape(slot,null);adding=+way.value===MACRO;commit()};line('누르는 방식',way)
  let k=KINDS[kind(slot)];if(k[2]){let e=document.createElement('input'),o=document.createElement('output');e.type='range';e.min=k[2];e.max=k[3];e.step=k[2]===20?10:1;e.value=arg(slot);e.setAttribute('aria-label',k[6]);o.textContent=arg(slot)+k[5];let kept=false;e.oninput=()=>{if(!kept){snapshot();kept=true;$('undo').disabled=false}map().Args[slot]=+e.value;o.textContent=e.value+k[5];save();paint()};e.onchange=()=>kept=false;let l=line(k[6],e);l.classList.add('slide');l.append(o)}
  if(kind(slot)===MACRO)macroBox(box)
  let m=document.createElement('select');m.setAttribute('aria-label','마우스 버튼 쓰기');m.add(new Option('고르기',''));['좌클릭','우클릭','휠클릭'].forEach(n=>m.add(new Option(n,keys.indexOf(n))));if(/클릭/.test(keyName(slot)))m.value=map().Keys[slot];m.onchange=()=>{if(m.value)bind(slot,+m.value)};line('마우스 버튼 쓰기',m)
@@ -319,6 +325,10 @@ function draw(){
  mapStatus();paint()
 }
 function macroBox(box){
+ let tell=t=>{let p=document.createElement('p');p.className='help';p.style.marginTop='7px';p.textContent=t;box.append(p)},t=tape(slot)
+ if(t){let d=document.createElement('div');d.className='line';d.innerHTML='<span>녹화한 조작</span><b>'+(t.Time/1000).toFixed(1)+'초 · 터치 '+t.Taps+'번</b>';box.append(d)
+  tell('키를 누르면 녹화한 그대로 움직입니다. 재생 중에 다시 누르면 멈춥니다. 키 표시를 옮겨도 누르는 자리는 바뀌지 않아요.')
+  button(box,'녹화 지우고 직접 정하기',()=>{snapshot();setTape(slot,null);adding=loaded;commit()},'light stepAdd');tell(POLICY);return}
  let list=document.createElement('div');list.id='steps';box.append(list)
  let line=(n,...e)=>{let d=document.createElement('div'),i=document.createElement('i');i.textContent=n;d.append(i,...e);list.append(d);return d}
  line(1,'키를 누르면 바로')
@@ -326,14 +336,16 @@ function macroBox(box){
   e.onchange=()=>{let v=Math.round(Math.max(0,Math.min(10,+e.value||0))*1000);snapshot();map().Steps[slot][n].Wait=v;commit()}
   let d=line(n+2,e,'초 뒤에'),x=button(d,'×',()=>{snapshot();map().Steps[slot].splice(n,1);commit()},'danger');x.title='이 자리 빼기';x.setAttribute('aria-label',(n+2)+'번째 자리 빼기')})
  let full=steps(slot).length>=MOST,b=button(box,adding?'완료':full?'10곳까지 정할 수 있어요':'＋ 다음에 누를 곳 추가',()=>loaded||adding?addMore(!adding):say('먼저 게임 화면을 불러오세요.'),'light stepAdd');b.disabled=full||!fits(pt(slot))
- let p=document.createElement('p');p.className='help';p.style.marginTop='7px';p.textContent='매크로를 금지하는 게임도 있어요. 게임 운영 정책을 먼저 확인하세요.';box.append(p)}
+ tell('미러링 창에서 F7을 누르면 직접 조작한 것을 그대로 녹화할 수도 있어요.');tell(POLICY)}
+const POLICY='매크로를 금지하는 게임도 있어요. 게임 운영 정책을 먼저 확인하세요.'
 let lastState={}
 // lonely: only one finger is available, now or for the next connection.
 const lonely=v=>v.Running?!v.Hands:!(c.Multi&&!c.Rotation)&&map().Kinds.some((k,i)=>k&&pt(i).Aspect)
 function mapStatus(v=lastState){lastState=v;deps();let n=SLOTS.filter(i=>pt(i).Aspect).length
- $('mapState').textContent=c.View?'보기 전용이 켜져 있어 동작하지 않아요. 고급 설정에서 끄세요.':!map().On?'꺼져 있어 키를 눌러도 반응하지 않아요.':v.Running?v.Paused?'일시정지 중 · F9로 다시 켜기':v.KActive?lonely(v)?'이번 연결에서는 한 번에 한 키만 눌리고, 시점 이동은 동작하지 않고 매크로는 첫 자리만 눌러요.':'동작 중 · 미러링 창을 선택하고 키를 누르세요.':'이번 연결에서는 꺼져 있어요. 툴바에서 켜세요.':n&&lonely(v)?"연타 · 스킬 조준 · 시점 이동 · 매크로를 쓰려면 고급 설정에서 '여러 키 동시에 누르기'를 켜고 미러링 화면 방향을 자동으로 두세요.":n?n+'개 배치됨 · 휴대폰을 연결하면 동작해요.':'아직 배치한 키가 없어요.'}
+ $('mapState').textContent=c.View?'보기 전용이 켜져 있어 동작하지 않아요. 고급 설정에서 끄세요.':!map().On?'꺼져 있어 키를 눌러도 반응하지 않아요.':v.Running?v.Demo===1?'조작 녹화 중 · 미러링 창에서 F7을 누르면 끝나요.':v.Demo===2?'녹화한 조작을 재생할 키를 미러링 창에서 누르세요.':v.Paused?'일시정지 중 · F9로 다시 켜기':v.KActive?lonely(v)?'이번 연결에서는 한 번에 한 키만 눌리고, 시점 이동은 동작하지 않고 매크로는 첫 자리만 눌러요.':'동작 중 · 미러링 창을 선택하고 키를 누르세요.':'이번 연결에서는 꺼져 있어요. 툴바에서 켜세요.':n&&lonely(v)?"연타 · 스킬 조준 · 시점 이동 · 매크로를 쓰려면 고급 설정에서 '여러 키 동시에 누르기'를 켜고 미러링 화면 방향을 자동으로 두세요.":n?n+'개 배치됨 · 휴대폰을 연결하면 동작해요.':'아직 배치한 키가 없어요.'}
 function paint(){
  let board=$('board');board.querySelectorAll('.pin,.reach,#lines').forEach(e=>e.remove())
+ if(tape(slot)&&fits(pt(slot))){let d=document.createElement('div');d.innerHTML='<svg id="lines" class="tape" viewBox="0 0 100 100" preserveAspectRatio="none">'+tracks(tape(slot)).map(l=>'<path vector-effect="non-scaling-stroke" d="M'+[...l,l.at(-1)].map(p=>p.join(' ')).join('L')+'"/>').join('')+'</svg>';$('screen').after(d.firstChild)}
  if(steps(slot).length&&fits(pt(slot))){
   let all=[pt(slot),...steps(slot)],d=document.createElement('div');d.innerHTML='<svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M'+all.map(p=>p.X*100+' '+p.Y*100).join('L')+'"/></svg>';board.append(d.firstChild)
   steps(slot).forEach((p,n)=>{let b=document.createElement('div');b.className='pin step k4';b.dataset.step=n;b.style.left=p.X*100+'%';b.style.top=p.Y*100+'%';b.textContent=n+2;b.title=(n+2)+'번째로 누를 곳';board.append(b)})}
@@ -370,7 +382,7 @@ window.onkeydown=e=>{if((armed>=0||adding)&&e.key==='Escape'){arm(-1);return}if(
 window.addEventListener('mousedown',e=>{if(editing<0||!e.button||e.button>2)return;e.preventDefault();noMenu=true;bind(editing,keys.indexOf(e.button===1?'휠클릭':'우클릭'))},true)
 let noMenu=false;window.addEventListener('contextmenu',e=>{if(noMenu||$('map').classList.contains('shown')&&!e.target.matches?.('input'))e.preventDefault();noMenu=false},true)
 // Toolbar buttons: Config.Bar holds the visible ones in order.
-const BARS={18:'녹화',13:'스크린샷',11:'키매핑',17:'키 표시',16:'일시정지',12:'휠 확대',5:'볼륨 높이기',6:'볼륨 낮추기',7:'음소거',9:'폰 화면 끄기',10:'화면 회전',14:'전체 화면',4:'메뉴',8:'전원',15:'설정 열기'}
+const BARS={18:'화면 녹화',19:'조작 녹화',13:'스크린샷',11:'키매핑',17:'키 표시',16:'일시정지',12:'휠 확대',5:'볼륨 높이기',6:'볼륨 낮추기',7:'음소거',9:'폰 화면 끄기',10:'화면 회전',14:'전체 화면',4:'메뉴',8:'전원',15:'설정 열기'}
 let barBase=[]
 function initBar(){$('barReset').onclick=()=>setBar(null);drawBar()}
 function setBar(v,focus){c.Bar=v;save();drawBar();if(focus!==undefined)$('barOn').querySelector('[data-id="'+focus+'"]')?.focus()}

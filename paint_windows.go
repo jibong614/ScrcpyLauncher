@@ -63,7 +63,7 @@ func paint(h, dc uintptr) {
 		width := geom.W / geom.Columns
 		for at, i := range cells {
 			x, y := geom.place(int32(at))
-			on := (i == 11 && snap.mapping || i == 12 && snap.wheel) && !snap.paused && !snap.view || i == 16 && snap.paused || i == 9 && snap.off || i == 17 && snap.overlay && !snap.view || i == btnRecord && snap.recording
+			on := (i == 11 && snap.mapping || i == 12 && snap.wheel) && !snap.paused && !snap.view || i == 16 && snap.paused || i == 9 && snap.off || i == 17 && snap.overlay && !snap.view || i == btnRecord && snap.recording || i == btnDemo && snap.demo != demoOff
 			ink := 0xdce7fa
 			bg := 0x111c31
 			if on {
@@ -71,9 +71,11 @@ func paint(h, dc uintptr) {
 				ink = 0xffffff
 			}
 			if i == btnRecord {
-				if ink = 0xff8f87; on {
-					bg, ink = 0xb3303b, 0xffffff
-				}
+				ink = 0xff8f87
+			}
+			live := on && (i == btnRecord || i == btnDemo && snap.demo == demoOn)
+			if live {
+				bg, ink = 0xb3303b, 0xffffff
 			}
 			if i == 0 {
 				ink = 0x83bcff
@@ -85,7 +87,7 @@ func paint(h, dc uintptr) {
 				ink = 0x657692
 			}
 			if hot == i {
-				if on && i == btnRecord {
+				if live {
 					bg = 0xcf4450
 				} else if on {
 					bg = 0x3977ef
@@ -219,6 +221,16 @@ func icon(d uintptr, cx, cy, size int32, i, color int) {
 		if !snap.overlay {
 			line(4, 21, 20, 3)
 		}
+	case btnDemo:
+		// The places of a macro and a dot for recording.
+		line(5, 18, 10, 9, 15, 15)
+		b := call(gd, "CreateSolidBrush", rgb(color))
+		call(gd, "SelectObject", d, b)
+		circle(2, 16, 8, 22)
+		circle(7, 6, 13, 12)
+		circle(14, 13, 22, 21)
+		call(gd, "SelectObject", d, call(gd, "GetStockObject", 5))
+		call(gd, "DeleteObject", b)
 	case btnRecord:
 		circle(2, 2, 22, 22)
 		b := call(gd, "CreateSolidBrush", rgb(color))

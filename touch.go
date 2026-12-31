@@ -49,6 +49,9 @@ const (
 	maxFingers = 10
 )
 
+// tapeFinger numbers the fingers of the recorded macro in slot i.
+func tapeFinger(i, f int) int { return 1000 + i*maxFingers + f }
+
 // appendTouch encodes INJECT_TOUCH_EVENT of the scrcpy control protocol.
 func appendTouch(b []byte, e touchEvent, w, h int32) []byte {
 	b = append(b, 2, e.Action)
@@ -287,23 +290,43 @@ type macroRun struct {
 	on   bool
 	step int
 	next time.Time
+	tape []tapeEvent // what is left of a recorded macro
 }
 
 const macroHold = 60 * time.Millisecond
+
+func (p *player) halt(i int) {
+	p.lift(i)
+	for f := 0; f < maxFingers; f++ {
+		p.lift(tapeFinger(i, f))
+	}
+	p.runs[i] = macroRun{}
+}
 
 // macro plays a sequence to its end, also after the key is released. It reports whether i is a macro.
 func (p *player) macro(m Mapping, f frame, i int, start bool, at func(int) (point32, bool)) bool {
 	r := &p.runs[i]
 	if r.on && (!m.On || m.Kinds[i] != kindMacro) {
-		p.lift(i)
-		*r = macroRun{}
+		p.halt(i)
 	}
 	if m.Kinds[i] != kindMacro {
 		return false
 	}
+	if start && r.tape != nil {
+		// A recording can be long, so the second press stops it.
+		p.halt(i)
+		return true
+	}
 	if start && !r.on {
 		_, ok := at(i)
 		*r = macroRun{on: ok, next: f.Now}
+		if ok && m.Tapes[i] != nil {
+			r.tape, r.on = m.Tapes[i].events()
+		}
+	}
+	if r.tape != nil {
+		p.replay(f, i)
+		return true
 	}
 	if !r.on || f.Now.Before(r.next) {
 		return true
@@ -327,6 +350,28 @@ func (p *player) macro(m Mapping, f frame, i int, start bool, at func(int) (poin
 		*r = macroRun{}
 	}
 	return true
+}
+
+// replay sends the recorded touches whose time has come. They have fingers of their own.
+func (p *player) replay(f frame, i int) {
+	r := &p.runs[i]
+	for len(r.tape) > 0 && !f.Now.Before(r.next.Add(time.Duration(r.tape[0].At)*time.Millisecond)) {
+		e := r.tape[0]
+		r.tape = r.tape[1:]
+		id := tapeFinger(i, e.Finger)
+		to := point32{int32(math.Round(float64(e.X) * float64(f.W-1) / tapeWhole)), int32(math.Round(float64(e.Y) * float64(f.H-1) / tapeWhole))}
+		switch e.Action {
+		case touchDown:
+			p.press(id, to)
+		case touchMove:
+			p.move(id, to)
+		case touchUp:
+			p.lift(id)
+		}
+	}
+	if len(r.tape) == 0 {
+		p.halt(i)
+	}
 }
 
 // turn drags one finger with the mouse. At the edge of its range it starts again from the spot.

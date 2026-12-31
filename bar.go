@@ -21,15 +21,16 @@ const (
 	btnShot     = 13
 	btnSettings = 15
 	btnRecord   = 18
-	buttons     = 19
+	btnDemo     = 19
+	buttons     = 20
 )
 
 // barNav stays at the bottom of the strip, where the hand expects it.
 var barNav = []int{btnBack, btnHome, btnApps}
 
 // barOrder is the default order. Buttons of one group stand together between two lines.
-var barOrder = []int{btnRecord, btnShot, 11, 17, 16, 12, 5, 6, 7, 9, 10, 14, 4, 8, btnSettings}
-var barGroup = map[int]int{btnFold: 0, btnRecord: 1, btnShot: 1, 11: 2, 17: 2, 16: 2, 12: 2, 5: 3, 6: 3, 7: 3, 9: 4, 10: 4, 14: 4, 4: 5, 8: 5, btnSettings: 5}
+var barOrder = []int{btnRecord, btnShot, 11, btnDemo, 17, 16, 12, 5, 6, 7, 9, 10, 14, 4, 8, btnSettings}
+var barGroup = map[int]int{btnFold: 0, btnRecord: 1, btnShot: 1, 11: 2, btnDemo: 2, 17: 2, 16: 2, 12: 2, 5: 3, 6: 3, 7: 3, 9: 4, 10: 4, 14: 4, 4: 5, 8: 5, btnSettings: 5}
 
 // barIDs lists the button of every cell. A nil choice means the default.
 func barIDs(choice []int) []int {

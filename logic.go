@@ -26,6 +26,7 @@ type Mapping struct {
 	Kinds  [slots]int // kindTap … kindLook
 	Args   [slots]int // see argLimits
 	Steps  [slots][]Step
+	Tapes  [slots]*Tape // a macro with a tape plays it instead of its steps
 	Radius int
 }
 

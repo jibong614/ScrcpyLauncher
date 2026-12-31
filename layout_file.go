@@ -35,7 +35,7 @@ func readLayouts(path string) ([]Layout, error) {
 	if e != nil {
 		return nil, e
 	}
-	if s.Size() > 1<<20 {
+	if s.Size() > 4<<20 {
 		return nil, bad
 	}
 	b, e := os.ReadFile(path)

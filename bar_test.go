@@ -60,7 +60,7 @@ func TestBarChoice(t *testing.T) {
 	if len(ids) != buttons || len(seen) != buttons || !validBar(barOrder) || !validBar(nil) {
 		t.Fatal(ids)
 	}
-	for _, bad := range [][]int{{0}, {1}, {2}, {3}, {13, 13}, {-1}, {19}} {
+	for _, bad := range [][]int{{0}, {1}, {2}, {3}, {13, 13}, {-1}, {20}} {
 		if validBar(bad) {
 			t.Fatal(bad)
 		}

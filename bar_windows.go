@@ -24,13 +24,14 @@ type snapshot struct {
 	sid, pid                                   int
 	metrics, view, paused, mapping, wheel, off bool
 	overlay, recording                         bool
+	demo                                       int
 	fps                                        string
 	h                                          health
 }
 
 var snap snapshot
 var cells []int // the button of every cell of the strip; used by the toolbar thread only
-var labels = []string{"툴바 접기", "뒤로 가기", "홈 화면", "최근 앱", "메뉴 • 지원 앱에서 사용", "볼륨 높이기", "볼륨 낮추기", "휴대폰 음소거 전환", "전원 • 잠금 / 깨우기", "폰 화면만 끄기 • 우클릭으로 켜기", "휴대폰 화면 회전 • 가로 / 세로", "키매핑 켜기 / 끄기", "휠 확대 · 축소 전환", "스크린샷 저장 • 사진 폴더", "전체 화면 전환", "실행기 설정 열기", "입력 일시정지 / 재개  F9", "미러링 창에 키 표시 켜기 / 끄기", "녹화 시작 • 동영상 폴더에 저장"}
+var labels = []string{"툴바 접기", "뒤로 가기", "홈 화면", "최근 앱", "메뉴 • 지원 앱에서 사용", "볼륨 높이기", "볼륨 낮추기", "휴대폰 음소거 전환", "전원 • 잠금 / 깨우기", "폰 화면만 끄기 • 우클릭으로 켜기", "휴대폰 화면 회전 • 가로 / 세로", "키매핑 켜기 / 끄기", "휠 확대 · 축소 전환", "스크린샷 저장 • 사진 폴더", "전체 화면 전환", "실행기 설정 열기", "입력 일시정지 / 재개  F9", "미러링 창에 키 표시 켜기 / 끄기", "화면 녹화 시작 • 동영상 폴더에 저장", "조작 녹화 • 키 하나로 재생  F7"}
 
 // cellID turns a result of hit into a button number; -1 and -2 stay as they are.
 func cellID(i int) int {
@@ -64,6 +65,9 @@ func hoverLabel() string {
 	if time.Now().Before(hideTime) {
 		return toast
 	}
+	if hot == -1 && snap.demo == demoKey {
+		return "재생할 키를 누르세요 • Esc 버리기"
+	}
 	if hot == -1 || time.Since(hoverTime) < 280*time.Millisecond {
 		return ""
 	}
@@ -80,7 +84,10 @@ func hoverLabel() string {
 		return "휴대폰 화면 켜기"
 	}
 	if hot == btnRecord && snap.recording {
-		return "녹화 끝내고 저장"
+		return "화면 녹화 끝내고 저장"
+	}
+	if hot == btnDemo && snap.demo != demoOff {
+		return []string{demoOn: "조작 녹화 끝내기  F7", demoKey: "녹화한 조작 버리기"}[snap.demo]
 	}
 	return labels[hot]
 }
@@ -193,7 +200,7 @@ func barLoop() {
 			call(u, "DispatchMessageW", uintptr(unsafe.Pointer(&msg[0])))
 		}
 		mu.Lock()
-		ns := snapshot{sid: session, h: battery, metrics: cfg.Monitor, view: current.View, paused: state.Paused, mapping: state.KActive, wheel: state.WActive, off: screenOff, overlay: state.Overlay, recording: state.Recording, fps: "—"}
+		ns := snapshot{sid: session, h: battery, metrics: cfg.Monitor, view: current.View, paused: state.Paused, mapping: state.KActive, wheel: state.WActive, off: screenOff, overlay: state.Overlay, recording: state.Recording, demo: state.Demo, fps: "—"}
 		order := barIDs(cfg.Bar)
 		toolbar, spots, clear := cfg.Toolbar, cfg.Map, cfg.Clear
 		drawKeys := ns.overlay && ns.mapping && !ns.paused && !ns.view

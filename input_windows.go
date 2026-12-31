@@ -91,6 +91,9 @@ func inputLoop() {
 		}
 		if hand != fingers {
 			g.stop(nil)
+			mu.Unlock()
+			g.rec.reset()
+			mu.Lock()
 			hand = fingers
 		}
 		allowMouse := current.Map.On || current.Wheel || current.Mouse == "sdk"
@@ -106,6 +109,10 @@ func inputLoop() {
 		if hwnd != h {
 			end()
 			g.stop(hand)
+			if g.rec.s.on {
+				g.rec.finish("미러링 창을 벗어났습니다. ")
+			}
+			g.rec.down = nil
 			rawKey(1) // forget a click made in another window
 			hwnd = h
 			queue = 0
@@ -125,6 +132,13 @@ func inputLoop() {
 				switchLayout()
 			}
 			lastF8 = f
+			if g.rec.pressed() {
+				if hand == nil {
+					note("조작 녹화는 고급 설정에서 '여러 키 동시에 누르기'를 켜고 다시 연결해야 합니다.")
+				} else {
+					g.rec.toggle(&g, allowKeys && !paused)
+				}
+			}
 		}
 		// Release the finger of the old layout, and do not press keys that are still held in the new one.
 		if c.Layout != lastLayout {
@@ -143,7 +157,8 @@ func inputLoop() {
 				continue
 			}
 			reader.enable(true)
-			g.tick(c, h, hand, reader, allowKeys, paused)
+			g.rec.watch(c)
+			g.tick(c, h, hand, reader, allowKeys && !g.rec.quiet(), paused)
 			time.Sleep(6 * time.Millisecond)
 			continue
 		}

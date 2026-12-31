@@ -17,6 +17,7 @@ type gamer struct {
 	home        point // cursor position before mouse look
 	size        point32
 	lookChecked int
+	rec         recorder
 }
 
 func rawKey(v int) bool { return call(u, "GetAsyncKeyState", uintptr(v))&0x8001 != 0 }
@@ -29,7 +30,9 @@ func (g *gamer) pack(ev []touchEvent) (b []byte) {
 	return
 }
 func (g *gamer) stop(w *wire) {
-	b := g.pack(g.p.rest())
+	ev := g.p.rest()
+	g.rec.s.add(ev, time.Now(), g.size.X, g.size.Y)
+	b := g.pack(ev)
 	if w != nil {
 		w.send(b)
 	}
@@ -119,7 +122,9 @@ func (g *gamer) tick(c Config, h uintptr, w *wire, reader *wheelReader, allow, p
 		}
 	}
 	g.right, g.mid = right, mid
-	out = append(out, g.pack(g.p.play(m, f))...)
+	ev := g.p.play(m, f)
+	g.rec.s.add(ev, f.Now, f.W, f.H)
+	out = append(out, g.pack(ev)...)
 	w.send(out)
 	if m.On {
 		if g.p.wrong {

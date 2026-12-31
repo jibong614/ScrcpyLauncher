@@ -322,6 +322,11 @@ func invoke(i int, force bool) {
 	off := screenOff
 	mu.Unlock()
 	switch i {
+	case btnDemo:
+		select {
+		case demoPress <- struct{}{}:
+		default:
+		}
 	case 9, 14:
 		k, alt, shift := byte('O'), true, off
 		if i == 14 {

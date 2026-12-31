@@ -25,7 +25,7 @@ import (
 
 // version is shown only inside the program; the file name does not carry it.
 // It is a variable only so that a test build can set it.
-var version = "1.6.0"
+var version = "1.7.0"
 
 //go:embed ui.html
 var ui string
@@ -44,6 +44,7 @@ var state struct {
 	KActive, WActive, Busy, Running, Paused bool
 	Recording, Retry                        bool
 	Overlay, Hands                          bool
+	Demo                                    int // see demoOff
 	Note, Result, Image, Fps, Info, Warn    string
 	Wireless                                string
 	Games                                   *gameChoice
