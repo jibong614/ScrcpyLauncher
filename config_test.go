@@ -28,7 +28,7 @@ func TestConfig(t *testing.T) {
 	}
 	d := t.TempDir()
 	c.Serial = "test"
-	c.Layouts = []Layout{{"기본", c.Map}, {"게임 2", defaults()}}
+	c.Layouts = []Layout{{Name: "기본", Map: c.Map}, {Name: "게임 2", Map: defaults()}}
 	c.Layout = 1
 	b, _ := json.Marshal(c)
 	os.WriteFile(filepath.Join(d, "flip5.json"), b, 0600)
@@ -57,7 +57,7 @@ func TestLayouts(t *testing.T) {
 	if c.valid() {
 		t.Fatal("index without layouts")
 	}
-	c.Layouts = []Layout{{"a", defaults()}, {"b", defaults()}}
+	c.Layouts = []Layout{{Name: "a", Map: defaults()}, {Name: "b", Map: defaults()}}
 	if !c.valid() {
 		t.Fatal("two layouts")
 	}
@@ -65,7 +65,7 @@ func TestLayouts(t *testing.T) {
 	if c.valid() {
 		t.Fatal("key out of range")
 	}
-	c.Layouts[0] = Layout{strings.Repeat("가", 41), defaults()}
+	c.Layouts[0] = Layout{Name: strings.Repeat("가", 41), Map: defaults()}
 	if c.valid() {
 		t.Fatal("long name")
 	}

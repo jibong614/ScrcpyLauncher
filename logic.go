@@ -8,6 +8,14 @@ import (
 
 type Spot struct{ X, Y, Aspect float64 }
 
+// Step is a further place of a macro, on the same screen as the spot of its slot.
+type Step struct {
+	X, Y float64
+	Wait int // ms after the place before it
+}
+
+const maxSteps, maxWait = 9, 10000
+
 // slots: 0 is the movement stick, 1-4 its keys, the rest are touches.
 const slots = 21
 
@@ -17,6 +25,7 @@ type Mapping struct {
 	Keys   [slots]int
 	Kinds  [slots]int // kindTap … kindLook
 	Args   [slots]int // see argLimits
+	Steps  [slots][]Step
 	Radius int
 }
 

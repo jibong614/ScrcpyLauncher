@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"syscall"
@@ -24,7 +25,7 @@ import (
 
 // version is shown only inside the program; the file name does not carry it.
 // It is a variable only so that a test build can set it.
-var version = "1.5.0"
+var version = "1.6.0"
 
 //go:embed ui.html
 var ui string
@@ -46,6 +47,8 @@ var state struct {
 	Note, Result, Image, Fps, Info, Warn    string
 	Wireless                                string
 	Games                                   *gameChoice
+	Front                                   *game  // the app on the phone, for the current layout
+	Shot                                    string // name of Image
 	Newer                                   string // version offered as an update
 	Percent                                 int    // of its download
 	Rev                                     int
@@ -322,10 +325,29 @@ func task(c Config, op string, x wireless) (string, error) {
 		if !strings.HasPrefix(b, "\x89PNG") {
 			return "", errors.New("화면을 불러오지 못했습니다. 휴대폰 화면을 켜고 다시 시도하세요.")
 		}
+		pic, e := toJPEG([]byte(b))
+		if e != nil {
+			return "", errors.New("화면을 불러오지 못했습니다. 다시 시도하세요.")
+		}
+		// Without a file the picture still shows, only not without the phone.
+		name, e := keepShot(dir, pic)
+		if e != nil {
+			name = ""
+		}
 		mu.Lock()
-		state.Image = base64.StdEncoding.EncodeToString([]byte(b))
+		state.Image = base64.StdEncoding.EncodeToString(pic)
+		state.Shot = name
 		mu.Unlock()
 		return "휴대폰 화면을 불러왔어요. 키를 선택하고 화면을 클릭하세요.", nil
+	case "front":
+		v, e := findFront(c)
+		if e != nil {
+			return "", e
+		}
+		mu.Lock()
+		state.Front = &v
+		mu.Unlock()
+		return "이 배치를 쓸 게임 • " + v.Name + " • 이 게임을 켜면 자동으로 바뀝니다.", nil
 	case "games":
 		v, e := findGames(c)
 		if e != nil {
@@ -490,6 +512,12 @@ func main() {
 			call(syscall.NewLazyDLL("shell32.dll"), "ShellExecuteW", 0, 0, uintptr(unsafe.Pointer(page)), 0, 0, 1)
 			return true, nil
 		}
+		if op == "screen" {
+			if !c.valid() || c.Layout >= len(c.Layouts) {
+				return "", nil
+			}
+			return base64.StdEncoding.EncodeToString(readShot(dir, c.Layouts[c.Layout].Shot)), nil
+		}
 		if op == "where" {
 			_, e := path(c)
 			return e == nil, nil
@@ -504,6 +532,7 @@ func main() {
 			state.Image = ""
 			state.Wireless = ""
 			state.Games = nil
+			state.Front = nil
 			return v, nil
 		case "save":
 			if !c.valid() {
@@ -536,6 +565,12 @@ func main() {
 					state.Note = "기본 SDK 마우스로 다시 연결하세요."
 					state.Rev++
 				}
+			}
+			if !slices.Equal(cfg.shots(), c.shots()) {
+				dropShots(dir, c, state.Shot)
+			}
+			if slices.Contains(c.shots(), state.Shot) {
+				state.Shot = "" // from now on the layouts keep it
 			}
 			cfg = c
 			return true, nil
@@ -605,6 +640,7 @@ func main() {
 	go scanPhones()
 	go barLoop()
 	go statsLoop()
+	go frontLoop()
 	go actionLoop()
 	go inputLoop()
 	go checkUpdate()

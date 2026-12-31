@@ -13,8 +13,12 @@ func TestLayoutFile(t *testing.T) {
 	m := defaults()
 	m.Points[slots-1] = Spot{.25, .75, 2}
 	m.Keys[slots-1] = 9
-	want := []Layout{{"게임", m}}
-	if e := writeLayouts(p, want); e != nil {
+	m.Kinds[slots-1] = kindMacro
+	m.Steps[slots-1] = []Step{{.5, .25, 300}, {0, 1, 0}}
+	want := []Layout{{Name: "게임", Map: m, App: "com.example.game", AppName: "게임"}}
+	out := []Layout{want[0]}
+	out[0].Shot = "0123456789abcdef"
+	if e := writeLayouts(p, out); e != nil || out[0].Shot == "" {
 		t.Fatal(e)
 	}
 	if got, e := readLayouts(p); e != nil || !reflect.DeepEqual(got, want) {
@@ -22,7 +26,11 @@ func TestLayoutFile(t *testing.T) {
 	}
 	for _, s := range []string{"", "{}", `{"App":"ScrcpyLauncher","Layouts":[]}`, `{"App":"x","Layouts":[{"Name":"a"}]}`,
 		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","Map":{"Keys":[9999]}}]}`,
-		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","Map":{"Points":[{"X":5,"Y":0,"Aspect":1}]}}]}`} {
+		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","Map":{"Points":[{"X":5,"Y":0,"Aspect":1}]}}]}`,
+		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","App":"x; reboot"}]}`,
+		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","Map":{"Steps":[[{"X":2}]]}}]}`,
+		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","Map":{"Steps":[[{"Wait":99999}]]}}]}`,
+		`{"App":"ScrcpyLauncher","Layouts":[{"Name":"a","Map":{"Steps":[[{},{},{},{},{},{},{},{},{},{}]]}}]}`} {
 		os.WriteFile(p, []byte(s), 0600)
 		if _, e := readLayouts(p); e == nil {
 			t.Fatal("accepted", s)
@@ -58,7 +66,7 @@ func TestOldSlots(t *testing.T) {
 	b, _ = json.Marshal(raw)
 	os.WriteFile(filepath.Join(d, "flip6.json"), b, 0600)
 	c := load(d)
-	if len(c.Layouts) != 1 || c.Map != defaults() || c.Layouts[0].Map != defaults() {
+	if len(c.Layouts) != 1 || !reflect.DeepEqual(c.Map, defaults()) || !reflect.DeepEqual(c.Layouts[0].Map, defaults()) {
 		t.Fatal(c)
 	}
 }

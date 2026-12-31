@@ -16,11 +16,11 @@ type gameChoice struct {
 	All  bool
 }
 
-// findGames gets the app names from scrcpy, because adb only knows the package names.
-func findGames(c Config) (gameChoice, error) {
+// findApps gets the app names from scrcpy, because adb only knows the package names.
+func findApps(c Config) ([]game, error) {
 	p, e := path(c)
 	if e != nil {
-		return gameChoice{}, e
+		return nil, e
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
@@ -34,9 +34,16 @@ func findGames(c Config) (gameChoice, error) {
 	apps := parseApps(out.String())
 	if len(apps) == 0 {
 		if e != nil {
-			return gameChoice{}, fmt.Errorf("앱 목록을 가져오지 못했습니다. • %w", e)
+			return nil, fmt.Errorf("앱 목록을 가져오지 못했습니다. • %w", e)
 		}
-		return gameChoice{}, errors.New("설치한 앱을 찾지 못했습니다.")
+		return nil, errors.New("설치한 앱을 찾지 못했습니다.")
+	}
+	return apps, nil
+}
+func findGames(c Config) (gameChoice, error) {
+	apps, e := findApps(c)
+	if e != nil {
+		return gameChoice{}, e
 	}
 	// Ask in parts, so a phone with many apps stays within the adb time limit.
 	modes := ""

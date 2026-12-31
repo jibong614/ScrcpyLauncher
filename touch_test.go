@@ -240,3 +240,87 @@ func TestContain(t *testing.T) {
 		t.Fatal(r)
 	}
 }
+
+// taps returns the places and times of the touches of one finger.
+func (r *rig) taps(frames, id int) (at []point32, when []int) {
+	t0 := r.f.Now
+	for i := 0; i < frames; i++ {
+		now := r.f.Now
+		for _, e := range r.step(1) {
+			if e.ID == id && e.Action == touchDown {
+				at = append(at, e.At)
+				when = append(when, int(now.Sub(t0).Milliseconds()))
+			}
+		}
+	}
+	return
+}
+func TestMacro(t *testing.T) {
+	r := newRig(t)
+	r.m.Kinds[6] = kindMacro
+	r.m.Steps[6] = []Step{{.5, .5, 300}, {0, 1, 0}}
+	r.f.Keys[1], r.f.Keys[6] = true, true
+	r.step(1)
+	r.f.Keys[6] = false // a short press is enough
+	r.p.rest()
+	r.f.Keys[1], r.f.Keys[6] = true, true
+	r.p.prev = [slots]bool{}
+	at, when := r.taps(100, 6)
+	if len(at) != 3 || at[1] != (point32{1170, 540}) || at[2] != (point32{0, 1079}) {
+		t.Fatal(at)
+	}
+	if d := when[1] - when[0]; d < 355 || d > 385 {
+		t.Fatal(when)
+	}
+	if d := when[2] - when[1]; d < 60 || d > 85 {
+		t.Fatal(when)
+	}
+	if _, on := r.p.held[0]; !on {
+		t.Fatal("the stick has to stay down")
+	}
+	if at, _ = r.taps(100, 6); len(at) != 0 {
+		t.Fatal("a held key plays once", at)
+	}
+	// Pressing again while it plays does nothing; pausing ends it.
+	r.f.Keys[6] = false
+	r.step(1)
+	r.f.Keys[6] = true
+	r.step(1)
+	r.f.Keys[6] = false
+	r.step(1)
+	r.f.Keys[6] = true
+	if at, _ = r.taps(100, 6); len(at) != 2 {
+		t.Fatal(at)
+	}
+	r.f.Keys = [slots]bool{}
+	r.step(1)
+	r.f.Keys[6] = true
+	r.step(1)
+	r.m.On = false
+	r.f.Keys = [slots]bool{}
+	if ev := r.step(1); count(ev, touchUp, 6) != 1 || len(r.p.held) != 0 {
+		t.Fatal(ev)
+	}
+	r.m.On = true
+	if at, _ = r.taps(100, 6); len(at) != 0 {
+		t.Fatal(at)
+	}
+	// Changed while playing: to a plain touch, and to fewer places.
+	r.f.Keys[6] = true
+	r.step(1)
+	r.f.Keys[6] = false
+	r.m.Kinds[6] = kindTap
+	r.step(1)
+	if len(r.p.held) != 0 {
+		t.Fatal("stuck finger")
+	}
+	r.m.Kinds[6] = kindMacro
+	r.f.Keys[6] = true
+	r.step(20)
+	r.m.Steps[6] = nil
+	r.f.Keys[6] = false
+	r.step(100)
+	if len(r.p.held) != 0 || r.p.runs[6].on {
+		t.Fatal("stuck macro")
+	}
+}

@@ -24,10 +24,11 @@ func switchLayout() {
 	}
 	mu.Unlock()
 	if i >= 0 {
-		evalPage(fmt.Sprintf("cycleLayout(%d)", i))
+		pageLayout(i)
 	}
 	note(text)
 }
+func pageLayout(i int) { evalPage(fmt.Sprintf("cycleLayout(%d)", i)) }
 func recordFolder() string {
 	if home, e := os.UserHomeDir(); e == nil {
 		return filepath.Join(home, "Videos", "Flip")

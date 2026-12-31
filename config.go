@@ -11,8 +11,10 @@ import (
 
 // Layout is a saved key layout. The page keeps the one in use equal to Config.Map.
 type Layout struct {
-	Name string
-	Map  Mapping
+	Name         string
+	Map          Mapping
+	App, AppName string // the game that brings this layout up by itself
+	Shot         string // the picture behind the keys, see shots.go
 }
 type Config struct {
 	Toolbar, Monitor, Overlay                                                                     bool
@@ -70,8 +72,13 @@ func (m Mapping) valid() bool {
 		return false
 	}
 	for i, v := range m.Keys {
-		if v < 0 || v >= len(names) || m.Kinds[i] < 0 || m.Kinds[i] >= kinds || m.Args[i] < 0 || m.Args[i] > 400 {
+		if v < 0 || v >= len(names) || m.Kinds[i] < 0 || m.Kinds[i] >= kinds || m.Args[i] < 0 || m.Args[i] > 400 || len(m.Steps[i]) > maxSteps {
 			return false
+		}
+		for _, s := range m.Steps[i] {
+			if s.X < 0 || s.X > 1 || s.Y < 0 || s.Y > 1 || s.Wait < 0 || s.Wait > maxWait {
+				return false
+			}
 		}
 	}
 	return true
@@ -81,7 +88,7 @@ func (c Config) valid() bool {
 		return false
 	}
 	for _, l := range c.Layouts {
-		if !l.Map.valid() || len([]rune(l.Name)) > 40 {
+		if !l.Map.valid() || len([]rune(l.Name)) > 40 || l.App != "" && !packageRE.MatchString(l.App) || len([]rune(l.AppName)) > 200 || l.Shot != "" && !shotRE.MatchString(l.Shot) {
 			return false
 		}
 	}

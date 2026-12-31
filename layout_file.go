@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -15,6 +16,11 @@ type layoutFile struct {
 }
 
 func writeLayouts(path string, list []Layout) error {
+	// The picture stays here: it may show names or chats.
+	list = slices.Clone(list)
+	for i := range list {
+		list[i].Shot = ""
+	}
 	b, e := json.MarshalIndent(layoutFile{layoutApp, list}, "", " ")
 	if e != nil {
 		return e
@@ -46,7 +52,8 @@ func readLayouts(path string) ([]Layout, error) {
 		if l.Name == "" {
 			l.Name = "가져온 배치"
 		}
-		if !l.Map.valid() || len([]rune(l.Name)) > 40 {
+		l.Shot = ""
+		if !l.Map.valid() || len([]rune(l.Name)) > 40 || l.App != "" && !packageRE.MatchString(l.App) || len([]rune(l.AppName)) > 200 {
 			return nil, bad
 		}
 		for _, p := range l.Map.Points {

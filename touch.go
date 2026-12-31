@@ -12,11 +12,12 @@ const (
 	kindRepeat        // press again and again
 	kindAim           // drag from the spot toward the mouse, release to cast
 	kindLook          // a key that turns mouse look on and off
+	kindMacro         // tap several places one after another
 	kinds
 )
 
 // The number a kind uses: presses per second, reach in % of the short side, mouse speed in %.
-var argLimits = [kinds][3]int{{0, 0, 0}, {2, 20, 8}, {4, 40, 14}, {20, 400, 100}} // min, max, default
+var argLimits = [kinds][3]int{{0, 0, 0}, {2, 20, 8}, {4, 40, 14}, {20, 400, 100}, {0, 0, 0}} // min, max, default
 
 // arg returns the value of slot i; 0 stands for the default, as in layouts of older versions.
 func (m Mapping) arg(i int) int {
@@ -113,6 +114,7 @@ type player struct {
 	zoomDir    int
 	zoomAt     int
 	w, h       int32
+	runs       [slots]macroRun
 	wrong      bool // the last used spot belongs to the other screen orientation
 }
 
@@ -148,6 +150,7 @@ func (p *player) rest() []touchEvent {
 	}
 	p.look, p.queue, p.zoomDir = 0, 0, 0
 	p.drop = [slots]bool{}
+	p.runs = [slots]macroRun{}
 	return p.out
 }
 
@@ -217,6 +220,9 @@ func (p *player) play(m Mapping, f frame) []touchEvent {
 	}
 	for i := 5; i < slots; i++ {
 		down, was := f.Keys[i], p.prev[i]
+		if p.macro(m, f, i, down && !was, at) {
+			continue
+		}
 		if !down && !was {
 			continue
 		}
@@ -274,6 +280,53 @@ func (p *player) play(m Mapping, f frame) []touchEvent {
 	p.mouse(f)
 	p.pinch(f, short)
 	return p.out
+}
+
+// macroRun is a macro that is being played. step counts the places, 0 is the spot of the slot.
+type macroRun struct {
+	on   bool
+	step int
+	next time.Time
+}
+
+const macroHold = 60 * time.Millisecond
+
+// macro plays a sequence to its end, also after the key is released. It reports whether i is a macro.
+func (p *player) macro(m Mapping, f frame, i int, start bool, at func(int) (point32, bool)) bool {
+	r := &p.runs[i]
+	if r.on && (!m.On || m.Kinds[i] != kindMacro) {
+		p.lift(i)
+		*r = macroRun{}
+	}
+	if m.Kinds[i] != kindMacro {
+		return false
+	}
+	if start && !r.on {
+		_, ok := at(i)
+		*r = macroRun{on: ok, next: f.Now}
+	}
+	if !r.on || f.Now.Before(r.next) {
+		return true
+	}
+	if _, down := p.held[i]; down {
+		p.lift(i)
+		r.step++
+		if r.step <= len(m.Steps[i]) {
+			r.next = f.Now.Add(time.Duration(m.Steps[i][r.step-1].Wait) * time.Millisecond)
+		}
+	} else if s := m.Points[i]; r.step <= len(m.Steps[i]) {
+		if r.step > 0 {
+			s.X, s.Y = m.Steps[i][r.step-1].X, m.Steps[i][r.step-1].Y
+		}
+		// Without a free finger the place is tried again with the next frame.
+		if c, ok := f.spot(s); ok && p.press(i, c) {
+			r.next = f.Now.Add(macroHold)
+		}
+	}
+	if _, down := p.held[i]; !down && r.step > len(m.Steps[i]) {
+		*r = macroRun{}
+	}
+	return true
 }
 
 // turn drags one finger with the mouse. At the edge of its range it starts again from the spot.

@@ -21,7 +21,7 @@ func (v *marks) add(m mark) {
 }
 
 // kindInk is the outline of a key: white for a plain touch, the others as in the key editor.
-var kindInk = [kinds]int{0xffffff, 0xffb347, 0x5fe0b0, 0xc9a2ff}
+var kindInk = [kinds]int{0xffffff, 0xffb347, 0x5fe0b0, 0xc9a2ff, 0xff8fb8}
 var radii = [6]int{4, 6, 8, 10, 12, 16}
 
 // keyMarks uses the same letterbox and coord as the touch input,

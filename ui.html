@@ -30,9 +30,11 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 #gameCard .help b{color:var(--text)}#gameFind{display:flex;align-items:center;gap:12px;flex:1 1 230px;text-align:left}#gameName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick{font-size:12px;color:var(--link)}#scaleTip{margin-top:9px}#gamePanel{margin-top:11px;padding:11px;border-radius:12px;background:var(--low)}#gameList{display:grid;gap:5px;margin-top:9px;max-height:216px;overflow:auto}#gameList button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;text-align:left}#gameList small{font-weight:400;overflow-wrap:anywhere;text-align:right}
 #update{width:430px;max-width:calc(100vw - 32px);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);box-shadow:0 24px 70px #0b172f66}#update::backdrop{background:#0d1830a6}#update p{margin:8px 0 20px;color:var(--mute)}#update progress{width:100%;height:9px;margin-bottom:18px;accent-color:var(--accent)}#update button{white-space:nowrap}
 #layoutBar{padding:11px 15px;flex-wrap:wrap}#layoutBar select,#layoutBar input{width:210px;padding:7px 10px}#layoutBar button{padding:7px 12px;font-size:13px}
-#pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 4px}#pal button{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;font-size:11.5px;letter-spacing:-.6px;touch-action:none;cursor:grab;user-select:none}#pal svg{width:26px;height:26px;pointer-events:none}#ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#193a80e6;border:2px solid white;box-shadow:0 6px 18px #0007}#ghost svg{width:28px;height:28px}
-.k1{--kind:#ffb347}.k2{--kind:#5fe0b0}.k3{--kind:#c9a2ff}:root[data-theme=light] #pal .k1{--kind:#c26e00}:root[data-theme=light] #pal .k2{--kind:#0c8f63}:root[data-theme=light] #pal .k3{--kind:#7a4bd0}.pin.k1,.pin.k2,.pin.k3{border-color:var(--kind)}.pin:after{content:attr(data-kind);position:absolute;top:100%;margin-top:2px;padding:0 5px;border-radius:6px;background:#0c1426d9;color:var(--kind);font:600 10px/15px 'Malgun Gothic',sans-serif;white-space:nowrap;pointer-events:none}.pin:not([data-kind]):after{display:none}
+#pal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 4px}#pal button{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;font-size:11.5px;letter-spacing:-.6px;touch-action:none;cursor:grab;user-select:none}#pal svg{width:26px;height:26px;pointer-events:none}#ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#193a80e6;border:2px solid white;box-shadow:0 6px 18px #0007}#ghost svg{width:28px;height:28px}
+.k1{--kind:#ffb347}.k2{--kind:#5fe0b0}.k3{--kind:#c9a2ff}.k4{--kind:#ff8fb8}:root[data-theme=light] #pal .k1{--kind:#c26e00}:root[data-theme=light] #pal .k2{--kind:#0c8f63}:root[data-theme=light] #pal .k3{--kind:#7a4bd0}:root[data-theme=light] #pal .k4{--kind:#c23a72}.pin.k1,.pin.k2,.pin.k3,.pin.k4{border-color:var(--kind)}.pin:after{content:attr(data-kind);position:absolute;top:100%;margin-top:2px;padding:0 5px;border-radius:6px;background:#0c1426d9;color:var(--kind);font:600 10px/15px 'Malgun Gothic',sans-serif;white-space:nowrap;pointer-events:none}.pin:not([data-kind]):after{display:none}
 .del{position:absolute;right:-11px;top:-11px;width:20px;height:20px;border-radius:50%;background:#c23b46;border:2px solid white;color:white;font:bold 12px/16px 'Segoe UI',sans-serif;text-align:center;cursor:pointer}.reach{position:absolute;transform:translate(-50%,-50%);border:2px dashed #5fe0b0aa;border-radius:50%;pointer-events:none}#board.armed{box-shadow:0 0 0 3px var(--accent)}.tile em{font:600 11px 'Malgun Gothic',sans-serif;margin-left:5px;color:var(--mute)}
+#layoutGame{flex-basis:100%;padding-top:9px;border-top:1px solid var(--line);font-size:13px}#layoutGame b{font-weight:600}#appName{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin.step{width:24px;height:24px;font-size:12px;border-width:1.5px;background:#5c1f3dd9}#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lines path{fill:none;stroke:#ff8fb8;stroke-width:2;stroke-dasharray:5 4}#steps{display:grid;gap:5px;margin-top:8px}#steps>div{display:flex;align-items:center;gap:7px;font-size:13px;min-height:32px}#steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5c1f3d;color:#fff;font:bold 12px 'Segoe UI',sans-serif;flex-shrink:0}#steps input{width:68px;padding:4px 7px;text-align:right}#steps button{margin-left:auto;padding:3px 9px}#binding .stepAdd{width:100%;margin-top:8px}#shotNote button{border:0;background:none;padding:0;color:var(--link);font-size:12px;text-decoration:underline}
 #binding .line{min-height:34px;font-size:13px}#binding .line select{width:58%}
 .chips{display:flex;flex-wrap:wrap;gap:7px;min-height:38px}.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 6px 6px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--field);font-size:13px;font-weight:600;cursor:grab;touch-action:none;user-select:none}.chip:focus-visible{outline:2px solid #7698ff}.chip.moving{opacity:.55;border-style:dashed}.chip.fixed{cursor:default;color:var(--mute);background:transparent;padding-right:12px}.chip button{border:0;background:transparent;padding:0 6px;color:var(--mute);font-size:15px;line-height:20px}.chip button:hover{color:var(--bad)}#barOff button{font-size:13px;padding:6px 12px;color:var(--mute)}.cap2{font-size:12px;color:var(--mute);margin:12px 0 6px}
 </style>
@@ -53,9 +55,9 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <p class="help" id="scaleTip"></p><pre id="result" hidden></pre></div>
 </section>
 <section id="map"><div class="row"><div class="grow"><h2>키 배치 편집</h2><p id="hint"></p></div><button id="undo">되돌리기</button><button id="clearAll" class="danger">모두 지우기</button><button class="blue" id="capture" data-action="capture">화면 불러오기</button></div>
-<div class="card mt row" id="layoutBar"><b data-help="layout">저장된 배치</b><span class="row" id="layoutPick"><select id="layouts" aria-label="저장된 배치"></select><button id="layoutNew">새 배치</button><button id="layoutCopy">복제</button><button id="layoutName">이름 바꾸기</button><button id="layoutOut">내보내기</button><button id="layoutIn">가져오기</button><button id="layoutDel" class="danger">삭제</button></span><span class="row" id="layoutEdit" hidden><input id="layoutText" maxlength="40" aria-label="배치 이름" autocomplete="off"><button class="blue" id="layoutOk">확인</button><button id="layoutNo">취소</button></span></div>
+<div class="card mt row" id="layoutBar"><b data-help="layout">저장된 배치</b><span class="row" id="layoutPick"><select id="layouts" aria-label="저장된 배치"></select><button id="layoutNew">새 배치</button><button id="layoutCopy">복제</button><button id="layoutName">이름 바꾸기</button><button id="layoutOut">내보내기</button><button id="layoutIn">가져오기</button><button id="layoutDel" class="danger">삭제</button></span><span class="row" id="layoutEdit" hidden><input id="layoutText" maxlength="40" aria-label="배치 이름" autocomplete="off"><button class="blue" id="layoutOk">확인</button><button id="layoutNo">취소</button></span><span class="row" id="layoutGame"><b data-help="App">이 배치를 쓸 게임</b><span id="appName"></span><button id="appHere" class="light" data-action="front">지금 켠 게임으로 정하기</button><button id="appNone">지정 해제</button></span></div>
 <div class="mapgrid mt"><div><div id="stage"><div id="board"><img id="screen" draggable="false" hidden><div id="blank"><b>게임 화면을 불러오세요</b><span>1. 휴대폰에서 게임을 켜고 조작 버튼이 보이게 두세요</span><span>2. 여기를 누르거나 '화면 불러오기'를 누르세요</span></div></div></div>
-<div class="legend"><span><i class="done"></i>배치됨</span><span><i></i>미배치</span><span><i class="other"></i>다른 화면 비율에 배치됨</span><span>끌어서 이동 · 방향키로 미세 조정 · ×나 Delete로 지우기</span></div>
+<div class="legend"><span><i class="done"></i>배치됨</span><span><i></i>미배치</span><span><i class="other"></i>다른 화면 비율에 배치됨</span><span>끌어서 이동 · 방향키로 미세 조정 · ×나 Delete로 지우기</span><span id="shotNote" hidden>저장해 둔 화면이에요. 휴대폰 없이도 고칠 수 있어요. <button id="shotDel">이 화면 지우기</button></span></div>
 <div class="card mt"><h3>휠 확대 · 축소</h3><div id="zoom"></div></div></div>
 <div class="card" id="side"><div id="mapSwitch"></div><p class="help" id="mapState"></p><div class="sep"></div><b class="grab" data-help="Kind">끌어다 놓기</b><div id="pal"></div><div class="sep"></div><div id="binding"></div><div class="sep"></div><div id="move"></div><div id="tiles" class="tiles"></div></div></div>
 </section>
@@ -111,7 +113,7 @@ function fill(){
  select('quality','Codec','영상 코덱',['h264','h265','av1']);select('quality','Decoder','PC 디코딩',[['auto','자동'],['d3d11va','그래픽카드 (GPU)'],['disabled','프로세서 (CPU)']]);select('quality','Buffer','영상 버퍼',[[0,'없음 · 가장 빠름'],...unit([10,20,30,40,50,100,200],' ms')]);select('quality','AudioBuffer','소리 버퍼',[[0,'기본'],...unit([30,50,100,200],' ms')]);select('quality','Rotation','미러링 화면 방향',[['','자동'],['90','90°'],['180','180°'],['270','270°']])
  for(let [k,t] of [['Keyboard','키보드 방식'],['Mouse','마우스 방식']])select('input',k,t,[['sdk','기본 SDK'],['uhid','UHID'],['disabled','사용 안 함']])
  $('input').append($('inputWhy'))
- toggle('input','Multi','여러 키 동시에 누르기','이동하면서 스킬을 씁니다. 연타 · 조준 · 시점에도 필요해요.')
+ toggle('input','Multi','여러 키 동시에 누르기','이동하면서 스킬을 씁니다. 연타 · 조준 · 시점 · 매크로에도 필요해요.')
  for(let [k,t,s] of [['Pad','게임패드 사용','PC에 연결한 게임패드로 휴대폰을 조작합니다.'],['View','보기 전용','휴대폰을 조작하지 않고 화면만 봅니다.']])toggle('input',k,t,s);toggle('input','NoClip','클립보드 동기화','PC와 휴대폰에서 복사한 내용을 함께 씁니다.',true)
  for(let [k,t,s] of [['Full','전체 화면으로 시작',''],['Top','항상 위에 표시','다른 창을 눌러도 미러링 창이 가려지지 않습니다.'],['Borderless','창 테두리 제거',''],['Monitor','툴바에 배터리 · 온도 표시','12초마다 휴대폰 상태를 조회합니다.']])toggle('windowOptions',k,t,s)
  for(let [k,t,s] of [['Awake','절전 방지','미러링 중 휴대폰이 잠들지 않습니다. 배터리를 더 씁니다.'],['Touches','터치 위치 표시','손가락으로 누른 위치를 휴대폰 화면에 표시합니다.'],['PowerOff','연결 종료 시 화면 끄기','']])toggle('phoneOptions',k,t,s)
@@ -124,22 +126,35 @@ function fill(){
  initLayouts();initGame();initBar();initPalette();summary()
 }
 // Key layouts: Config.Map is always the layout in use, and save() copies it back to its entry.
-function initLayouts(){if(!c.Layouts?.length){c.Layouts=[{Name:'기본',Map:structuredClone(map())}];c.Layout=0}showLayouts()}
-function showLayouts(){$('layouts').replaceChildren(...c.Layouts.map((l,i)=>new Option(l.Name,i)));$('layouts').value=c.Layout;$('layoutDel').disabled=c.Layouts.length<2;$('layoutNew').disabled=$('layoutCopy').disabled=$('layoutIn').disabled=c.Layouts.length>=50}
-function useLayout(i){let on=map().On;c.Layout=i;c.Map=structuredClone(c.Layouts[i].Map);map().On=on;historyMap=[];slot=0;editing=-1;extra=0;showLayouts();commit()}
+function initLayouts(){if(!c.Layouts?.length){c.Layouts=[{Name:'기본',Map:structuredClone(map())}];c.Layout=0}showLayouts();showShot()}
+function showLayouts(){$('layouts').replaceChildren(...c.Layouts.map((l,i)=>new Option(l.Name,i)));$('layouts').value=c.Layout;$('layoutDel').disabled=c.Layouts.length<2;$('layoutNew').disabled=$('layoutCopy').disabled=$('layoutIn').disabled=c.Layouts.length>=50;showApp()}
+// The game that brings a layout up. A game belongs to one layout only.
+function showApp(){let l=c.Layouts[c.Layout];$('appName').textContent=l.App?l.AppName||l.App:'정하지 않음';$('appName').title=l.App||'';$('appName').classList.toggle('muted',!l.App);$('appNone').hidden=!l.App}
+function setApp(g){for(let l of c.Layouts)if(l.App===g.ID)l.App=l.AppName='';let l=c.Layouts[c.Layout];l.App=g.ID;l.AppName=g.Name;showApp();save()}
+$('appNone').onclick=()=>{let l=c.Layouts[c.Layout];l.App=l.AppName='';showApp();save();say('게임 지정을 해제했어요. F8이나 목록에서 직접 바꾸세요.')}
+// The picture belongs to the layout and is kept on this PC. saved: it comes from there, not from the phone just now.
+let shown='',saved=false
+function blank(){loaded=saved=false;shown='';$('screen').hidden=true;$('screen').removeAttribute('src');$('blank').hidden=false;let p=map().Points.find(p=>p.Aspect);if(p)aspect=p.Aspect;fit();draw()}
+async function showShot(){
+ let name=c.Layouts[c.Layout].Shot||'';if(name&&name===shown){draw();return}if(!name){blank();return}
+ let b='';try{b=await call('screen',c)}catch{}
+ if(name!==c.Layouts[c.Layout].Shot)return
+ if(b){shown=name;saved=true;$('screen').src='data:image/jpeg;base64,'+b}else blank()}
+$('shotDel').onclick=()=>{c.Layouts[c.Layout].Shot='';save();blank();say('저장해 둔 화면을 지웠어요. 키 배치는 그대로예요.')}
+function useLayout(i){let on=map().On;c.Layout=i;c.Map=structuredClone(c.Layouts[i].Map);map().On=on;historyMap=[];slot=0;editing=-1;extra=0;adding=false;showLayouts();commit();showShot()}
 let naming=null
 // Called from Go when F8 is pressed in the mirroring window.
 function cycleLayout(i){if(!c?.Layouts?.[i]||i===c.Layout||grab!==null)return;endName(false);useLayout(i)}
 $('layoutOut').onclick=async()=>{try{if(await call('export',c))say("'"+c.Layouts[c.Layout].Name+"' 배치를 파일로 저장했어요.")}catch(e){fail(e)}}
 $('layoutIn').onclick=async()=>{try{let list=await call('import');if(!list)return
  if(c.Layouts.length+list.length>50)throw Error('배치는 50개까지 저장할 수 있습니다.')
- for(let l of list)c.Layouts.push({Name:freshName(l.Name),Map:l.Map});useLayout(c.Layouts.length-1);say(list.length>1?list.length+'개의 배치를 가져왔어요.':"'"+c.Layouts[c.Layout].Name+"' 배치를 가져왔어요.")}catch(e){fail(e)}}
+ for(let l of list){let own=l.App&&!c.Layouts.some(o=>o.App===l.App);c.Layouts.push({Name:freshName(l.Name),Map:l.Map,App:own?l.App:'',AppName:own?l.AppName:''})}useLayout(c.Layouts.length-1);say(list.length>1?list.length+'개의 배치를 가져왔어요.':"'"+c.Layouts[c.Layout].Name+"' 배치를 가져왔어요.")}catch(e){fail(e)}}
 function askName(text,done){naming=done;$('layoutPick').hidden=true;$('layoutEdit').hidden=false;$('layoutText').value=text;$('layoutText').select();$('layoutText').focus()}
 function endName(ok){let done=naming,name=$('layoutText').value.trim();if(!done)return;if(ok&&!name){$('layoutText').focus();return}naming=null;$('layoutEdit').hidden=true;$('layoutPick').hidden=false;if(ok)done(name)}
 function freshName(base){let n=base.slice(0,40),i=2;while(c.Layouts.some(l=>l.Name===n))n=base.slice(0,36)+' '+i++;return n}
-function addLayout(name,m){c.Layouts.push({Name:name,Map:m});useLayout(c.Layouts.length-1);say("'"+name+"' 배치를 만들었어요.")}
+function addLayout(name,m){c.Layouts.push({Name:name,Map:m,Shot:c.Layouts[c.Layout].Shot});useLayout(c.Layouts.length-1);say("'"+name+"' 배치를 만들었어요.")}
 $('layouts').onchange=e=>{useLayout(+e.target.value);say("'"+c.Layouts[c.Layout].Name+"' 배치로 바꿨어요.")}
-$('layoutNew').onclick=()=>askName(freshName('새 배치'),n=>{let m=structuredClone(map());m.Points=m.Points.map(()=>({X:0,Y:0,Aspect:0}));m.Kinds.fill(0);m.Args.fill(0);addLayout(n,m)})
+$('layoutNew').onclick=()=>askName(freshName('새 배치'),n=>{let m=structuredClone(map());m.Points=m.Points.map(()=>({X:0,Y:0,Aspect:0}));m.Kinds.fill(0);m.Args.fill(0);m.Steps.fill(null);addLayout(n,m)})
 $('layoutCopy').onclick=()=>askName(freshName(c.Layouts[c.Layout].Name.slice(0,32)+' 복사본'),n=>addLayout(n,structuredClone(map())))
 $('layoutName').onclick=()=>askName(c.Layouts[c.Layout].Name,n=>{c.Layouts[c.Layout].Name=n;showLayouts();save()})
 $('layoutDel').onclick=()=>{let l=c.Layouts[c.Layout];if(c.Layouts.length<2||!confirm("'"+l.Name+"' 배치를 삭제할까요? 되돌릴 수 없습니다."))return;c.Layouts.splice(c.Layout,1);useLayout(Math.max(0,c.Layout-1));say("'"+l.Name+"' 배치를 삭제했어요.")}
@@ -163,7 +178,8 @@ const HELP={
 route:['PC와 휴대폰을 잇는 방법입니다.',[['유선 USB',svg(phone(14,12,28,50)+L('M42 37H76')+R(76,20,34,26,'#e8eefb',3)+R(86,48,14,4,'#c6d6f5',1))],['무선 Wi-Fi',svg(phone(14,12,28,50)+L('M50 30q6 7 0 14M57 25q11 12 0 24M64 20q16 17 0 34')+R(80,20,34,26,'#e8eefb',3)+R(90,48,14,4,'#c6d6f5',1))]],[['유선','지연이 적고 안정적입니다. 게임에 알맞습니다.'],['무선','케이블이 없어 편하지만 Wi-Fi 상태에 따라 끊길 수 있습니다.']]],
 path:['화면을 가져오는 프로그램인 scrcpy가 있는 폴더입니다. scrcpy 5.2의 압축을 풀고 그 안의 scrcpy.exe를 찾아보기로 고르세요.'],
 scale:['게임이 화면을 작게 그린 뒤 늘려서 보여 주게 합니다. 그리는 양이 줄어 발열과 끊김이 나아질 수 있지만 화면이 흐려집니다. 게임이나 휴대폰이 받아들이지 않으면 아무 변화가 없습니다.',[['원래대로 · 선명함',svg(SCENE)],['70%',svg(blocks(3))],['50% · 가벼움',svg(blocks(5))]],[['쓰면 좋을 때','휴대폰이 뜨겁거나, 게임이 끊기거나, 배터리가 빨리 닳을 때'],['필요 없을 때','게임이 잘 돌아가거나, PC 화면만 끊길 때. PC만 끊기면 전송 해상도를 낮추세요.'],['되돌리기','원래대로를 누르고 게임을 다시 실행하세요.']]],
-layout:['게임마다 키 배치를 따로 저장하고 골라 씁니다. 배치를 고치면 선택한 배치에 바로 저장됩니다. 미러링 중에는 F8로 다음 배치로 넘어갑니다. 내보내기로 만든 파일은 다른 PC에서 가져올 수 있습니다.',[['게임 A',svg(SCENE+pinKey(24,54,'W',1)+pinKey(78,56,'Q',1)+pinKey(102,46,'E',1))],['게임 B',svg(R(0,0,120,74,'#7a5bd0')+C(60,36,16,'#a98cf0')+pinKey(18,24,'1',1)+pinKey(18,52,'2',1)+pinKey(100,38,'F',1))]]],
+layout:['게임마다 키 배치를 따로 저장하고 골라 씁니다. 배치를 고치면 선택한 배치에 바로 저장됩니다. 불러온 게임 화면도 배치와 함께 이 PC에 저장돼, 다음에는 휴대폰 없이 고칠 수 있습니다. 미러링 중에는 F8로 다음 배치로 넘어갑니다. 내보내기로 만든 파일은 다른 PC에서 가져올 수 있습니다.',[['게임 A',svg(SCENE+pinKey(24,54,'W',1)+pinKey(78,56,'Q',1)+pinKey(102,46,'E',1))],['게임 B',svg(R(0,0,120,74,'#7a5bd0')+C(60,36,16,'#a98cf0')+pinKey(18,24,'1',1)+pinKey(18,52,'2',1)+pinKey(100,38,'F',1))]]],
+App:['미러링 중에 휴대폰에서 이 게임을 켜면 이 배치로 저절로 바뀝니다. F8을 누를 필요가 없습니다. 휴대폰에서 게임을 켠 뒤 단추를 누르면 그 게임으로 정해집니다.','',[['F8로 바꾸면','같은 게임을 하는 동안에는 직접 고른 배치를 그대로 둡니다. 10초 넘게 다른 앱을 쓰다 돌아오면 다시 맞춥니다.'],['확인 방법','맨 앞에 켜진 앱을 2초마다 확인합니다. 게임을 정한 배치가 없으면 확인하지 않습니다.']]],
 Size:['PC로 보내는 화면의 긴 쪽 크기입니다. 크게 하면 글씨까지 선명하고, 작게 하면 휴대폰과 PC의 부담이 줄어듭니다.',[['작게 (1024 px)',svg(blocks(6))],['크게 (1920 px · 원본)',svg(SCENE)]]],
 FPS:['1초에 보내는 화면 수의 한도입니다. 높이면 움직임이 부드럽고, 낮추면 발열과 배터리 사용이 줄어듭니다. 게임이나 휴대폰이 내는 것보다 높아지지는 않습니다.',[['30 FPS',svg(trail(4))],['60 FPS',svg(trail(9))]]],
 Rate:['1초에 보내는 영상의 양입니다. 낮으면 빠르게 움직일 때 화면이 뭉개집니다. 무선에서 자주 끊기면 낮춰 보세요.',[['낮게 (4 Mbps)',svg(smear())],['높게 (16 Mbps)',svg(SCENE)]]],
@@ -173,7 +189,7 @@ Audio:['휴대폰 소리를 PC 스피커로 듣습니다. 켜면 소리는 휴�
 Off:['미러링하는 동안 휴대폰 화면만 끕니다. PC에는 계속 보이고 게임도 계속 실행됩니다. 휴대폰의 발열과 배터리 사용이 줄어듭니다.',[['끔',svg(phone(12,10,28,54)+R(56,14,54,38,'#5b8def',3,'stroke="#e8eefb" stroke-width="3"')+R(74,56,18,4,'#c6d6f5',1))],['켬',svg(phone(12,10,28,54,'','#05080f')+R(56,14,54,38,'#5b8def',3,'stroke="#e8eefb" stroke-width="3"')+R(74,56,18,4,'#c6d6f5',1))]]],
 Map:['PC의 키를 누르면 휴대폰 화면의 정해 둔 자리를 터치합니다.',[['키보드를 누르면',svg([['W',60,24],['A',36,48],['S',60,48],['D',84,48]].map(([t,x,y])=>R(x-10,y-11,20,20,t==='W'?'#3264ec':'#e8eefb',4)+T(x,y+3,t,11,t==='W'?'#fff':'#23499f')).join(''))],['스틱이 움직여요',svg(phone(8,8,104,58)+C(38,42,16,'#ffffff33','stroke="#fff" stroke-dasharray="3 3"')+C(38,31,7,'#fff'))]],[['켬','배치한 키만 동작하고, 글자 입력은 휴대폰에 전달되지 않습니다.'],['끔','PC 키보드로 휴대폰에 글자를 입력할 수 있습니다.']]],
 Multi:['누른 키마다 손가락을 하나씩 따로 씁니다. 끄면 예전처럼 한 번에 한 곳만 누릅니다. 연결할 때 휴대폰에 입력 전용 연결을 하나 더 만듭니다.',[['켬 · 이동하면서 스킬',svg(phone(8,8,104,58)+C(34,44,13,'#ffffff33','stroke="#fff" stroke-dasharray="3 3"')+C(34,35,6,'#fff')+C(90,46,8,'#ffd977')+C(74,52,6,'#ffd977'))],['끔 · 한 번에 하나',svg(phone(8,8,104,58)+C(34,44,13,'#ffffff33','stroke="#fff" stroke-dasharray="3 3"')+C(90,46,8,'#ffd977'))]],[['동작하지 않으면','키 입력이 전혀 되지 않는 휴대폰이라면 꺼 보세요.'],['미러링 화면 방향','자동일 때만 동작합니다.']]],
-Kind:['아이콘을 게임 화면으로 끌어다 놓고, 누를 키를 정합니다. 놓은 뒤에도 누르는 방식을 바꿀 수 있습니다.','',[['이동','W A S D로 움직이는 스틱입니다. 스틱 한가운데에 놓으세요.'],['터치','키를 누르고 있는 동안 그 자리를 계속 누릅니다.'],['연타','키를 누르고 있으면 빠르게 반복해서 누릅니다.'],['조준','키를 누른 채 마우스로 방향을 정하고, 떼면 스킬이 나갑니다. 화면 가운데에서 마우스가 있는 쪽을 향합니다.'],['시점','키를 한 번 누르면 마우스로 시점을 돌립니다. 다시 누르면 꺼집니다. 켜져 있는 동안 마우스 커서는 보이지 않습니다.']]],
+Kind:['아이콘을 게임 화면으로 끌어다 놓고, 누를 키를 정합니다. 놓은 뒤에도 누르는 방식을 바꿀 수 있습니다.','',[['이동','W A S D로 움직이는 스틱입니다. 스틱 한가운데에 놓으세요.'],['터치','키를 누르고 있는 동안 그 자리를 계속 누릅니다.'],['연타','키를 누르고 있으면 빠르게 반복해서 누릅니다.'],['조준','키를 누른 채 마우스로 방향을 정하고, 떼면 스킬이 나갑니다. 화면 가운데에서 마우스가 있는 쪽을 향합니다.'],['시점','키를 한 번 누르면 마우스로 시점을 돌립니다. 다시 누르면 꺼집니다. 켜져 있는 동안 마우스 커서는 보이지 않습니다.'],['매크로','키를 한 번 누르면 정한 자리를 차례로 누릅니다. F9를 누르거나 미러링 창을 벗어나면 멈춥니다. 매크로를 금지하는 게임도 있으니 게임 운영 정책을 먼저 확인하세요.']]],
 Theme:['이 프로그램의 색을 고릅니다. 미러링 화면에는 영향이 없습니다.'],
 Bar:['미러링 창 옆 툴바에 보일 버튼과 순서를 고릅니다. 바꾸면 바로 적용됩니다. 맨 위의 접기 버튼과 맨 아래의 뒤로, 홈, 최근 앱은 항상 보입니다.'],
 Wheel:['마우스 휠을 굴리면 두 손가락으로 벌리거나 오므리는 동작을 합니다. 게임이 두 손가락 확대를 지원해야 합니다. 끄면 휠은 일반 스크롤로 동작합니다.',[['휠을 위로',svg(wheel(true))],['화면 확대',svg(fingers(20))]]],
@@ -236,18 +252,22 @@ const slotName=i=>i?'터치 '+(i-4):'이동 스틱',nextEmpty=()=>[...SLOTS.filt
 // The first 8 touches are always listed, the others when used or added.
 let extra=0
 // What a touch does while its key is held: name, short name, least, most and default number, unit, label.
-const KINDS=[['터치','터치'],['연타','연타',2,20,8,'회','1초에'],['스킬 조준','조준',4,40,14,'%','끄는 거리'],['시점 이동','시점',20,400,100,'%','시점 속도']]
+const KINDS=[['터치','터치'],['연타','연타',2,20,8,'회','1초에'],['스킬 조준','조준',4,40,14,'%','끄는 거리'],['시점 이동','시점',20,400,100,'%','시점 속도'],['매크로','매크로']]
 const kind=i=>i?map().Kinds[i]:0,arg=i=>map().Args[i]||KINDS[kind(i)][4]
-const ICONS=[['이동','<circle cx="13" cy="13" r="10" stroke-dasharray="3 3"/><circle cx="13" cy="13" r="3.5" fill="currentColor"/><path d="m10.5 6 2.5-2.5L15.5 6M10.5 20l2.5 2.5 2.5-2.5"/>'],['터치','<circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="4" fill="currentColor"/>'],['연타','<circle cx="13" cy="13" r="3.5" fill="currentColor"/><path d="M13 3a10 10 0 0 1 9 5.5M22 4v5h-5M13 23a10 10 0 0 1-9-5.5M4 22v-5h5"/>'],['조준','<circle cx="8" cy="18" r="4" fill="currentColor"/><path d="M11 15 22 4M15 4h7v7"/>'],['시점','<rect x="8" y="3" width="10" height="15" rx="5"/><path d="M13 6v3M4 8l-2.5 2.5L4 13M22 8l2.5 2.5L22 13M8 23h10"/>']]
-const ink=['','k1','k2','k3'],draw26=i=>'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--kind,currentColor)">'+ICONS[i][1]+'</svg>'
+const ICONS=[['이동','<circle cx="13" cy="13" r="10" stroke-dasharray="3 3"/><circle cx="13" cy="13" r="3.5" fill="currentColor"/><path d="m10.5 6 2.5-2.5L15.5 6M10.5 20l2.5 2.5 2.5-2.5"/>'],['터치','<circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="4" fill="currentColor"/>'],['연타','<circle cx="13" cy="13" r="3.5" fill="currentColor"/><path d="M13 3a10 10 0 0 1 9 5.5M22 4v5h-5M13 23a10 10 0 0 1-9-5.5M4 22v-5h5"/>'],['조준','<circle cx="8" cy="18" r="4" fill="currentColor"/><path d="M11 15 22 4M15 4h7v7"/>'],['시점','<rect x="8" y="3" width="10" height="15" rx="5"/><path d="M13 6v3M4 8l-2.5 2.5L4 13M22 8l2.5 2.5L22 13M8 23h10"/>'],['매크로','<circle cx="5" cy="19" r="3" fill="currentColor"/><circle cx="13" cy="7" r="3" fill="currentColor"/><circle cx="21" cy="19" r="3" fill="currentColor"/><path d="m7 16 4-6M15 10l4 6"/>']]
+const ink=['','k1','k2','k3','k4'],draw26=i=>'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--kind,currentColor)">'+ICONS[i][1]+'</svg>'
 // armed: the palette entry that the next click on the picture places; 0 is the stick, then the kinds.
 let armed=-1
-function arm(i){armed=i;editing=-1;draw()}
+// adding: clicks on the picture append places to the macro of the chosen slot.
+const MACRO=4,MOST=9,steps=i=>kind(i)===MACRO?map().Steps[i]||[]:[]
+let adding=false,stepAt=-1
+function addMore(on){adding=on;armed=editing=-1;draw()}
+function arm(i){adding=false;armed=i;editing=-1;draw()}
 function drop(i,x,y){
  if(!loaded){armed=-1;draw();say('먼저 게임 화면을 불러오세요.');return}
  let free=SLOTS.filter(n=>n&&!pt(n).Aspect),to=i?(free.includes(slot)?slot:free.find(n=>map().Keys[n])??free[0]):0;if(to===undefined){armed=-1;draw();say('터치는 16개까지 놓을 수 있어요.');return}
- let lim=v=>Math.max(0,Math.min(1,v));snapshot();map().Points[to]={X:lim(x),Y:lim(y),Aspect:aspect};if(i){map().Kinds[to]=i-1;map().Args[to]=0}
- armed=-1;slot=to;extra=Math.max(extra,to);editing=to||-1;commit()}
+ let lim=v=>Math.max(0,Math.min(1,v));snapshot();map().Points[to]={X:lim(x),Y:lim(y),Aspect:aspect};if(i){map().Kinds[to]=i-1;map().Args[to]=0;map().Steps[to]=null}
+ armed=-1;adding=false;slot=to;extra=Math.max(extra,to);editing=to||-1;commit()}
 function initPalette(){
  ICONS.forEach(([name],i)=>{
   let b=document.createElement('button');b.className=i?ink[i-1]:'';b.innerHTML=draw26(i)+name;b.setAttribute('aria-label',name+' 놓기');$('pal').append(b);let from=null,ghost=null
@@ -261,20 +281,22 @@ function initPalette(){
 function lastTouch(){let n=Math.max(12,extra);for(let i=13;i<=20;i++)if(map().Keys[i]||pt(i).Aspect)n=Math.max(n,i);return n}
 function snapshot(){historyMap.push(structuredClone(map()));if(historyMap.length>35)historyMap.shift()}
 function commit(){save();draw()}
-function choose(i){slot=i;editing=armed=-1;draw()}
-function bind(i,n){snapshot();if(n){let other=map().Keys.indexOf(n);if(other!==-1&&other!==i){map().Keys[other]=map().Keys[i];say((other>4?slotName(other):'이동 '+DIRS[other])+'에 있던 키와 서로 바꿨어요.')}}map().Keys[i]=n;editing=-1;commit()}
+function choose(i){adding=false;slot=i;editing=armed=-1;draw()}
+function bind(i,n){snapshot();if(n){let other=map().Keys.indexOf(n);if(other!==-1&&other!==i){map().Keys[other]=map().Keys[i];say((other>4?slotName(other):'이동 '+DIRS[other])+'에 있던 키와 서로 바꿨어요.')}}map().Keys[i]=n;editing=-1;if(n&&fits(pt(i))&&kind(i)===MACRO&&!steps(i).length)adding=true;commit()}
 function keyName(i){return map().Keys[i]?keys[map().Keys[i]]:'–'}
 function button(parent,text,fn,cls=''){let b=document.createElement('button');b.textContent=text;b.onclick=fn;b.className=cls;parent.append(b);return b}
 function cap(parent,i,title){let on=editing===i,b=button(parent,on?'…':keyName(i),()=>{editing=on?-1:i;draw()},'cap'+(on?' rec':''));b.title=title+' 키 바꾸기';b.setAttribute('aria-label',b.title+', 현재 '+keyName(i));return b}
-function wipe(i){map().Points[i]={X:0,Y:0,Aspect:0};map().Kinds[i]=map().Args[i]=0}
+function wipe(i){map().Points[i]={X:0,Y:0,Aspect:0};map().Kinds[i]=map().Args[i]=0;map().Steps[i]=null}
 function clearSpot(i){if(!pt(i).Aspect)return;snapshot();wipe(i);commit()}
 function row(parent,...items){let d=document.createElement('div');d.className='row';d.append(...items);parent.append(d);return d}
 function draw(){
  if(!c)return
+ if(adding&&(kind(slot)!==MACRO||!fits(pt(slot))||!loaded||steps(slot).length>=MOST))adding=false
+ $('shotNote').hidden=!loaded||!saved
  let empty=nextEmpty(),label=slotName(slot)+(slot?' ('+keyName(slot)+')':'')
  $('undo').disabled=!historyMap.length;$('clearAll').disabled=!SLOTS.some(i=>pt(i).Aspect);$('capture').textContent=loaded?'화면 다시 불러오기':'화면 불러오기'
- document.querySelectorAll('#pal button').forEach((b,i)=>b.classList.toggle('chosen',i===armed));$('board').classList.toggle('armed',armed>=0)
- $('hint').textContent=armed>=0?'\''+ICONS[armed][0]+'\' 아이콘을 놓을 자리를 화면에서 클릭하세요 · Esc 취소':editing>=0?slotName(editing<5&&editing?0:editing)+'에 쓸 키를 누르세요 · 마우스 오른쪽과 휠 버튼도 돼요 · Esc '+(map().Keys[editing]?keyName(editing)+' 그대로':'취소')+' · Delete 비우기':!loaded?'게임 화면을 불러온 뒤, 화면 속 버튼을 순서대로 클릭하면 배치됩니다.':!fits(pt(slot))?label+'  →  화면에서 '+(slot?'이 키로 누를 버튼을':'이동 스틱의 한가운데를')+' 클릭하세요':empty===undefined?'모두 배치했어요. 미러링 창에서 키를 눌러 확인해 보세요.':label+' 배치됨  ·  끌어서 위치를 맞추거나 다른 키를 고르세요'
+ document.querySelectorAll('#pal button').forEach((b,i)=>b.classList.toggle('chosen',i===armed));$('board').classList.toggle('armed',armed>=0||adding)
+ $('hint').textContent=armed>=0?'\''+ICONS[armed][0]+'\' 아이콘을 놓을 자리를 화면에서 클릭하세요 · Esc 취소':adding?(steps(slot).length+2)+'번째로 누를 곳을 화면에서 클릭하세요 · 다 정했으면 Esc나 완료':editing>=0?slotName(editing<5&&editing?0:editing)+'에 쓸 키를 누르세요 · 마우스 오른쪽과 휠 버튼도 돼요 · Esc '+(map().Keys[editing]?keyName(editing)+' 그대로':'취소')+' · Delete 비우기':!loaded?'게임 화면을 불러온 뒤, 화면 속 버튼을 순서대로 클릭하면 배치됩니다.':!fits(pt(slot))?label+'  →  화면에서 '+(slot?'이 키로 누를 버튼을':'이동 스틱의 한가운데를')+' 클릭하세요':empty===undefined?'모두 배치했어요. 미러링 창에서 키를 눌러 확인해 보세요.':label+' 배치됨  ·  끌어서 위치를 맞추거나 다른 키를 고르세요'
  $('tiles').replaceChildren();$('move').replaceChildren();let box=$('binding');box.replaceChildren()
  let tile=(parent,i,name,cap)=>{let b=button(parent,'',()=>choose(i),'tile'+(i===slot?' chosen':''));b.setAttribute('aria-pressed',i===slot);b.innerHTML='<span><i class="'+dot(i)+'" style="display:inline-block;margin-right:7px"></i>'+name+'</span><span>'+cap+'</span>'}
  tile($('move'),0,'이동 스틱',[1,2,3,4].map(i=>'<kbd>'+keyName(i)+'</kbd>').join(' '))
@@ -288,20 +310,33 @@ function draw(){
  if(slot)button(tools,editing===slot?'취소':'키 바꾸기',()=>{editing=editing===slot?-1:slot;draw()},'light')
  if(slot){
  let line=(name,e)=>{let l=document.createElement('label');l.className='line';let t=document.createElement('span');t.textContent=name;l.append(t,e);box.append(l);return l}
- let way=document.createElement('select');way.setAttribute('aria-label','누르는 방식');KINDS.forEach((k,i)=>way.add(new Option(k[0],i)));way.value=kind(slot);way.onchange=()=>{snapshot();map().Kinds[slot]=+way.value;map().Args[slot]=0;commit()};line('누르는 방식',way)
+ let way=document.createElement('select');way.setAttribute('aria-label','누르는 방식');KINDS.forEach((k,i)=>way.add(new Option(k[0],i)));way.value=kind(slot);way.onchange=()=>{snapshot();map().Kinds[slot]=+way.value;map().Args[slot]=0;map().Steps[slot]=null;adding=+way.value===MACRO;commit()};line('누르는 방식',way)
  let k=KINDS[kind(slot)];if(k[2]){let e=document.createElement('input'),o=document.createElement('output');e.type='range';e.min=k[2];e.max=k[3];e.step=k[2]===20?10:1;e.value=arg(slot);e.setAttribute('aria-label',k[6]);o.textContent=arg(slot)+k[5];let kept=false;e.oninput=()=>{if(!kept){snapshot();kept=true;$('undo').disabled=false}map().Args[slot]=+e.value;o.textContent=e.value+k[5];save();paint()};e.onchange=()=>kept=false;let l=line(k[6],e);l.classList.add('slide');l.append(o)}
+ if(kind(slot)===MACRO)macroBox(box)
  let m=document.createElement('select');m.setAttribute('aria-label','마우스 버튼 쓰기');m.add(new Option('고르기',''));['좌클릭','우클릭','휠클릭'].forEach(n=>m.add(new Option(n,keys.indexOf(n))));if(/클릭/.test(keyName(slot)))m.value=map().Keys[slot];m.onchange=()=>{if(m.value)bind(slot,+m.value)};line('마우스 버튼 쓰기',m)
  let why=keyName(slot)==='좌클릭'?'좌클릭은 시점 이동이 켜져 있을 때만 이 자리를 누릅니다. 평소에는 커서 자리를 누릅니다.':'';if(why){let p=document.createElement('p');p.className='help';p.textContent=why;box.append(p)}}
  button(side,'위치 지우기',()=>clearSpot(slot),'danger').disabled=!pt(slot).Aspect
  mapStatus();paint()
 }
+function macroBox(box){
+ let list=document.createElement('div');list.id='steps';box.append(list)
+ let line=(n,...e)=>{let d=document.createElement('div'),i=document.createElement('i');i.textContent=n;d.append(i,...e);list.append(d);return d}
+ line(1,'키를 누르면 바로')
+ steps(slot).forEach((s,n)=>{let e=document.createElement('input');e.type='number';e.min=0;e.max=10;e.step=.1;e.value=s.Wait/1000;e.setAttribute('aria-label',(n+2)+'번째까지 기다리는 시간(초)')
+  e.onchange=()=>{let v=Math.round(Math.max(0,Math.min(10,+e.value||0))*1000);snapshot();map().Steps[slot][n].Wait=v;commit()}
+  let d=line(n+2,e,'초 뒤에'),x=button(d,'×',()=>{snapshot();map().Steps[slot].splice(n,1);commit()},'danger');x.title='이 자리 빼기';x.setAttribute('aria-label',(n+2)+'번째 자리 빼기')})
+ let full=steps(slot).length>=MOST,b=button(box,adding?'완료':full?'10곳까지 정할 수 있어요':'＋ 다음에 누를 곳 추가',()=>loaded||adding?addMore(!adding):say('먼저 게임 화면을 불러오세요.'),'light stepAdd');b.disabled=full||!fits(pt(slot))
+ let p=document.createElement('p');p.className='help';p.style.marginTop='7px';p.textContent='매크로를 금지하는 게임도 있어요. 게임 운영 정책을 먼저 확인하세요.';box.append(p)}
 let lastState={}
 // lonely: only one finger is available, now or for the next connection.
 const lonely=v=>v.Running?!v.Hands:!(c.Multi&&!c.Rotation)&&map().Kinds.some((k,i)=>k&&pt(i).Aspect)
 function mapStatus(v=lastState){lastState=v;deps();let n=SLOTS.filter(i=>pt(i).Aspect).length
- $('mapState').textContent=c.View?'보기 전용이 켜져 있어 동작하지 않아요. 고급 설정에서 끄세요.':!map().On?'꺼져 있어 키를 눌러도 반응하지 않아요.':v.Running?v.Paused?'일시정지 중 · F9로 다시 켜기':v.KActive?lonely(v)?'이번 연결에서는 한 번에 한 키만 눌리고, 시점 이동은 동작하지 않아요.':'동작 중 · 미러링 창을 선택하고 키를 누르세요.':'이번 연결에서는 꺼져 있어요. 툴바에서 켜세요.':n&&lonely(v)?"연타 · 스킬 조준 · 시점 이동을 쓰려면 고급 설정에서 '여러 키 동시에 누르기'를 켜고 미러링 화면 방향을 자동으로 두세요.":n?n+'개 배치됨 · 휴대폰을 연결하면 동작해요.':'아직 배치한 키가 없어요.'}
+ $('mapState').textContent=c.View?'보기 전용이 켜져 있어 동작하지 않아요. 고급 설정에서 끄세요.':!map().On?'꺼져 있어 키를 눌러도 반응하지 않아요.':v.Running?v.Paused?'일시정지 중 · F9로 다시 켜기':v.KActive?lonely(v)?'이번 연결에서는 한 번에 한 키만 눌리고, 시점 이동은 동작하지 않고 매크로는 첫 자리만 눌러요.':'동작 중 · 미러링 창을 선택하고 키를 누르세요.':'이번 연결에서는 꺼져 있어요. 툴바에서 켜세요.':n&&lonely(v)?"연타 · 스킬 조준 · 시점 이동 · 매크로를 쓰려면 고급 설정에서 '여러 키 동시에 누르기'를 켜고 미러링 화면 방향을 자동으로 두세요.":n?n+'개 배치됨 · 휴대폰을 연결하면 동작해요.':'아직 배치한 키가 없어요.'}
 function paint(){
- let board=$('board');board.querySelectorAll('.pin,.reach').forEach(e=>e.remove())
+ let board=$('board');board.querySelectorAll('.pin,.reach,#lines').forEach(e=>e.remove())
+ if(steps(slot).length&&fits(pt(slot))){
+  let all=[pt(slot),...steps(slot)],d=document.createElement('div');d.innerHTML='<svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M'+all.map(p=>p.X*100+' '+p.Y*100).join('L')+'"/></svg>';board.append(d.firstChild)
+  steps(slot).forEach((p,n)=>{let b=document.createElement('div');b.className='pin step k4';b.dataset.step=n;b.style.left=p.X*100+'%';b.style.top=p.Y*100+'%';b.textContent=n+2;b.title=(n+2)+'번째로 누를 곳';board.append(b)})}
  for(let i of SLOTS){let p=pt(i);if(!fits(p))continue
  let b=document.createElement('div'),text=i?keyName(i):'✥';b.className='pin'+(i?'':' stick')+(i===slot?' hot':'')+(text.length>2?' long':'');b.dataset.id=i;b.style.left=p.X*100+'%';b.style.top=p.Y*100+'%';b.textContent=text;b.title=slotName(i)+(i?' · '+KINDS[kind(i)][0]:'');if(kind(i)){b.classList.add(ink[kind(i)]);b.dataset.kind=KINDS[kind(i)][1]}
  if(i===slot){let x=document.createElement('span');x.className='del';x.dataset.del=i;x.textContent='×';x.title='지우기';b.append(x)}
@@ -311,25 +346,27 @@ function paint(){
 }
 function fit(){let width=Math.min($('stage').clientWidth-24,Math.min(620,Math.max(276,innerHeight-330))*aspect);if(width<=0)return;$('board').style.width=width+'px';$('board').style.height=width/aspect+'px';paint()}
 let grip=[0,0],fresh=false,started=''
-function place(e){let r=$('board').getBoundingClientRect(),lim=v=>Math.max(0,Math.min(1,v));map().Points[slot]={X:lim((e.clientX-r.left-grip[0])/r.width),Y:lim((e.clientY-r.top-grip[1])/r.height),Aspect:aspect};paint()}
+function place(e){let r=$('board').getBoundingClientRect(),lim=v=>Math.max(0,Math.min(1,v)),x=lim((e.clientX-r.left-grip[0])/r.width),y=lim((e.clientY-r.top-grip[1])/r.height);if(stepAt>=0)Object.assign(map().Steps[slot][stepAt],{X:x,Y:y});else map().Points[slot]={X:x,Y:y,Aspect:aspect};paint()}
 // A pin keeps its distance to the pointer, so selecting one does not move it.
 $('board').onpointerdown=e=>{if(e.button!==0)return;if(!loaded){$('capture').click();return}e.preventDefault();document.activeElement.blur()
- if(e.target.dataset.del!==undefined){editing=armed=-1;clearSpot(+e.target.dataset.del);return}
+ if(e.target.dataset.del!==undefined){editing=armed=-1;adding=false;clearSpot(+e.target.dataset.del);return}
  if(armed>=0){let r=$('board').getBoundingClientRect();drop(armed,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);return}
- snapshot();started=JSON.stringify(map());editing=-1;let id=e.target.dataset.id,r=$('board').getBoundingClientRect();grip=[0,0]
- if(id!==undefined){slot=+id;let p=pt(slot);grip=[e.clientX-r.left-p.X*r.width,e.clientY-r.top-p.Y*r.height]}
- fresh=id===undefined&&!fits(pt(slot));grab=e.pointerId;$('board').setPointerCapture(grab);if(id===undefined)place(e);else paint()}
+ snapshot();started=JSON.stringify(map());editing=-1;let id=e.target.dataset.id,r=$('board').getBoundingClientRect();grip=[0,0];stepAt=e.target.dataset.step===undefined?-1:+e.target.dataset.step
+ if(adding&&stepAt<0&&id===undefined){let l=map().Steps[slot]??=[];stepAt=l.length;l.push({X:0,Y:0,Wait:300})}
+ else if(stepAt>=0){let p=steps(slot)[stepAt];grip=[e.clientX-r.left-p.X*r.width,e.clientY-r.top-p.Y*r.height]}
+ if(id!==undefined){adding=false;slot=+id;let p=pt(slot);grip=[e.clientX-r.left-p.X*r.width,e.clientY-r.top-p.Y*r.height]}
+ fresh=id===undefined&&stepAt<0&&!fits(pt(slot));grab=e.pointerId;$('board').setPointerCapture(grab);if(id===undefined&&e.target.dataset.step===undefined)place(e);else paint()}
 $('board').onpointermove=e=>{if(grab===e.pointerId&&(e.movementX||e.movementY))place(e)}
 $('board').onlostpointercapture=()=>{if(grab===null)return;grab=null;if(JSON.stringify(map())===started){historyMap.pop();draw();return}
  if(fresh){let n=nextEmpty();if(n!==undefined)slot=n}commit()}
-$('clearAll').onclick=()=>{snapshot();for(let i of SLOTS)wipe(i);slot=0;editing=-1;commit();say('배치한 위치를 모두 지웠어요. 되돌리기로 복구할 수 있어요.')}
-$('undo').onclick=()=>{if(historyMap.length){c.Map=historyMap.pop();c.Map.On=$('basic').querySelector('[data-k=Map]').checked;editing=-1;commit()}}
+$('clearAll').onclick=()=>{snapshot();for(let i of SLOTS)wipe(i);slot=0;adding=false;editing=-1;commit();say('배치한 위치를 모두 지웠어요. 되돌리기로 복구할 수 있어요.')}
+$('undo').onclick=()=>{if(historyMap.length){adding=false;c.Map=historyMap.pop();c.Map.On=$('basic').querySelector('[data-k=Map]').checked;editing=-1;commit()}}
 function nudge(e){
  if(!$('map').classList.contains('shown')||e.ctrlKey||e.altKey||e.metaKey||grab!==null||!loaded||e.target.matches?.('input,select')||!fits(pt(slot)))return
  if(e.key==='Delete'){e.preventDefault();clearSpot(slot);return}
  let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return
  e.preventDefault();if(!e.repeat)snapshot();let p=pt(slot),b=$('board'),k=e.shiftKey?10:1,lim=v=>Math.max(0,Math.min(1,v));p.X=lim(p.X+d[0]*k/b.clientWidth);p.Y=lim(p.Y+d[1]*k/b.clientHeight);commit()}
-window.onkeydown=e=>{if(armed>=0&&e.key==='Escape'){arm(-1);return}if(editing<0)return nudge(e);if(e.isComposing)return;e.preventDefault();if(e.key==='Escape'){editing=-1;draw();return}if(e.key==='Delete'||e.key==='Backspace'){bind(editing,0);return}let k=({Space:'Space',Enter:'Enter',Tab:'Tab',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'})[e.code]||e.code.replace(/^(Key|Digit)/,'');let n=keys.indexOf(k);if(n>0)bind(editing,n);else say('영문, 숫자, 방향키, Space, Enter, Tab, 마우스 오른쪽과 휠 버튼을 사용하세요.')}
+window.onkeydown=e=>{if((armed>=0||adding)&&e.key==='Escape'){arm(-1);return}if(editing<0)return nudge(e);if(e.isComposing)return;e.preventDefault();if(e.key==='Escape'){editing=-1;draw();return}if(e.key==='Delete'||e.key==='Backspace'){bind(editing,0);return}let k=({Space:'Space',Enter:'Enter',Tab:'Tab',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'})[e.code]||e.code.replace(/^(Key|Digit)/,'');let n=keys.indexOf(k);if(n>0)bind(editing,n);else say('영문, 숫자, 방향키, Space, Enter, Tab, 마우스 오른쪽과 휠 버튼을 사용하세요.')}
 window.addEventListener('mousedown',e=>{if(editing<0||!e.button||e.button>2)return;e.preventDefault();noMenu=true;bind(editing,keys.indexOf(e.button===1?'휠클릭':'우클릭'))},true)
 let noMenu=false;window.addEventListener('contextmenu',e=>{if(noMenu||$('map').classList.contains('shown')&&!e.target.matches?.('input'))e.preventDefault();noMenu=false},true)
 // Toolbar buttons: Config.Bar holds the visible ones in order.
@@ -353,7 +390,7 @@ function drawBar(){
  if(!off.children.length)off.innerHTML='<span class="muted">숨긴 버튼이 없어요.</span>'}
 $('screen').onload=()=>{let im=$('screen');aspect=im.naturalWidth/im.naturalHeight;loaded=true;im.hidden=false;$('blank').hidden=true;fit();draw()}
 window.onresize=fit;window.ondragover=window.ondrop=e=>e.preventDefault()
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{editing=armed=-1;let id=b.dataset.tab;document.querySelectorAll('section').forEach(s=>s.classList.toggle('shown',s.id===id));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('sel',n.dataset.tab===id));window.scrollTo(0,0);fit();draw()})
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{editing=armed=-1;adding=false;let id=b.dataset.tab;document.querySelectorAll('section').forEach(s=>s.classList.toggle('shown',s.id===id));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('sel',n.dataset.tab===id));window.scrollTo(0,0);fit();draw()})
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{let op=b.dataset.action;if(['scale','reset'].includes(op)&&!confirm(op==='scale'?"'"+c.AppName+"' 게임의 화면을 "+c.Scale+'%로 줄일까요? 게임을 먼저 종료하세요. 휴대폰이나 게임에 따라 적용되지 않을 수 있습니다.':"'"+c.AppName+"' 게임을 원래 해상도로 되돌릴까요?"))return
  try{await writing;if(op==='start'){used=signature();starting=true}await call(op)}catch(e){starting=false;fail(e)}})
 document.querySelectorAll('[data-wifi]').forEach(b=>b.onclick=async()=>{let x={Addr:c.Wifi,USB:usbSerial,Pair:$('pairAddr').value,Code:$('pairCode').value};if(b.dataset.wifi==='wifipair')$('pairCode').value=''
@@ -410,7 +447,8 @@ async function poll(){try{let v=await call('poll');if(v.Running&&!live&&!used)us
  document.querySelectorAll('[data-action]').forEach(el=>el.disabled=v.Busy||'game' in el.dataset&&!c.App);if(v.Retry)b.disabled=false
  document.querySelectorAll('[data-wifi]').forEach(el=>el.disabled=v.Busy||live||v.Retry)
  if(v.Games)gotGames(v.Games)
- if(v.Image)$('screen').src='data:image/png;base64,'+v.Image
+ if(v.Image){shown=v.Shot;saved=false;$('screen').src='data:image/jpeg;base64,'+v.Image;if(c.Layouts[c.Layout].Shot!==v.Shot){c.Layouts[c.Layout].Shot=v.Shot;save()}}
+ if(v.Front)setApp(v.Front)
  if(rev!==v.Rev){rev=v.Rev;if(v.Note)say(v.Note);$('result').hidden=!v.Result;$('result').textContent=v.Result}
  }catch(e){say(String(e))}finally{setTimeout(poll,450)}}
 async function start(){for(let i=0;i<50&&!window.bridge;i++)await new Promise(r=>setTimeout(r,40));let v=await call('init');c=v.c;keys=v.keys;barBase=v.bar;fill();draw();say(guide());poll()}
