@@ -1,16 +1,16 @@
 <div align="center">
 
-<a href="https://jibong614.github.io/ScrcpyLauncher/"><img src="docs/banner.png" alt="ScrcpyLauncher. 휴대폰 게임을 PC 키보드와 마우스로"></a>
+<a href="https://jibong614.github.io/scrcpylauncher/"><img src="docs/banner.png" alt="ScrcpyLauncher. 휴대폰 게임을 PC 키보드와 마우스로"></a>
 
 <br>
 
 **안드로이드 화면을 PC에서 보고, 키보드와 마우스로 조작하는 scrcpy 실행기**
 
-[![최신 버전](https://img.shields.io/github/v/release/jibong614/ScrcpyLauncher?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=3566ef&style=for-the-badge)](../../releases/latest)
+[![최신 버전](https://img.shields.io/github/v/release/jibong614/scrcpylauncher?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=3566ef&style=for-the-badge)](../../releases/latest)
 [![Windows](https://img.shields.io/badge/Windows%2010%20%2F%2011-64%EB%B9%84%ED%8A%B8-0b1730?style=for-the-badge)](#설치-순서)
 [![scrcpy](https://img.shields.io/badge/scrcpy-5.2-1fae86?style=for-the-badge)](https://github.com/Genymobile/scrcpy/releases/tag/v5.2)
 
-### [📖 그림으로 보는 설치 안내](https://jibong614.github.io/ScrcpyLauncher/) &nbsp;·&nbsp; [⬇️ ScrcpyLauncher.exe 받기](https://github.com/jibong614/ScrcpyLauncher/releases/latest/download/ScrcpyLauncher.exe)
+### [📖 그림으로 보는 설치 안내](https://jibong614.github.io/scrcpylauncher/) &nbsp;·&nbsp; [⬇️ ScrcpyLauncher.exe 받기](https://github.com/jibong614/scrcpylauncher/releases/latest/download/ScrcpyLauncher.exe)
 
 [설치 순서](#설치-순서) · [휴대폰 연결](#휴대폰-연결) · [키매핑](#키매핑) · [툴바](#툴바) · [발열 줄이기](#발열-줄이기--프레임-향상) · [자세한 설명서](README.txt)
 
@@ -58,7 +58,7 @@
 ## 설치 순서
 
 > [!TIP]
-> 처음이라면 [그림으로 보는 설치 안내](https://jibong614.github.io/ScrcpyLauncher/#install)를 따라 하세요. 휴대폰 설정까지 6단계로 나와 있습니다.
+> 처음이라면 [그림으로 보는 설치 안내](https://jibong614.github.io/scrcpylauncher/#install)를 따라 하세요. 휴대폰 설정까지 6단계로 나와 있습니다.
 
 ### 1. scrcpy 내려받기
 
@@ -74,7 +74,7 @@
 
 ### 3. 같은 폴더에 실행기 넣기
 
-**[ScrcpyLauncher.exe 받기](https://github.com/jibong614/ScrcpyLauncher/releases/latest/download/ScrcpyLauncher.exe)** 후 압축을 푼 폴더에 넣습니다. 이 파일은 압축을 풀 필요가 없습니다.
+**[ScrcpyLauncher.exe 받기](https://github.com/jibong614/scrcpylauncher/releases/latest/download/ScrcpyLauncher.exe)** 후 압축을 푼 폴더에 넣습니다. 이 파일은 압축을 풀 필요가 없습니다.
 
 ```text
 C:\scrcpy-win64-v5.2
