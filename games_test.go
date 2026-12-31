@@ -15,7 +15,10 @@ func TestParseApps(t *testing.T) {
 		fmt.Sprintf(" - %-30s %s\r\n", "아스달 연대기", pkg) + " - " + long + "\r\n   " + strings.Repeat(" ", 30) + " com.a.long_name\r\n" +
 		fmt.Sprintf(" - %-30s %s\n", "Bad", "com.x;reboot") + fmt.Sprintf(" - %-30s %s\n", "My Game 2", "com.b.game")
 	want := []game{{pkg, "아스달 연대기"}, {"com.a.long_name", long}, {"com.b.game", "My Game 2"}}
-	if got := parseApps(out); !reflect.DeepEqual(got, want) {
+	if got := parseApps(out, true); len(got) != 4 || got[0] != (game{"com.android.settings", "설정"}) {
+		t.Fatalf("%q", got)
+	}
+	if got := parseApps(out, false); !reflect.DeepEqual(got, want) {
 		t.Fatalf("%q", got)
 	}
 }

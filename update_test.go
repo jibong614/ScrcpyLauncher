@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -90,5 +91,33 @@ func TestFinishUpdateArgs(t *testing.T) {
 		if finishUpdate(a) {
 			t.Fatal(a)
 		}
+	}
+}
+
+// An agent keeps the program of the last update running; the next update must work all the same.
+func TestSwapWhileOldRuns(t *testing.T) {
+	d := t.TempDir()
+	exe, fresh := filepath.Join(d, "a.exe"), filepath.Join(d, "a.exe.new")
+	b, e := os.ReadFile(filepath.Join(os.Getenv("SystemRoot"), "System32", "cmd.exe"))
+	if e != nil {
+		t.Skip(e)
+	}
+	os.WriteFile(exe+".old", b, 0700)
+	os.WriteFile(exe, []byte("now"), 0700)
+	os.WriteFile(fresh, []byte("next"), 0700)
+	c := exec.Command(exe+".old", "/k")
+	in, _ := c.StdinPipe()
+	if e = c.Start(); e != nil {
+		t.Skip(e)
+	}
+	defer func() { in.Close(); c.Wait() }()
+	if os.Remove(exe+".old") == nil {
+		t.Fatal("not in use")
+	}
+	if e = swap(exe, fresh); e != nil {
+		t.Fatal(e)
+	}
+	if b, _ = os.ReadFile(exe); string(b) != "next" {
+		t.Fatal(string(b))
 	}
 }

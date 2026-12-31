@@ -37,8 +37,9 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 .pin.step{width:24px;height:24px;font-size:12px;border-width:1.5px;background:#5c1f3dd9}#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lines path{fill:none;stroke:#ff8fb8;stroke-width:2;stroke-dasharray:5 4}#lines.tape path{stroke-width:7;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}#steps{display:grid;gap:5px;margin-top:8px}#steps>div{display:flex;align-items:center;gap:7px;font-size:13px;min-height:32px}#steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5c1f3d;color:#fff;font:bold 12px 'Segoe UI',sans-serif;flex-shrink:0}#steps input{width:68px;padding:4px 7px;text-align:right}#steps button{margin-left:auto;padding:3px 9px}#binding .stepAdd{width:100%;margin-top:8px}#shotNote button{border:0;background:none;padding:0;color:var(--link);font-size:12px;text-decoration:underline}
 #binding .line{min-height:34px;font-size:13px}#binding .line select{width:58%}
 .chips{display:flex;flex-wrap:wrap;gap:7px;min-height:38px}.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 6px 6px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--field);font-size:13px;font-weight:600;cursor:grab;touch-action:none;user-select:none}.chip:focus-visible{outline:2px solid #7698ff}.chip.moving{opacity:.55;border-style:dashed}.chip.fixed{cursor:default;color:var(--mute);background:transparent;padding-right:12px}.chip button{border:0;background:transparent;padding:0 6px;color:var(--mute);font-size:15px;line-height:20px}.chip button:hover{color:var(--bad)}#barOff button{font-size:13px;padding:6px 12px;color:var(--mute)}.cap2{font-size:12px;color:var(--mute);margin:12px 0 6px}
+#aiBox .tag{padding:3px 11px;border-radius:20px;background:var(--low);color:var(--mute);font-size:12px;font-weight:600}#aiBox .tag.on{color:var(--good)}#aiBox .tag.live{background:#b3303b;color:#fff}#aiPanel{margin-top:11px;padding:11px;border-radius:12px;background:var(--low)}#aiList{display:grid;gap:5px;margin-top:9px;max-height:240px;overflow:auto}#aiList button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;text-align:left}#aiList small{font-weight:400;overflow-wrap:anywhere;text-align:right}#aiApps .chip{cursor:default;touch-action:auto}.code{display:flex;align-items:flex-start;gap:9px;margin-top:6px}.code pre{flex:1;min-width:0;margin:0;padding:10px 13px;border-radius:10px;background:var(--low);font:12.5px/1.55 Consolas,'Malgun Gothic',monospace;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;max-height:none}#ai ul{margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--mute)}#ai li{margin:3px 0}
 </style>
-<header><div><div class="brand"><svg width="30" height="32" viewBox="0 0 30 32"><rect width="30" height="32" rx="9" fill="#3165ed"/><path d="M8 24V9a2 2 0 0 1 2-2h12M8 15h11" stroke="white" stroke-width="4" fill="none"/><circle cx="21" cy="23" r="3" fill="#91eee4"/></svg>Scrcpy</div><nav><button class="sel" data-tab="home">연결</button><button data-tab="map">키매핑</button><button data-tab="more">고급 설정</button></nav><span id="saved">자동 저장</span></div></header>
+<header><div><div class="brand"><svg width="30" height="32" viewBox="0 0 30 32"><rect width="30" height="32" rx="9" fill="#3165ed"/><path d="M8 24V9a2 2 0 0 1 2-2h12M8 15h11" stroke="white" stroke-width="4" fill="none"/><circle cx="21" cy="23" r="3" fill="#91eee4"/></svg>Scrcpy</div><nav><button class="sel" data-tab="home">연결</button><button data-tab="map">키매핑</button><button data-tab="ai">AI 조작</button><button data-tab="more">고급 설정</button></nav><span id="saved">자동 저장</span></div></header>
 <main><section id="home" class="shown">
 <div class="hero"><svg width="67" height="83" viewBox="0 0 67 83"><g transform="rotate(10 33 42)" stroke="#b8d7ff" stroke-width="2"><rect x="16" y="3" width="36" height="77" rx="7" fill="#3765c6"/><path d="M17 41h34" stroke="#142b54" stroke-width="4"/><path d="m21 36 24-24M22 66l18-18" stroke="#74a6fb" stroke-width="5"/><circle cx="34" cy="8" r="2" fill="#192e54" stroke="none"/></g></svg>
 <div class="grow"><div class="eyebrow">LAUNCHER &nbsp; / &nbsp; VERSION_HERE</div><h2 id="model">휴대폰 연결 대기</h2><p id="spec"></p><div id="fps"></div></div></div>
@@ -60,6 +61,16 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <div class="legend"><span><i class="done"></i>배치됨</span><span><i></i>미배치</span><span><i class="other"></i>다른 화면 비율에 배치됨</span><span>끌어서 이동 · 방향키로 미세 조정 · ×나 Delete로 지우기</span><span id="shotNote" hidden>저장해 둔 화면이에요. 휴대폰 없이도 고칠 수 있어요. <button id="shotDel">이 화면 지우기</button></span></div>
 <div class="card mt"><h3>휠 확대 · 축소</h3><div id="zoom"></div></div></div>
 <div class="card" id="side"><div id="mapSwitch"></div><p class="help" id="mapState"></p><div class="sep"></div><b class="grab" data-help="Kind">끌어다 놓기</b><div id="pal"></div><div class="sep"></div><div id="binding"></div><div class="sep"></div><div id="move"></div><div id="tiles" class="tiles"></div></div></div>
+</section>
+<section id="ai">
+<div class="card" id="aiBox"><div class="row"><h3 class="grow" style="margin:0">AI에게 휴대폰 맡기기</h3><span class="tag" id="aiTag"></span><button id="aiStop" class="danger">지금 멈추기</button><button id="aiGo" class="blue">다시 허용</button></div>
+<p class="help" style="margin-top:7px">PC에서 쓰는 AI 에이전트가 휴대폰 앱을 열고, 화면을 읽고, 누르고, 글자를 넣을 수 있게 합니다. "캘린더에서 이번 주 일정을 알려 줘"처럼 시키면 됩니다.</p><div class="sep"></div><div id="aiSwitch"></div></div>
+<div class="card mt"><div class="row"><b class="grow" data-help="AIApps">맡길 앱</b><button id="aiFind" class="light" data-action="apps">앱 추가</button></div><p class="cap2">여기에 넣은 앱에서만 움직입니다. 다른 앱이 앞에 있으면 AI는 화면을 보지도 누르지도 못합니다.</p><div id="aiApps" class="chips"></div>
+<div id="aiPanel" hidden><div class="row"><input id="aiSearch" class="grow" aria-label="앱 검색" placeholder="앱 이름으로 찾기" autocomplete="off"><button id="aiClose">닫기</button></div><div id="aiList"></div></div></div>
+<div class="card mt"><h3>에이전트에 연결하기</h3><p class="help">MCP를 쓸 수 있는 에이전트라면 한 번만 등록하면 됩니다. 등록한 뒤에는 이 프로그램을 켜 둔 채로 시키세요.</p>
+<p class="cap2">Claude Code · 터미널에 붙여 넣으세요.</p><div class="code"><pre id="aiCmd"></pre><button data-copy="aiCmd">복사</button></div>
+<p class="cap2">다른 에이전트 · MCP 설정 파일에 넣으세요.</p><div class="code"><pre id="aiJson"></pre><button data-copy="aiJson">복사</button></div></div>
+<div class="card mt"><h3>안전하게 쓰기</h3><ul><li>AI가 움직이는 동안 빨간 표시가 나옵니다. <b>F10</b>이나 그 표시를 누르면 바로 멈추고, 다시 허용할 때까지 움직이지 않습니다.</li><li>결제 · 송금 · 보내기 · 삭제처럼 보이는 버튼은 PC에 확인 창을 띄워 먼저 물어봅니다. 버튼 이름으로 가려내므로 놓칠 수 있습니다. 은행이나 메신저처럼 민감한 앱은 되도록 넣지 마세요.</li><li>비밀번호 칸에는 글자를 넣지 않습니다. 잠금 해제와 권한 허용도 직접 해 주세요.</li><li>맡긴 앱의 화면 내용은 사용하는 AI 서비스로 전달됩니다. 화면 위에 뜬 알림이 사진에 함께 찍힐 수 있습니다.</li><li>원격 조작을 막는 앱에서는 쓸 수 없습니다.</li></ul></div>
 </section>
 <section id="more"><div class="grid"><div class="col"><div class="card"><h3>영상과 소리</h3><div id="quality"></div></div><div class="card"><h3>미러링 창</h3><div id="windowOptions"></div></div><div class="card"><h3>이 프로그램</h3><div id="program"></div></div></div><div class="col"><div class="card"><h3>조작 방식</h3><div id="input"></div><p class="help" id="inputWhy"></p></div><div class="card"><h3>휴대폰</h3><div id="phoneOptions"></div></div></div></div>
 <div class="card mt"><div class="row"><b class="grow" data-help="Bar">툴바 버튼</b><button id="barReset">기본값으로</button></div><p class="cap2">보이는 버튼 · 끌거나 방향키로 순서를 바꾸고 ×로 숨기세요. 뒤로 · 홈 · 최근 앱은 항상 툴바 맨 아래에 있어요.</p><div id="barOn" class="chips"></div><p class="cap2">숨긴 버튼 · 누르면 다시 보여요.</p><div id="barOff" class="chips"></div></div>
@@ -119,7 +130,7 @@ function fill(){
  for(let [k,t,s] of [['Awake','절전 방지','미러링 중 휴대폰이 잠들지 않습니다. 배터리를 더 씁니다.'],['Touches','터치 위치 표시','손가락으로 누른 위치를 휴대폰 화면에 표시합니다.'],['PowerOff','연결 종료 시 화면 끄기','']])toggle('phoneOptions',k,t,s)
  toggle('phoneOptions','Retry','끊기면 자동으로 다시 연결','연결이 끊기면 2분 동안 다시 시도합니다.')
  toggle('phoneOptions','NoWake','연결할 때 화면 켜기','',true)
- theme();select('program','Theme','화면 색',[['dark','어두운 화면'],['light','밝은 화면']])
+ initAI();theme();select('program','Theme','화면 색',[['dark','어두운 화면'],['light','밝은 화면']])
  toggle('mapSwitch','Map','키보드 조작 (키매핑)');toggle('mapSwitch','Overlay','미러링 창에 키 표시');clearSlider();toggle('zoom','Wheel','사용 (위로 확대 · 아래로 축소)');toggle('zoom','Reverse','휠 방향 반대로');select('zoom','Step','휠 한 칸 이동 거리',[[5,'작게'],[10,'보통'],[16,'크게'],[22,'아주 크게']])
  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{['Size','FPS','Rate','Buffer','Decoder','Codec'].forEach((k,i)=>{c[k]=presets[b.dataset.preset][i];document.querySelector('[data-k="'+k+'"]').value=c[k]});save()})
  document.querySelectorAll('[data-help]').forEach(e=>e.insertAdjacentHTML('beforeend',helpIcon(e.dataset.help,e.textContent)))
@@ -175,6 +186,8 @@ const pinKey=(x,y,t,o)=>`<g opacity="${o}">${C(x,y,10,'#193a80','stroke="#fff" s
 const fingers=d=>phone(22,8,76,58)+L(`M${58-d} ${40+d*.6}L56 41M${62+d} ${34-d*.6}L64 33`)+C(58-d,40+d*.6,5,'#fff')+C(62+d,34-d*.6,5,'#fff')
 const wheel=up=>R(50,12,22,40,'#e8eefb',11)+R(59,19,4,10,'#3264ec',2)+L(up?'M92 44V20M85 27l7-8 7 8':'M92 20V44M85 37l7 8 7-8')
 const HELP={
+AI:['켜면 이 PC의 AI 에이전트가 이 프로그램을 통해 휴대폰을 조작할 수 있습니다. 끄면 아무 요청도 받지 않습니다.','',[['필요한 것','이 프로그램이 켜져 있어야 합니다. 휴대폰 연결은 AI가 저장된 설정으로 시작할 수 있습니다.'],['잘 맞는 일','출석 확인, 설정 바꾸기, 정보 찾기처럼 천천히 해도 되는 일. 한 번 누를 때마다 몇 초씩 걸립니다.'],['맞지 않는 일','빠르게 움직이는 게임']]],
+AIApps:['AI가 열고 조작할 수 있는 앱입니다. 처음에는 비어 있습니다. 꼭 필요한 앱만 넣으세요.'],
 route:['PC와 휴대폰을 잇는 방법입니다.',[['유선 USB',svg(phone(14,12,28,50)+L('M42 37H76')+R(76,20,34,26,'#e8eefb',3)+R(86,48,14,4,'#c6d6f5',1))],['무선 Wi-Fi',svg(phone(14,12,28,50)+L('M50 30q6 7 0 14M57 25q11 12 0 24M64 20q16 17 0 34')+R(80,20,34,26,'#e8eefb',3)+R(90,48,14,4,'#c6d6f5',1))]],[['유선','지연이 적고 안정적입니다. 게임에 알맞습니다.'],['무선','케이블이 없어 편하지만 Wi-Fi 상태에 따라 끊길 수 있습니다.']]],
 path:['화면을 가져오는 프로그램인 scrcpy가 있는 폴더입니다. scrcpy 5.2의 압축을 풀고 그 안의 scrcpy.exe를 찾아보기로 고르세요.'],
 scale:['게임이 화면을 작게 그린 뒤 늘려서 보여 주게 합니다. 그리는 양이 줄어 발열과 끊김이 나아질 수 있지만 화면이 흐려집니다. 게임이나 휴대폰이 받아들이지 않으면 아무 변화가 없습니다.',[['원래대로 · 선명함',svg(SCENE)],['70%',svg(blocks(3))],['50% · 가벼움',svg(blocks(5))]],[['쓰면 좋을 때','휴대폰이 뜨겁거나, 게임이 끊기거나, 배터리가 빨리 닳을 때'],['필요 없을 때','게임이 잘 돌아가거나, PC 화면만 끊길 때. PC만 끊기면 전송 해상도를 낮추세요.'],['되돌리기','원래대로를 누르고 게임을 다시 실행하세요.']]],
@@ -246,6 +259,21 @@ function listGames(){
  if(!hits.length){let p=document.createElement('p');p.className='help';p.textContent=games.length?'찾는 이름의 게임이 없어요.':'게임으로 등록된 앱이 없어요. 게임으로 등록되지 않은 앱에는 적용할 수 없습니다.';box.append(p)}}
 function gotGames(v){games=(v.List||[]).sort((a,b)=>a.Name.localeCompare(b.Name,'ko'));$('gamePanel').hidden=false;$('gameSearch').value='';listGames();$('gameSearch').focus({preventScroll:true})}
 $('gameSearch').oninput=listGames;$('gameClose').onclick=closeGames;$('gameSearch').onkeydown=e=>{if(e.key==='Escape')closeGames()}
+// The apps an AI agent may use, and how to connect one.
+let aiFound=[],exePath=''
+function aiApps(){let box=$('aiApps');box.replaceChildren();c.AIApps=c.AIApps||[]
+ for(let a of c.AIApps){let d=document.createElement('span');d.className='chip';d.title=a.ID;d.append(a.Name);let x=button(d,'×',()=>{c.AIApps=c.AIApps.filter(v=>v.ID!==a.ID);aiApps();if(!$('aiPanel').hidden)aiList();save()});x.setAttribute('aria-label',a.Name+' 빼기');box.append(d)}
+ if(!c.AIApps.length)box.innerHTML='<span class="muted">아직 맡긴 앱이 없어요. 휴대폰을 연결하고 앱 추가를 누르세요.</span>'}
+function aiList(){let q=$('aiSearch').value.trim().toLowerCase(),box=$('aiList'),hits=aiFound.filter(a=>(a.Name+' '+a.ID).toLowerCase().includes(q)),has=a=>c.AIApps.some(v=>v.ID===a.ID);box.replaceChildren()
+ for(let a of hits){let b=button(box,'',()=>{c.AIApps=has(a)?c.AIApps.filter(v=>v.ID!==a.ID):[...c.AIApps,a];let y=box.scrollTop,i=hits.indexOf(a);aiApps();aiList();box.scrollTop=y;box.children[i]?.focus({preventScroll:true});save()},has(a)?'chosen':''),n=document.createElement('span'),s=document.createElement('small');b.setAttribute('aria-pressed',has(a));n.textContent=(has(a)?'✓ ':'')+a.Name;s.textContent=a.ID;b.append(n,s)}
+ if(!hits.length)box.innerHTML='<p class="help">찾는 이름의 앱이 없어요.</p>'}
+function gotApps(v){aiFound=v.sort((a,b)=>a.Name.localeCompare(b.Name,'ko'));$('aiPanel').hidden=false;$('aiSearch').value='';aiList();$('aiSearch').focus({preventScroll:true})}
+function aiState(v){let t=$('aiTag'),on=c.AI;t.textContent=!on?'꺼짐':v.AIHalted?'멈춤':v.AILive?'조작 중':'기다리는 중';t.className='tag'+(!on||v.AIHalted?'':v.AILive?' live':' on');$('aiStop').hidden=!on||!!v.AIHalted;$('aiGo').hidden=!on||!v.AIHalted}
+function initAI(){toggle('aiSwitch','AI','AI 조작 허용','아래에 넣은 앱만 조작할 수 있습니다.');aiApps();aiState({})
+ $('aiCmd').textContent='claude mcp add scrcpylauncher --scope user "'+exePath+'" mcp';$('aiJson').textContent=JSON.stringify({mcpServers:{scrcpylauncher:{command:exePath,args:['mcp']}}},null,2)}
+$('aiSearch').oninput=aiList;$('aiClose').onclick=()=>$('aiPanel').hidden=true;$('aiSearch').onkeydown=e=>{if(e.key==='Escape')$('aiPanel').hidden=true}
+$('aiStop').onclick=()=>call('aihalt').catch(fail);$('aiGo').onclick=()=>call('airesume').catch(fail)
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{let r=document.createRange(),s=getSelection();r.selectNodeContents($(b.dataset.copy));s.removeAllRanges();s.addRange(r);let ok=document.execCommand('copy');s.removeAllRanges();b.textContent=ok?'복사했어요':'복사 실패';setTimeout(()=>b.textContent='복사',1500)})
 const SLOTS=[0,...Array.from({length:16},(_,i)=>i+5)],DIRS=['','위','왼쪽','아래','오른쪽'],RADII=[4,6,8,10,12,16]
 const fits=p=>!!p.Aspect&&Math.abs(p.Aspect/aspect-1)<=.04,dot=i=>!pt(i).Aspect?'':fits(pt(i))?'done':'other'
 const slotName=i=>i?'터치 '+(i-4):'이동 스틱',nextEmpty=()=>[...SLOTS.filter(i=>i>slot),...SLOTS].find(i=>!fits(pt(i))&&(!i||map().Keys[i]))
@@ -459,10 +487,12 @@ async function poll(){try{let v=await call('poll');if(v.Running&&!live&&!used)us
  document.querySelectorAll('[data-action]').forEach(el=>el.disabled=v.Busy||'game' in el.dataset&&!c.App);if(v.Retry)b.disabled=false
  document.querySelectorAll('[data-wifi]').forEach(el=>el.disabled=v.Busy||live||v.Retry)
  if(v.Games)gotGames(v.Games)
+ if(v.Apps)gotApps(v.Apps)
+ aiState(v)
  if(v.Image){shown=v.Shot;saved=false;$('screen').src='data:image/jpeg;base64,'+v.Image;if(c.Layouts[c.Layout].Shot!==v.Shot){c.Layouts[c.Layout].Shot=v.Shot;save()}}
  if(v.Front)setApp(v.Front)
  if(rev!==v.Rev){rev=v.Rev;if(v.Note)say(v.Note);$('result').hidden=!v.Result;$('result').textContent=v.Result}
  }catch(e){say(String(e))}finally{setTimeout(poll,450)}}
-async function start(){for(let i=0;i<50&&!window.bridge;i++)await new Promise(r=>setTimeout(r,40));let v=await call('init');c=v.c;keys=v.keys;barBase=v.bar;fill();draw();say(guide());poll()}
+async function start(){for(let i=0;i<50&&!window.bridge;i++)await new Promise(r=>setTimeout(r,40));let v=await call('init');c=v.c;keys=v.keys;barBase=v.bar;exePath=v.exe;fill();draw();say(guide());poll()}
 start().catch(e=>say(String(e)))
 </script></html>

@@ -132,7 +132,7 @@ func findFront(c Config) (game, error) {
 		return game{}, e
 	}
 	id := frontApp(s)
-	apps, e := findApps(c)
+	apps, e := findApps(c, false)
 	if e != nil {
 		return game{}, e
 	}

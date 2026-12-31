@@ -113,6 +113,9 @@ func barProc(h uintptr, m uint32, w, l uintptr) uintptr {
 		}
 		return 0
 	case 0x202, 0x205:
+		if h == signWin {
+			haltAgent()
+		}
 		if h == bar {
 			n := cellID(geom.hit(int32(int16(l)), int32(int16(l>>16)), len(cells)))
 			if n >= 0 && (m == 0x202 || n == 9) {
@@ -162,7 +165,8 @@ func barLoop() {
 	tip = makeWin(0x20)
 	keysWin = makeWin(0x80020)
 	veil = makeWin(0x80000)
-	if bar == 0 || tip == 0 || keysWin == 0 || veil == 0 {
+	signWin = makeWin(0)
+	if bar == 0 || signWin == 0 || tip == 0 || keysWin == 0 || veil == 0 {
 		note("툴바를 만들지 못했습니다.")
 		return
 	}
@@ -170,6 +174,8 @@ func barLoop() {
 	call(u, "SetLayeredWindowAttributes", veil, 0, 1, 2)
 	defer func() {
 		call(u, "DestroyWindow", veil)
+		call(u, "DestroyWindow", signWin)
+		call(gd, "DeleteObject", signFont)
 		call(u, "DestroyWindow", keysWin)
 		call(gd, "DeleteObject", keyFont)
 		call(gd, "DeleteObject", keyFontSmall)
@@ -199,6 +205,7 @@ func barLoop() {
 		for call(u, "PeekMessageW", uintptr(unsafe.Pointer(&msg[0])), 0, 0, 0, 1) != 0 {
 			call(u, "DispatchMessageW", uintptr(unsafe.Pointer(&msg[0])))
 		}
+		watchAgent()
 		mu.Lock()
 		ns := snapshot{sid: session, h: battery, metrics: cfg.Monitor, view: current.View, paused: state.Paused, mapping: state.KActive, wheel: state.WActive, off: screenOff, overlay: state.Overlay, recording: state.Recording, demo: state.Demo, fps: "—"}
 		order := barIDs(cfg.Bar)
@@ -230,6 +237,7 @@ func barLoop() {
 			time.Sleep(45 * time.Millisecond)
 			continue
 		}
+		target = h
 		raised := false
 		if drawKeys {
 			setClear(clear)
@@ -242,7 +250,6 @@ func barLoop() {
 			time.Sleep(40 * time.Millisecond)
 			continue
 		}
-		target = h
 		if ns.sid != snap.sid {
 			hideTime = time.Time{}
 		}

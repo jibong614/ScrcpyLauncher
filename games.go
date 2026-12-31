@@ -12,9 +12,9 @@ type game struct{ ID, Name string }
 // packageRE also keeps shell characters out of the adb command line.
 var packageRE = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$`)
 
-// parseApps reads "scrcpy --list-apps" and skips system apps. Java pads a name to 30 UTF-16
+// parseApps reads "scrcpy --list-apps". System apps are marked with a star. Java pads a name to 30 UTF-16
 // units before the package; a longer name leaves the package on the next line.
-func parseApps(out string) []game {
+func parseApps(out string, system bool) []game {
 	var list []game
 	name := ""
 	for _, line := range strings.Split(strings.ReplaceAll(out, "\r", ""), "\n") {
@@ -27,6 +27,9 @@ func parseApps(out string) []game {
 			}
 		}
 		rest, ok := strings.CutPrefix(line, " - ")
+		if !ok && system {
+			rest, ok = strings.CutPrefix(line, " * ")
+		}
 		if !ok {
 			continue
 		}

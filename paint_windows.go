@@ -32,6 +32,9 @@ func paint(h, dc uintptr) {
 	fill(d, rect{0, 0, w, b}, 0x111c31)
 	if h == veil {
 		// nothing to draw
+	} else if h == signWin {
+		fill(d, rect{0, 0, w, b}, 0xb3303b)
+		textOn(d, rect{10, 0, w - 10, b}, signText, signFont, 0xffffff)
 	} else if h == keysWin {
 		paintKeys(d)
 	} else if h == tip {

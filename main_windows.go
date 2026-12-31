@@ -25,7 +25,7 @@ import (
 
 // version is shown only inside the program; the file name does not carry it.
 // It is a variable only so that a test build can set it.
-var version = "1.7.0"
+var version = "1.8.0"
 
 //go:embed ui.html
 var ui string
@@ -52,6 +52,8 @@ var state struct {
 	Shot                                    string // name of Image
 	Newer                                   string // version offered as an update
 	Percent                                 int    // of its download
+	AILive, AIHalted                        bool   // an AI agent is at work, or was stopped by the user
+	Apps                                    []game // for the list of apps an agent may use
 	Rev                                     int
 }
 var finished = make(chan struct{})
@@ -152,11 +154,14 @@ func gameList(c Config) (string, error) {
 	return b, e
 }
 func adbRun(c Config, args ...string) (string, string, error) {
+	return adbFor(12*time.Second, c, args...)
+}
+func adbFor(limit time.Duration, c Config, args ...string) (string, string, error) {
 	p, e := path(c)
 	if e != nil {
 		return "", "", e
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, filepath.Join(filepath.Dir(p), "adb.exe"), append(c.selectArgs(), args...)...)
 	cmd.SysProcAttr = hidden
@@ -349,6 +354,15 @@ func task(c Config, op string, x wireless) (string, error) {
 		state.Front = &v
 		mu.Unlock()
 		return "이 배치를 쓸 게임 • " + v.Name + " • 이 게임을 켜면 자동으로 바뀝니다.", nil
+	case "apps":
+		v, e := findApps(c, true)
+		if e != nil {
+			return "", e
+		}
+		mu.Lock()
+		state.Apps = v
+		mu.Unlock()
+		return fmt.Sprintf("앱 %d개를 찾았어요. AI에게 맡길 앱을 고르세요.", len(v)), nil
 	case "games":
 		v, e := findGames(c)
 		if e != nil {
@@ -468,6 +482,10 @@ func watch(c *exec.Cmd, f *os.File, video string) {
 	state.Rev++
 }
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "mcp" {
+		runMCP()
+		return
+	}
 	runtime.LockOSThread()
 	finishUpdate(os.Args)
 	base, _ := os.UserConfigDir()
@@ -527,13 +545,23 @@ func main() {
 		defer mu.Unlock()
 		switch op {
 		case "init":
-			return map[string]any{"c": cfg, "keys": names, "bar": barOrder}, nil
+			exe, _ := os.Executable()
+			return map[string]any{"c": cfg, "keys": names, "bar": barOrder, "exe": exe}, nil
+		case "aihalt":
+			go haltAgent()
+			return true, nil
+		case "airesume":
+			state.AIHalted = false
+			state.Note = "AI 조작을 다시 허용했어요."
+			state.Rev++
+			return true, nil
 		case "poll":
 			v := state
 			state.Image = ""
 			state.Wireless = ""
 			state.Games = nil
 			state.Front = nil
+			state.Apps = nil
 			return v, nil
 		case "save":
 			if !c.valid() {
@@ -574,6 +602,9 @@ func main() {
 				state.Shot = "" // from now on the layouts keep it
 			}
 			cfg = c
+			if e := agentServe(c.AI); e != nil && c.AI {
+				return nil, fmt.Errorf("AI 조작을 준비하지 못했습니다. %w", e)
+			}
 			return true, nil
 		}
 		if op == "stop" && state.Retry {
@@ -645,8 +676,15 @@ func main() {
 	go actionLoop()
 	go inputLoop()
 	go checkUpdate()
+	mu.Lock()
+	os.Remove(doorPath()) // left over from a crash
+	agentServe(cfg.AI)
+	mu.Unlock()
 	w.SetHtml(strings.NewReplacer("TOKEN_HERE", secret, "VERSION_HERE", version, "THEME_HERE", cfg.Theme).Replace(ui))
 	w.Run()
+	mu.Lock()
+	agentServe(false)
+	mu.Unlock()
 	leave()
 	close(finished)
 	select {

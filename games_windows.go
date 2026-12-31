@@ -17,7 +17,7 @@ type gameChoice struct {
 }
 
 // findApps gets the app names from scrcpy, because adb only knows the package names.
-func findApps(c Config) ([]game, error) {
+func findApps(c Config, system bool) ([]game, error) {
 	p, e := path(c)
 	if e != nil {
 		return nil, e
@@ -31,7 +31,7 @@ func findApps(c Config) ([]game, error) {
 	var out bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &out
 	e = cmd.Run()
-	apps := parseApps(out.String())
+	apps := parseApps(out.String(), system)
 	if len(apps) == 0 {
 		if e != nil {
 			return nil, fmt.Errorf("앱 목록을 가져오지 못했습니다. • %w", e)
@@ -41,7 +41,7 @@ func findApps(c Config) ([]game, error) {
 	return apps, nil
 }
 func findGames(c Config) (gameChoice, error) {
-	apps, e := findApps(c)
+	apps, e := findApps(c, false)
 	if e != nil {
 		return gameChoice{}, e
 	}

@@ -160,6 +160,11 @@ func download(v release, p string, progress func(int)) error {
 // swap puts fresh in place of exe. Windows lets a running exe be renamed, not overwritten.
 // The previous file stays as .old until the new version runs.
 func swap(exe, fresh string) error {
+	// An AI agent may still be running the .old file of the update before. It cannot be
+	// replaced then, only moved aside.
+	if e := os.Remove(exe + ".old"); e != nil && !os.IsNotExist(e) {
+		os.Rename(exe+".old", exe+".old"+strconv.FormatInt(time.Now().UnixNano(), 36))
+	}
 	if e := os.Rename(exe, exe+".old"); e != nil {
 		return e
 	}
@@ -210,7 +215,14 @@ func finishUpdate(args []string) bool {
 	if exe, e := os.Executable(); e == nil {
 		go func() {
 			for range 20 {
-				if e := os.Remove(exe + ".old"); e == nil || os.IsNotExist(e) {
+				left := false
+				files, _ := os.ReadDir(filepath.Dir(exe))
+				for _, f := range files {
+					if strings.HasPrefix(f.Name(), filepath.Base(exe)+".old") {
+						left = os.Remove(filepath.Join(filepath.Dir(exe), f.Name())) != nil || left
+					}
+				}
+				if !left {
 					return
 				}
 				time.Sleep(500 * time.Millisecond)
