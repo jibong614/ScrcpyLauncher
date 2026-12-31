@@ -122,6 +122,10 @@ func actionLoop() {
 				}
 				continue
 			}
+			if a.button == btnRecord {
+				toggleTape(a.c)
+				continue
+			}
 			if a.button == 10 {
 				t, e := rotatePhone(a.c)
 				if e != nil {
@@ -256,7 +260,7 @@ func invoke(i int, force bool) {
 	}
 	c := current
 	id := session
-	if c.View && i != 13 && i != 14 {
+	if c.View && i != 13 && i != 14 && i != btnRecord {
 		mu.Unlock()
 		note("보기 전용 모드입니다.")
 		return

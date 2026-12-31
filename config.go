@@ -16,6 +16,7 @@ type Layout struct {
 }
 type Config struct {
 	Toolbar, Monitor, Overlay                                                                     bool
+	Multi                                                                                         bool // several keys at a time, see wire
 	Path, Serial, Wifi                                                                            string
 	FPS, Size, Rate, Buffer, AudioBuffer                                                          int
 	Codec, Decoder, Route, Rotation, Keyboard, Mouse                                              string
@@ -24,6 +25,8 @@ type Config struct {
 	Step, Clear                                                                                   int
 	Record, Retry                                                                                 bool
 	Map                                                                                           Mapping
+	Bar                                                                                           []int  // toolbar buttons in order; null is the default
+	Theme                                                                                         string // dark or light
 	Layouts                                                                                       []Layout
 	Layout                                                                                        int
 	App, AppName                                                                                  string // the game to scale; empty until the user picks one
@@ -31,7 +34,7 @@ type Config struct {
 }
 
 func baseConfig() Config {
-	return Config{Toolbar: true, Monitor: true, Overlay: true, FPS: 60, Size: 1920, Rate: 16, Buffer: 30, Codec: "h264", Decoder: "d3d11va", Route: "usb", Keyboard: "sdk", Mouse: "sdk", Audio: true, Awake: true, Stats: true, Wheel: true, Step: 10, Clear: 35, Scale: 80, Map: defaults()}
+	return Config{Toolbar: true, Monitor: true, Overlay: true, Multi: true, FPS: 60, Size: 1920, Rate: 16, Buffer: 30, Codec: "h264", Decoder: "d3d11va", Route: "usb", Keyboard: "sdk", Mouse: "sdk", Audio: true, Awake: true, Stats: true, Wheel: true, Step: 10, Clear: 35, Scale: 80, Theme: "dark", Map: defaults()}
 }
 func load(dir string) Config {
 	c := baseConfig()
@@ -66,15 +69,15 @@ func (m Mapping) valid() bool {
 	if m.Radius < 0 || m.Radius > 5 {
 		return false
 	}
-	for _, v := range m.Keys {
-		if v < 0 || v >= len(names) {
+	for i, v := range m.Keys {
+		if v < 0 || v >= len(names) || m.Kinds[i] < 0 || m.Kinds[i] >= kinds || m.Args[i] < 0 || m.Args[i] > 400 {
 			return false
 		}
 	}
 	return true
 }
 func (c Config) valid() bool {
-	if !c.Map.valid() || c.App != "" && !packageRE.MatchString(c.App) || len([]rune(c.AppName)) > 200 || c.Scale < 50 || c.Scale > 90 || c.Scale%10 != 0 || len(c.Layouts) > 50 || c.Layout < 0 || c.Layout > 0 && c.Layout >= len(c.Layouts) || c.Step < 3 || c.Step > 24 || c.Clear < 0 || c.Clear > 80 || c.FPS < 1 || c.FPS > 240 || c.Rate < 1 || c.Rate > 100 || c.Size < 0 || c.Size > 8192 || strings.ContainsAny(c.Serial, " \t\r\n\x00") || strings.HasPrefix(c.Serial, "-") {
+	if !c.Map.valid() || !validBar(c.Bar) || c.Theme != "dark" && c.Theme != "light" || c.App != "" && !packageRE.MatchString(c.App) || len([]rune(c.AppName)) > 200 || c.Scale < 50 || c.Scale > 90 || c.Scale%10 != 0 || len(c.Layouts) > 50 || c.Layout < 0 || c.Layout > 0 && c.Layout >= len(c.Layouts) || c.Step < 3 || c.Step > 24 || c.Clear < 0 || c.Clear > 80 || c.FPS < 1 || c.FPS > 240 || c.Rate < 1 || c.Rate > 100 || c.Size < 0 || c.Size > 8192 || strings.ContainsAny(c.Serial, " \t\r\n\x00") || strings.HasPrefix(c.Serial, "-") {
 		return false
 	}
 	for _, l := range c.Layouts {
@@ -96,7 +99,12 @@ func (c Config) selectArgs() []string {
 	}
 	return nil
 }
-func (c Config) args() ([]string, error) {
+
+// separate: input goes through its own connection. It needs the picture in its original rotation.
+func (c Config) separate() bool { return c.Multi && c.Map.On && !c.View && c.Rotation == "" }
+
+// args builds the scrcpy command line. With hands, the window itself takes no mouse input.
+func (c Config) args(hands bool) ([]string, error) {
 	if !c.valid() {
 		return nil, errors.New("설정값과 시리얼을 확인하세요.")
 	}
@@ -120,6 +128,9 @@ func (c Config) args() ([]string, error) {
 		if c.Map.On || c.Wheel {
 			c.Mouse = "sdk"
 		}
+		if hands {
+			c.Mouse = "disabled"
+		}
 		a = append(a, "--keyboard="+c.Keyboard, "--mouse="+c.Mouse)
 		if c.Pad {
 			a = append(a, "--gamepad=uhid")
@@ -134,6 +145,18 @@ func (c Config) args() ([]string, error) {
 		}
 	}
 	return a, nil
+}
+
+// tapeArgs builds the command line of a second scrcpy that only writes a video file.
+func (c Config) tapeArgs(video string) []string {
+	a := append(c.selectArgs(), "--no-window", "--no-playback", "--no-control", fmt.Sprintf("--max-fps=%d", c.FPS), fmt.Sprintf("--video-bit-rate=%dM", c.Rate), "--video-codec="+c.Codec)
+	if c.Size > 0 {
+		a = append(a, fmt.Sprintf("--max-size=%d", c.Size))
+	}
+	if !c.Audio {
+		a = append(a, "--no-audio")
+	}
+	return append(a, "--record="+video)
 }
 func pinch(step, dir, i int) float64 {
 	if dir < 0 {

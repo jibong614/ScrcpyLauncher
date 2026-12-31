@@ -12,7 +12,7 @@ import (
 func TestConfig(t *testing.T) {
 	c := baseConfig()
 	c.Map.On = true
-	a, e := c.args()
+	a, e := c.args(false)
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -35,9 +35,15 @@ func TestConfig(t *testing.T) {
 	if !reflect.DeepEqual(load(d), c) {
 		t.Fatal("save")
 	}
+	if a, _ = c.args(true); !strings.Contains(strings.Join(a, " "), "--mouse=disabled") || !c.separate() {
+		t.Fatal("hands")
+	}
 	c.Serial = ""
 	c.View = true
-	a, _ = c.args()
+	if c.separate() {
+		t.Fatal("view only")
+	}
+	a, _ = c.args(false)
 	if strings.Contains(strings.Join(a, " "), "--mouse") {
 		t.Fatal("view")
 	}

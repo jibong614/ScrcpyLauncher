@@ -65,6 +65,9 @@ func inputLoop() {
 	reader := openWheel()
 	defer reader.close()
 	defer end()
+	var g gamer
+	var hand *wire
+	defer func() { g.stop(hand) }()
 	for {
 		select {
 		case <-finished:
@@ -86,6 +89,10 @@ func inputLoop() {
 		if !state.KActive && state.Warn == warnRotate || !state.WActive && state.Warn == warnWheel {
 			state.Warn = ""
 		}
+		if hand != fingers {
+			g.stop(nil)
+			hand = fingers
+		}
 		allowMouse := current.Map.On || current.Wheel || current.Mouse == "sdk"
 		mu.Unlock()
 		h := call(u, "GetForegroundWindow")
@@ -98,6 +105,8 @@ func inputLoop() {
 		}
 		if hwnd != h {
 			end()
+			g.stop(hand)
+			rawKey(1) // forget a click made in another window
 			hwnd = h
 			queue = 0
 			before = [slots]bool{}
@@ -120,10 +129,23 @@ func inputLoop() {
 		// Release the finger of the old layout, and do not press keys that are still held in the new one.
 		if c.Layout != lastLayout {
 			end()
+			g.stop(hand)
+			g.skip(c.Map)
 			lastLayout = c.Layout
 			for i, n := range c.Map.Keys {
 				before[i] = key(codes[n])
 			}
+		}
+		if hand != nil {
+			if h == 0 {
+				reader.enable(false)
+				time.Sleep(30 * time.Millisecond)
+				continue
+			}
+			reader.enable(true)
+			g.tick(c, h, hand, reader, allowKeys, paused)
+			time.Sleep(6 * time.Millisecond)
+			continue
 		}
 		// A manual drag or resize must never compete with generated input.
 		dragging := h != 0 && active == 0 && key(1)
@@ -213,7 +235,8 @@ func tick(c Config, h uintptr, allow bool) {
 	}
 	var d [slots]bool
 	for i, n := range m.Keys {
-		d[i] = key(codes[n])
+		// Mouse buttons and mouse look need the separate input connection.
+		d[i] = codes[n] > 4 && m.Kinds[i] != kindLook && key(codes[n])
 	}
 	prev := before
 	before = d

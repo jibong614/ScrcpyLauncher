@@ -24,7 +24,7 @@ import (
 
 // version is shown only inside the program; the file name does not carry it.
 // It is a variable only so that a test build can set it.
-var version = "1.4.0"
+var version = "1.5.0"
 
 //go:embed ui.html
 var ui string
@@ -36,12 +36,13 @@ var mu sync.Mutex
 var cfg Config
 var run *exec.Cmd
 var current Config
+var fingers *wire // guarded by mu; nil when keys use the mouse pointer of the window
 var state struct {
 	Phones                                  []device
 	ConnectedID, Model                      string
 	KActive, WActive, Busy, Running, Paused bool
 	Recording, Retry                        bool
-	Overlay                                 bool
+	Overlay, Hands                          bool
 	Note, Result, Image, Fps, Info, Warn    string
 	Wireless                                string
 	Games                                   *gameChoice
@@ -250,7 +251,21 @@ func task(c Config, op string, x wireless) (string, error) {
 		model, _ := adb(c, "shell", "getprop", "ro.product.model")
 		model = strings.TrimSpace(model)
 		p, _ := path(c)
-		args, e := c.args()
+		var hand *wire
+		weak := ""
+		if c.separate() {
+			var e error
+			if hand, e = openWire(c); e != nil {
+				weak = " 여러 키 동시 입력은 준비하지 못해 한 번에 하나씩 눌립니다. (" + e.Error() + ")"
+			}
+		}
+		up := false
+		defer func() {
+			if !up && hand != nil {
+				hand.close()
+			}
+		}()
+		args, e := c.args(hand != nil)
 		if e != nil {
 			return "", e
 		}
@@ -276,6 +291,9 @@ func task(c Config, op string, x wireless) (string, error) {
 		}
 		mu.Lock()
 		current = c
+		up = true
+		fingers = hand
+		state.Hands = hand != nil
 		state.KActive = c.Map.On
 		state.WActive = c.Wheel
 		state.Overlay = c.Overlay
@@ -285,7 +303,8 @@ func task(c Config, op string, x wireless) (string, error) {
 		lastFPS = time.Time{}
 		run = cmd
 		state.Running = true
-		state.Recording = video != ""
+		tapeAll = video != ""
+		state.Recording = tapeAll || taping != nil
 		state.Retry = false
 		state.ConnectedID = c.Serial
 		state.Model = model
@@ -294,7 +313,7 @@ func task(c Config, op string, x wireless) (string, error) {
 		state.Warn = ""
 		mu.Unlock()
 		go watch(cmd, f, video)
-		return "미러링을 시작합니다. F9로 키매핑과 휠을 일시정지하고, F8로 배치를 바꿀 수 있어요.", nil
+		return "미러링을 시작합니다. F9로 키매핑과 휠을 일시정지하고, F8로 배치를 바꿀 수 있어요." + weak, nil
 	case "capture":
 		b, e := adb(c, "exec-out", "screencap", "-p")
 		if e != nil {
@@ -391,8 +410,17 @@ func watch(c *exec.Cmd, f *os.File, video string) {
 	mu.Lock()
 	defer mu.Unlock()
 	run = nil
+	if fingers != nil {
+		fingers.close()
+		fingers = nil
+	}
+	state.Hands = false
 	state.Running = false
-	state.Recording = false
+	tapeAll = false
+	state.Recording = taping != nil
+	if taping != nil {
+		go taping.finish()
+	}
 	state.ConnectedID = ""
 	state.Model = ""
 	state.Fps = ""
@@ -470,7 +498,7 @@ func main() {
 		defer mu.Unlock()
 		switch op {
 		case "init":
-			return map[string]any{"c": cfg, "keys": names}, nil
+			return map[string]any{"c": cfg, "keys": names, "bar": barOrder}, nil
 		case "poll":
 			v := state
 			state.Image = ""
@@ -480,6 +508,9 @@ func main() {
 		case "save":
 			if !c.valid() {
 				return nil, errors.New("설정값을 확인하세요.")
+			}
+			if cfg.Theme != c.Theme {
+				titleTheme(uintptr(w.Window()), c.Theme)
 			}
 			b, _ := json.Marshal(c)
 			p := filepath.Join(dir, "flip6.json")
@@ -577,8 +608,9 @@ func main() {
 	go actionLoop()
 	go inputLoop()
 	go checkUpdate()
-	w.SetHtml(strings.NewReplacer("TOKEN_HERE", secret, "VERSION_HERE", version).Replace(ui))
+	w.SetHtml(strings.NewReplacer("TOKEN_HERE", secret, "VERSION_HERE", version, "THEME_HERE", cfg.Theme).Replace(ui))
 	w.Run()
+	leave()
 	close(finished)
 	select {
 	case <-barDone:
@@ -591,17 +623,37 @@ func main() {
 	restoreAutoRotate()
 }
 
+// closeCb asks every visible window of a process to close. The input method can put small windows
+// of its own in front of the scrcpy window, so stopping at the first one is not enough.
+// closeCb asks every visible window of a process to close. The input method can put small windows
+// of its own in front of the scrcpy window, so stopping at the first one is not enough.
 var closeCb = syscall.NewCallback(func(h, pid uintptr) uintptr {
 	var p uint32
 	call(u, "GetWindowThreadProcessId", h, uintptr(unsafe.Pointer(&p)))
 	if uintptr(p) == pid && call(u, "IsWindowVisible", h) != 0 && call(u, "PostMessageW", h, 0x10, 0, 0) != 0 {
-		return 0
+		closed++
 	}
 	return 1
 })
+var closed int // windows found by closeCb; closeMu keeps two searches apart
+var closeMu sync.Mutex
 
-func closeWindow(pid int) bool { return call(u, "EnumWindows", closeCb, uintptr(pid)) == 0 }
+func closeWindow(pid int) bool {
+	closeMu.Lock()
+	defer closeMu.Unlock()
+	closed = 0
+	call(u, "EnumWindows", closeCb, uintptr(pid))
+	return closed > 0
+}
 
+// titleTheme colours the title bar of the settings window like its page.
+func titleTheme(h uintptr, theme string) {
+	dark := uint32(0)
+	if theme == "dark" {
+		dark = 1
+	}
+	syscall.NewLazyDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute").Call(h, 20, uintptr(unsafe.Pointer(&dark)), 4)
+}
 func scanPhones() {
 	for {
 		mu.Lock()

@@ -64,9 +64,12 @@ func showKeys(h uintptr, m Mapping) bool {
 func paintKeys(d uintptr) {
 	fill(d, rect{0, 0, keysNow.W, keysNow.H}, keyColor)
 	body := call(gd, "CreateSolidBrush", rgb(0x173a86))
-	pen := call(gd, "CreatePen", 0, 2, rgb(0xffffff))
+	var pens [kinds]uintptr
+	for i, c := range kindInk {
+		pens[i] = call(gd, "CreatePen", 0, 2, rgb(c))
+	}
 	oldBrush := call(gd, "SelectObject", d, body)
-	oldPen := call(gd, "SelectObject", d, pen)
+	oldPen := call(gd, "SelectObject", d, pens[0])
 	hollow := call(gd, "GetStockObject", 5)
 	for _, m := range keysNow.Items[:keysNow.N] {
 		if m.Ring {
@@ -74,6 +77,7 @@ func paintKeys(d uintptr) {
 		} else {
 			call(gd, "SelectObject", d, body)
 		}
+		call(gd, "SelectObject", d, pens[m.Kind])
 		r := rect{m.X - m.R, m.Y - m.R, m.X + m.R, m.Y + m.R}
 		call(gd, "Ellipse", d, uintptr(r.L), uintptr(r.T), uintptr(r.R), uintptr(r.B))
 		if m.Label != "" {
@@ -87,5 +91,7 @@ func paintKeys(d uintptr) {
 	call(gd, "SelectObject", d, oldBrush)
 	call(gd, "SelectObject", d, oldPen)
 	call(gd, "DeleteObject", body)
-	call(gd, "DeleteObject", pen)
+	for _, p := range pens {
+		call(gd, "DeleteObject", p)
+	}
 }

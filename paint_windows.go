@@ -30,7 +30,9 @@ func paint(h, dc uintptr) {
 	old := call(gd, "SelectObject", d, bmp)
 	call(gd, "SetBkMode", d, 1)
 	fill(d, rect{0, 0, w, b}, 0x111c31)
-	if h == keysWin {
+	if h == veil {
+		// nothing to draw
+	} else if h == keysWin {
 		paintKeys(d)
 	} else if h == tip {
 		textOn(d, rect{5, 0, w - 5, b}, caption, normal, 0xf4f7ff)
@@ -59,15 +61,19 @@ func paint(h, dc uintptr) {
 			}
 		}
 		width := geom.W / geom.Columns
-		for i := 0; i < buttons; i++ {
-			x := int32(i) % geom.Columns * width
-			y := geom.Header + int32(i)/geom.Columns*geom.Cell
-			on := (i == 11 && snap.mapping || i == 12 && snap.wheel) && !snap.paused && !snap.view || i == 16 && snap.paused || i == 9 && snap.off || i == 17 && snap.overlay && !snap.view
+		for at, i := range cells {
+			x, y := geom.place(int32(at))
+			on := (i == 11 && snap.mapping || i == 12 && snap.wheel) && !snap.paused && !snap.view || i == 16 && snap.paused || i == 9 && snap.off || i == 17 && snap.overlay && !snap.view || i == btnRecord && snap.recording
 			ink := 0xdce7fa
 			bg := 0x111c31
 			if on {
 				bg = 0x2159c7
 				ink = 0xffffff
+			}
+			if i == btnRecord {
+				if ink = 0xff8f87; on {
+					bg, ink = 0xb3303b, 0xffffff
+				}
 			}
 			if i == 0 {
 				ink = 0x83bcff
@@ -75,11 +81,13 @@ func paint(h, dc uintptr) {
 			if i == 8 {
 				ink = 0xffa595
 			}
-			if snap.view && i != 0 && i != 13 && i != 14 && i != 15 {
+			if snap.view && i != 0 && i != 13 && i != 14 && i != 15 && i != btnRecord {
 				ink = 0x657692
 			}
 			if hot == i {
-				if on {
+				if on && i == btnRecord {
+					bg = 0xcf4450
+				} else if on {
 					bg = 0x3977ef
 				} else {
 					bg = 0x334765
@@ -88,7 +96,7 @@ func paint(h, dc uintptr) {
 			if on || hot == i {
 				fill(d, rect{x + 3, y + 1, x + width - 3, y + geom.Cell - 1}, bg)
 			}
-			if i == 0 || i == 4 || i == 9 || i == 12 {
+			if geom.Columns == 1 && (at == 0 || int32(at) == geom.Top || int32(at) < geom.Top && barGroup[i] != barGroup[cells[at-1]]) {
 				fill(d, rect{x + 6, y, x + width - 6, y + 1}, 0x314460)
 			}
 			icon(d, x+width/2, y+geom.Cell/2, min(width, geom.Cell)*62/100, i, ink)
@@ -211,5 +219,16 @@ func icon(d uintptr, cx, cy, size int32, i, color int) {
 		if !snap.overlay {
 			line(4, 21, 20, 3)
 		}
+	case btnRecord:
+		circle(2, 2, 22, 22)
+		b := call(gd, "CreateSolidBrush", rgb(color))
+		call(gd, "SelectObject", d, b)
+		if snap.recording {
+			box(8, 8, 17, 17)
+		} else {
+			circle(7, 7, 17, 17)
+		}
+		call(gd, "SelectObject", d, call(gd, "GetStockObject", 5))
+		call(gd, "DeleteObject", b)
 	}
 }

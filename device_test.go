@@ -24,3 +24,15 @@ func TestRefused(t *testing.T) {
 		t.Fatal("game command result")
 	}
 }
+func TestScreenSize(t *testing.T) {
+	s := "  Display: mDisplayId=5\n    init=1024x472 cur=1024x472 app=1024x472\n  Display: mDisplayId=0 (organized)\n    init=1080x2340 420dpi cur=2340x1080 app=2340x1080\n  Display: mDisplayId=10\n cur=9x9"
+	if p, ok := screenSize(s); !ok || p != (point32{2340, 1080}) {
+		t.Fatal("the virtual display of scrcpy was taken", p, ok)
+	}
+	if p, ok := screenSize("cur=1080x2340"); !ok || p != (point32{1080, 2340}) {
+		t.Fatal(p, ok)
+	}
+	if _, ok := screenSize("cur=0x0"); ok {
+		t.Fatal("empty")
+	}
+}

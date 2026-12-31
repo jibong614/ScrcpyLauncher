@@ -15,6 +15,8 @@ type Mapping struct {
 	On     bool
 	Points [slots]Spot
 	Keys   [slots]int
+	Kinds  [slots]int // kindTap … kindLook
+	Args   [slots]int // see argLimits
 	Radius int
 }
 
@@ -26,6 +28,9 @@ func init() {
 		names = append(names, string(c))
 		codes = append(codes, int(c))
 	}
+	// Saved layouts store positions in this list, so new keys go to the end.
+	names = append(names, "좌클릭", "우클릭", "휠클릭")
+	codes = append(codes, 1, 2, 4)
 }
 func defaults() Mapping {
 	m := Mapping{On: true, Radius: 2}

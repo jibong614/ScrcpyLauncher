@@ -59,12 +59,19 @@ func (r *wheelReader) enable(on bool) bool {
 	return on
 }
 func (r *wheelReader) read() int {
+	sum, _, _ := r.take()
+	return sum
+}
+func (r *wheelReader) take() (int, int, int) {
+	if r.window == 0 {
+		return 0, 0, 0
+	}
 	sz := uint32(unsafe.Sizeof(r.buf))
 	count := uint32(call(u, "GetRawInputBuffer", uintptr(unsafe.Pointer(&r.buf[0])), uintptr(unsafe.Pointer(&sz)), 24))
 	if count == 0 || count == ^uint32(0) {
-		return 0
+		return 0, 0, 0
 	}
-	return wheelSum(unsafe.Slice((*byte)(unsafe.Pointer(&r.buf[0])), int(unsafe.Sizeof(r.buf))), count)
+	return rawMouse(unsafe.Slice((*byte)(unsafe.Pointer(&r.buf[0])), int(unsafe.Sizeof(r.buf))), count)
 }
 func (r *wheelReader) poll(h uintptr) {
 	delta := r.read()
