@@ -23,7 +23,8 @@ import (
 )
 
 // version is shown only inside the program; the file name does not carry it.
-const version = "1.3.0"
+// It is a variable only so that a test build can set it.
+var version = "1.4.0"
 
 //go:embed ui.html
 var ui string
@@ -44,6 +45,8 @@ var state struct {
 	Note, Result, Image, Fps, Info, Warn    string
 	Wireless                                string
 	Games                                   *gameChoice
+	Newer                                   string // version offered as an update
+	Percent                                 int    // of its download
 	Rev                                     int
 }
 var finished = make(chan struct{})
@@ -415,6 +418,7 @@ func watch(c *exec.Cmd, f *os.File, video string) {
 }
 func main() {
 	runtime.LockOSThread()
+	finishUpdate(os.Args)
 	base, _ := os.UserConfigDir()
 	dir = filepath.Join(base, "ScrcpyLauncher")
 	os.MkdirAll(dir, 0700)
@@ -452,6 +456,11 @@ func main() {
 				return nil, nil
 			}
 			return readLayouts(p)
+		}
+		if op == "changes" {
+			page := syscall.StringToUTF16Ptr(releasePage)
+			call(syscall.NewLazyDLL("shell32.dll"), "ShellExecuteW", 0, 0, uintptr(unsafe.Pointer(page)), 0, 0, 1)
+			return true, nil
 		}
 		if op == "where" {
 			_, e := path(c)
@@ -507,6 +516,9 @@ func main() {
 		if state.Busy {
 			return nil, errors.New("이전 작업이 끝나면 다시 시도하세요.")
 		}
+		if op == "update" && (run != nil || state.Retry || latest.URL == "") {
+			return nil, errors.New("미러링을 종료한 뒤 업데이트하세요.")
+		}
 		state.Busy = true
 		state.Result = ""
 		state.Note = "처리 중…"
@@ -515,6 +527,27 @@ func main() {
 		if run != nil && op != "start" {
 			v.Path = current.Path
 			v.Serial = current.Serial
+		}
+		if op == "update" {
+			go func(r release) {
+				e := applyUpdate(r, func(n int) {
+					mu.Lock()
+					state.Percent = n
+					mu.Unlock()
+				})
+				if e == nil {
+					// The new version is already waiting for this one to close.
+					w.Dispatch(w.Terminate)
+					return
+				}
+				mu.Lock()
+				defer mu.Unlock()
+				state.Busy = false
+				state.Percent = 0
+				state.Rev++
+				state.Note = "업데이트 실패 • " + e.Error()
+			}(latest)
+			return true, nil
 		}
 		go func() {
 			b, e := task(v, op, x)
@@ -543,6 +576,7 @@ func main() {
 	go statsLoop()
 	go actionLoop()
 	go inputLoop()
+	go checkUpdate()
 	w.SetHtml(strings.NewReplacer("TOKEN_HERE", secret, "VERSION_HERE", version).Replace(ui))
 	w.Run()
 	close(finished)

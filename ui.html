@@ -24,6 +24,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 .q{display:inline-grid;place-items:center;width:20px;height:20px;margin:-3px 0 -3px 3px;vertical-align:middle;position:relative;top:-1px;border-radius:50%;color:#a3b1c8;cursor:help!important;transition:.13s;flex-shrink:0}.q svg{display:block;width:15px;height:15px}.q:hover,.q:focus-visible,.q.open{color:#3264ec;background:#e8efff;outline:0}.off .q{opacity:1}.off{opacity:1}.off>:not(.q),.off>span{color:#9aa5b8}.off input,.off select{opacity:.5}.off .sub{color:#a4aebf}
 #help{position:fixed;z-index:20;width:332px;max-width:calc(100vw - 20px);padding:15px 16px;border-radius:15px;background:white;border:1px solid #d5deed;box-shadow:0 12px 34px #172b5130;font-size:13px;line-height:1.6}#help b{display:block;font-size:14px;margin-bottom:3px}#help .figs{display:flex;gap:8px;margin-top:11px}#help figure{flex:1;min-width:0;margin:0}#help figure svg{display:block;width:100%;border-radius:8px;background:#17274a}#help figcaption{margin-top:5px;text-align:center;font-size:11.5px;line-height:1.4;color:#53637d}#help dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}#help dt{font-weight:700;color:#2754b5;white-space:nowrap}#help dd{margin:0;color:#44536d}
 #gameCard .help b{color:#3a4a66}#gameFind{display:flex;align-items:center;gap:12px;flex:1 1 230px;text-align:left}#gameName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick{font-size:12px;color:#2754b5}#scaleTip{margin-top:9px}#gamePanel{margin-top:11px;padding:11px;border-radius:12px;background:#f4f7fc}#gameList{display:grid;gap:5px;margin-top:9px;max-height:216px;overflow:auto}#gameList button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;text-align:left}#gameList small{font-weight:400;overflow-wrap:anywhere;text-align:right}
+#update{width:430px;max-width:calc(100vw - 32px);padding:24px;border:0;border-radius:18px;color:#182541;box-shadow:0 24px 70px #0b172f66}#update::backdrop{background:#0d1830a6}#update p{margin:8px 0 20px;color:#53637d}#update progress{width:100%;height:9px;margin-bottom:18px;accent-color:#3264ec}#update button{white-space:nowrap}
 #layoutBar{padding:11px 15px;flex-wrap:wrap}#layoutBar select,#layoutBar input{width:210px;padding:7px 10px}#layoutBar button{padding:7px 12px;font-size:13px}
 </style>
 <header><div><div class="brand"><svg width="30" height="32" viewBox="0 0 30 32"><rect width="30" height="32" rx="9" fill="#3165ed"/><path d="M8 24V9a2 2 0 0 1 2-2h12M8 15h11" stroke="white" stroke-width="4" fill="none"/><circle cx="21" cy="23" r="3" fill="#91eee4"/></svg>Scrcpy</div><nav><button class="sel" data-tab="home">연결</button><button data-tab="map">키매핑</button><button data-tab="more">고급 설정</button></nav><span id="saved">자동 저장</span></div></header>
@@ -52,6 +53,7 @@ i.done{background:#20b08b!important}i.other{background:#f0a13a!important}
 <section id="more"><div class="grid"><div class="col"><div class="card"><h3>영상과 소리</h3><div id="quality"></div></div><div class="card"><h3>미러링 창</h3><div id="windowOptions"></div></div></div><div class="col"><div class="card"><h3>조작 방식</h3><div id="input"></div><p class="help" id="inputWhy"></p></div><div class="card"><h3>휴대폰</h3><div id="phoneOptions"></div></div></div></div>
 <div class="card mt"><details style="font-size:13px"><summary style="cursor:pointer;color:#2159c7;font-weight:600">미러링 툴바 사용법</summary><p class="help mt">창을 옮기거나 크기를 바꾸는 동안 툴바를 숨긴 후 옆에 다시 표시합니다. 아이콘에 마우스를 올려 기능을 확인하세요. 화살표로 접고 펼칩니다.</p><p class="help mt">전원 버튼은 폰을 잠글 수 있어요. 화면만 끄려면 바로 아래 휴대폰 아이콘을 사용하세요. 우클릭은 화면 켜기입니다.</p><p class="help mt">파란 버튼은 현재 세션에서 켜진 기능입니다. F9로 키와 휠을 함께 멈출 수 있어요. 입력 기본값은 연결 탭에서 변경하세요.</p><p class="help mt">B는 배터리 온도, AP는 칩 온도, T는 Android 발열 단계입니다. 조회할 수 없으면 —로 표시합니다.</p></details></div><div class="card mt row"><div class="grow"><b>도구</b><p class="muted">연결이 안 되거나 화면이 끊기면 로그에서 원인을 확인할 수 있어요.</p></div><button data-action="shots">캡처 폴더</button><button data-action="records">녹화 폴더</button><button data-action="log">로그 보기</button><button data-action="license">오픈소스 고지</button></div></section>
 </main>
+<dialog id="update" aria-labelledby="updateTitle"><h3 id="updateTitle"></h3><p id="updateText"></p><progress id="updateBar" max="100" hidden></progress><div class="row"><button id="updateNews">바뀐 내용 보기</button><span class="grow"></span><button id="updateLater">나중에</button><button class="blue" id="updateGo">업데이트</button></div></dialog>
 <div id="float"><div id="alert" role="alert" hidden><span id="alertText" class="grow"></span><button id="alertClose">닫기</button></div><div id="redo" hidden><span class="grow">바꾼 설정은 다시 연결해야 적용돼요.</span><button class="blue" id="redoGo">다시 연결</button></div></div>
 <div id="help" role="tooltip" hidden></div>
 <footer><div><i id="dot"></i><b id="status">대기 중</b><span class="grow" id="note"></span><span id="metrics"></span><span id="warn"></span><kbd>F8</kbd> 다음 배치 <kbd>F9</kbd> 일시정지</div></footer>
@@ -281,6 +283,16 @@ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{let op
  try{await writing;if(op==='start'){used=signature();starting=true}await call(op)}catch(e){starting=false;fail(e)}})
 document.querySelectorAll('[data-wifi]').forEach(b=>b.onclick=async()=>{let x={Addr:c.Wifi,USB:usbSerial,Pair:$('pairAddr').value,Code:$('pairCode').value};if(b.dataset.wifi==='wifipair')$('pairCode').value=''
  try{await writing;await call(b.dataset.wifi,{},x)}catch(e){fail(e)}})
+// A newer release is offered once per start. The answer "나중에" lasts until the next start.
+let offered=false,updating=false
+function offer(v){
+ if(v.Newer&&!offered&&!live&&!starting&&!v.Busy){offered=true;$('updateTitle').textContent='새 버전 '+v.Newer+'이 나왔어요';$('updateText').textContent='지금 업데이트할까요? 새 파일을 받은 뒤 프로그램을 닫고 새 버전으로 다시 엽니다. 설정과 키 배치는 그대로 남습니다.';$('update').showModal();$('updateGo').focus()}
+ if(!updating)return
+ if(v.Busy){$('updateBar').value=v.Percent;$('updateText').textContent=v.Percent<100?'새 버전을 받고 있어요. '+v.Percent+'%':'새 버전으로 다시 여는 중이에요.'}else endUpdate()}
+function endUpdate(){updating=false;$('updateBar').hidden=true;$('updateGo').disabled=$('updateLater').disabled=false;$('update').close()}
+$('updateGo').onclick=async()=>{$('updateGo').disabled=$('updateLater').disabled=true;$('updateBar').value=0;$('updateBar').hidden=false;$('updateText').textContent='새 버전을 받고 있어요.'
+ try{await writing;await call('update');updating=true}catch(e){endUpdate();fail(e)}}
+$('updateLater').onclick=()=>$('update').close();$('updateNews').onclick=()=>call('changes');$('update').oncancel=e=>{if($('updateGo').disabled)e.preventDefault()}
 let lastPhones='',usbSerial='',starting=false
 const isWifi=id=>id.includes(':')||id.includes('_adb-tls-')
 // Route decides the pane; Serial always follows it: the USB choice or the wireless address.
@@ -316,7 +328,7 @@ function phoneList(v){
  if(!v.Running&&$('found').dataset.ok==='')name='scrcpy 위치를 지정하세요'
  $('model').textContent=name
 }
-async function poll(){try{let v=await call('poll');if(v.Running&&!live&&!used)used=signature();live=v.Running;if(live||rev!==v.Rev&&!v.Busy)starting=false;if(!live&&!v.Busy&&!starting&&!redoing)used='';if(v.Wireless)wirelessPicked(v.Wireless);mapStatus(v);phoneList(v)
+async function poll(){try{let v=await call('poll');if(v.Running&&!live&&!used)used=signature();live=v.Running;if(live||rev!==v.Rev&&!v.Busy)starting=false;if(!live&&!v.Busy&&!starting&&!redoing)used='';if(v.Wireless)wirelessPicked(v.Wireless);mapStatus(v);phoneList(v);offer(v)
  $('dot').className=live?'on':'';$('dot').classList.toggle('rec',!!v.Recording);$('status').textContent=v.Retry?'재연결 중':v.Busy?'처리 중':live?v.Paused?'입력 일시정지':v.Recording?'녹화 중':'미러링 중':'대기 중'
  $('metrics').textContent=live&&c.Toolbar&&c.Monitor?v.Info||'':'';$('fps').textContent=v.Fps;$('warn').textContent=v.Warn
  let b=$('connect');b.textContent=live?'연결 종료':v.Retry?'재연결 중지':starting?'연결 중…':'휴대폰 연결';b.dataset.action=live||v.Retry?'stop':'start'

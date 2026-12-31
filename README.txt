@@ -1,9 +1,13 @@
-ScrcpyLauncher v1.3.0 / Windows x64
+ScrcpyLauncher v1.4.0 / Windows x64
 
 실행
-공식 scrcpy 5.2 Windows 폴더에 ScrcpyLauncher.exe만 넣으세요. 버전은 창 제목에서 볼 수 있습니다. 새 버전으로 바꿀 때는 실행기를 닫고 덮어쓰세요. adb.exe, scrcpy.exe와 원래 파일들은 그대로 둡니다. Microsoft Edge WebView2 Runtime이 필요합니다.
+공식 scrcpy 5.2 Windows 폴더에 ScrcpyLauncher.exe만 넣으세요. 버전은 창 제목에서 볼 수 있습니다. 직접 새 버전으로 바꿀 때는 실행기를 닫고 덮어쓰세요. adb.exe, scrcpy.exe와 원래 파일들은 그대로 둡니다. Microsoft Edge WebView2 Runtime이 필요합니다.
 기본 연결은 USB입니다. 한 대만 연결하면 자동으로 인식합니다. 여러 대일 때는 연결 탭에서 대상 폰을 고르세요. 미러링 전 기기 목록은 4초 간격으로 새로 고칩니다. 연결 후에는 실제 기기의 ro.product.model을 표시합니다. 다른 기기로 바꿀 때는 미러링을 먼저 종료하세요.
 1.0.0 이전 버전의 설정은 그대로 사용합니다. flip6.json이 없으면 flip5.json, 그다음 settings.json에서 설치 경로와 키 배치를 읽습니다. 새 설정은 %APPDATA%\ScrcpyLauncher\flip6.json에 자동 저장합니다. 같은 폴더에 flip.log가 있습니다.
+
+자동 업데이트
+실행할 때 GitHub에서 새 버전이 있는지 확인하고, 있으면 업데이트할지 묻습니다. 업데이트를 누르면 새 파일을 받아 크기와 SHA-256을 확인한 뒤, 프로그램을 닫고 새 버전으로 다시 엽니다. 설정과 키 배치는 그대로 남습니다.
+나중에를 누르면 다음에 실행할 때 다시 묻습니다. 인터넷에 연결되지 않았거나 확인에 실패하면 묻지 않고 그대로 실행합니다. 받은 파일이 원본과 다르면 바꾸지 않습니다.
 
 유선과 무선 연결
 연결 탭의 '연결 방식'에서 유선 USB 또는 무선 Wi-Fi를 고르면 아래 입력 칸이 바뀝니다. 연결은 어느 쪽이든 같은 휴대폰 연결 버튼을 사용합니다. 미러링 중에는 연결 방식을 바꿀 수 없습니다.
